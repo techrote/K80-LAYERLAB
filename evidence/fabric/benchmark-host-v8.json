@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "run_id": "fabric-host-v8-20261204",
+  "stage": "operator",
+  "scope": "host_cpu",
+  "status": "PASS",
+  "reason": "57 exact-source function-body tests passed in V8 host isolate; 16 generated topology and 64 placement schema checks; synthetic input only. Node loader/CLI, independent JSON Schema engine and CUDA not run.",
+  "source_commit": "e9494eed537823f9c3fb7dbf0d6dbb37923464e5",
+  "build_id": "host-v8-evaluation-no-native-build",
+  "model_id": "fictional-variable-layer-40",
+  "topology_id": "fictional-6-shared",
+  "plan_id": "fabric-v1-daef0ec0100749e8658222c88ac1416b752a539ba716030bcbbea7152ad42bfd",
+  "limits": {
+    "max_seconds": 30,
+    "repetitions": 1,
+    "max_generated_tokens": 0
+  },
+  "metrics": [
+    {
+      "name": "executed_test_cases",
+      "unit": "count",
+      "value": 57,
+      "kind": "observed",
+      "sample_count": 57
+    },
+    {
+      "name": "elapsed",
+      "unit": "ms",
+      "value": 1131,
+      "kind": "observed",
+      "sample_count": 1
+    },
+    {
+      "name": "schema_topology_rows",
+      "unit": "count",
+      "value": 16,
+      "kind": "observed",
+      "sample_count": 16
+    },
+    {
+      "name": "schema_placement_rows",
+      "unit": "count",
+      "value": 64,
+      "kind": "observed",
+      "sample_count": 64
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "fabric/lab.mjs",
+      "sha256": "298b51c4b60814b75cb7c3c5b94479ca490102226831bc1c7a958ae2aadab7aa"
+    },
+    {
+      "name": "fabric/cli.mjs",
+      "sha256": "d10cb83aab42bb464e17c9ae4c775bb2d9bb75b831ca748af62be374ed435d87"
+    },
+    {
+      "name": "fabric/fixtures/placement-6-shared.json",
+      "sha256": "a8ed800d80212bd5aa03889894cdcb894a6f28f568fa354a7f127d7ad2cfb160"
+    },
+    {
+      "name": "fabric/fixtures/6-shared.json",
+      "sha256": "cb577afeb3cd3491bdb010a7e9f5b574d74fcab298217bb6929582475ea07bee"
+    },
+    {
+      "name": "fabric/fixtures/model-40.json",
+      "sha256": "cbb7047f66aef955d2b6d279efca8bc4ee9693aefdd1b04ef9bb05ecbf5f30e1"
+    },
+    {
+      "name": "benchmarks/pcie/copy.cu",
+      "sha256": "5b835f4cd49d05fbbd39c94392315eef38a557f08cbbf5c4bf7e4ab9be9101a4"
+    },
+    {
+      "name": "evidence/fabric/synthetic-matrix-v2.json",
+      "sha256": "1d6e2068a5b9e521948d0e09a34c5c7d5b1040a864f54edef85e5727eb0d7b92"
+    },
+    {
+      "name": "evidence/fabric/matched-modelled-comparison.json",
+      "sha256": "60b76a10b0ac5a50116611a633e72606e0ee3df9dc24862397006e5e62cc9dea"
+    }
+  ]
+}
