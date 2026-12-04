@@ -1,0 +1,34 @@
+test_bounded_cap (test_layerlab.Tests.test_bounded_cap) ... ok
+test_bounded_failure (test_layerlab.Tests.test_bounded_failure) ... ok
+test_bounded_missing (test_layerlab.Tests.test_bounded_missing) ... ok
+test_bounded_success (test_layerlab.Tests.test_bounded_success) ... ok
+test_bounded_timeout (test_layerlab.Tests.test_bounded_timeout) ... ok
+test_duplicate_json (test_layerlab.Tests.test_duplicate_json) ... ok
+test_gguf_bad (test_layerlab.Tests.test_gguf_bad) ... ok
+test_gguf_good (test_layerlab.Tests.test_gguf_good) ... ok
+test_gguf_unknown (test_layerlab.Tests.test_gguf_unknown) ... ok
+test_inventory_alias_redacts (test_layerlab.Tests.test_inventory_alias_redacts) ... ok
+test_inventory_duplicate (test_layerlab.Tests.test_inventory_duplicate) ... ok
+test_inventory_memory_impossible (test_layerlab.Tests.test_inventory_memory_impossible) ... ok
+test_inventory_missing (test_layerlab.Tests.test_inventory_missing) ... ok
+test_inventory_no_approval (test_layerlab.Tests.test_inventory_no_approval) ... ok
+test_inventory_order_stable (test_layerlab.Tests.test_inventory_order_stable) ... ok
+test_launch_no_approval (test_layerlab.Tests.test_launch_no_approval) ... ok
+test_launch_recipe_bound (test_layerlab.Tests.test_launch_recipe_bound) ... ok
+test_launch_synthetic_refused (test_layerlab.Tests.test_launch_synthetic_refused) ... ok
+test_manifest_traversal (test_layerlab.Tests.test_manifest_traversal) ... ok
+test_matrix_finite (test_layerlab.Tests.test_matrix_finite) ... ok
+test_plan (test_layerlab.Tests.test_plan) ... ok
+test_plan_adversarial (test_layerlab.Tests.test_plan_adversarial) ... ok
+test_stage_device_count_refusal (test_layerlab.Tests.test_stage_device_count_refusal) ... ok
+test_unmatched_receipt (test_layerlab.Tests.test_unmatched_receipt) ... ok
+test_verify_and_acquire (test_layerlab.Tests.test_verify_and_acquire) ... ok
+test_pointer (test_replay.ReplayTests.test_pointer) ... ok
+test_report (test_replay.ReplayTests.test_report) ... ok
+test_schemas (test_replay.ReplayTests.test_schemas) ... ok
+test_sweep (test_replay.ReplayTests.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 3.202s
+
+OK

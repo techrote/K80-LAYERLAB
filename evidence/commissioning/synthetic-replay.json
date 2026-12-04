@@ -1,0 +1,55 @@
+{
+  "scope": "synthetic",
+  "schema_validations": 18,
+  "cases": [
+    {
+      "case": "fixture-1-x16-false",
+      "topology_sha256": "a91b4d610fac5b443f3d958a0fe8efc965b46e2fead803ad93f34744374e4506",
+      "plan_sha256": "b8c079cc4a5cabfeb2c527af7482eaccfeab981d7958dfd1e816b34b8ac09ad9",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    },
+    {
+      "case": "fixture-2-x16-false",
+      "topology_sha256": "e5a3bb6233f61152327a9e3bbebbf4962cdb04809eb23682faa7b7c76dd57391",
+      "plan_sha256": "9f8f574f41b46048fa7ffeb72b2aecfc99a5896d3fc64b1e1846c08819dbca18",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    },
+    {
+      "case": "fixture-1-x1-false",
+      "topology_sha256": "d89adf7e238ea195812c6628b9b469401293621bbab1b4b3ebd98ae244ec5b36",
+      "plan_sha256": "71d1728ede7c53e07a86242415296b467ba069c94b669cf3348a8d9038d16673",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    },
+    {
+      "case": "fixture-2-x1-false",
+      "topology_sha256": "fd1c56f8386bdeff039ac6624be09c339f74b76083f72ee84dd305c3a4075cc8",
+      "plan_sha256": "26b7bd684f77f50690e9ea383c96ad54cc869a7a35e07b494d465e4df051e95f",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    },
+    {
+      "case": "fixture-4-x1-true",
+      "topology_sha256": "3407022e9709c5396affda623b5ae35f25223f3781e8f8be9483617296300a5a",
+      "plan_sha256": "b1ee64115a6416d32a66e7ee5c34c9cd5bae58eac04713caa39a7f5cd9db707c",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    },
+    {
+      "case": "fixture-6-x1-true",
+      "topology_sha256": "3cbb8a52f1cc25fe05cc74b3c0d28ebe2acd98975d38ba9ca9496cca631acf52",
+      "plan_sha256": "a83b02de1cfee448a6800ec855bd231b7ebcb1ff2ad7e81e60580beb980a6a4d",
+      "fit": "FIT_ESTIMATE",
+      "oversubscription_refused": true,
+      "inference": "NOT RUN"
+    }
+  ],
+  "pointer_disk_checks": 2
+}
