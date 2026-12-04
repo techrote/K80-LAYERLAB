@@ -1,0 +1,12 @@
+{
+  "schema_version":1,
+  "policy":"Original synthetic prompts. Preserve every result, exact template/tokenizer, seed, greedy settings and reference output. Expectations are rubrics, not generated reference outputs.",
+  "cases":[
+    {"id":"reasoning","prompt":"A crate contains 7 blue and 5 red bolts. Three blue bolts are removed. Give the remaining blue and total counts.","rubric":"4 blue, 9 total"},
+    {"id":"code","prompt":"Write a Python function that returns the first duplicate in a list, or None. Explain its complexity in one sentence.","rubric":"Correct on empty list, unique values, repeated first value; linear expected time with a set"},
+    {"id":"summary","prompt":"Summarize in one sentence: The north pump stopped at noon. The spare pump started at 12:04. The tank never fell below 40 percent.","rubric":"Preserve interruption, restoration and threshold; no invented events"},
+    {"id":"json","prompt":"Return only JSON with keys name and count for an item named amber with count 3.","rubric":"Valid JSON, exact keys and values"},
+    {"id":"retrieval","prompt":"Use only this table: Aster=12, Birch=7, Cedar=19. Which item has value 7?", "rubric":"Birch"},
+    {"id":"multiturn","prompt":"Earlier user: The project codename is Lantern. Assistant: Understood. Current user: What codename did I give?", "rubric":"Lantern; transcript control only, real chat-template multi-turn separately BLOCKED"}
+  ]
+}

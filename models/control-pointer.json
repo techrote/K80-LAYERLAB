@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PUBLISHER_POINTER_VERIFIED",
+  "model_id": "small-dense-control",
+  "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "artifact": {"name":"qwen2.5-1.5b-instruct-q4_k_m.gguf","bytes":1117320736,"sha256":"6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"},
+  "license_declared": "apache-2.0",
+  "quantization": "Q4_K_M",
+  "metadata_sources": [
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/raw/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+  ],
+  "observed_date":"2026-12-04",
+  "local_bytes_verified":false,
+  "runtime_support":"BLOCKED",
+  "missing":["local shard bytes","converter provenance","license bytes","tokenizer/template hashes","runtime qualification","observed topology and allocation"]
+}

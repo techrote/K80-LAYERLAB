@@ -1,0 +1,152 @@
+{
+  "mission": "SPARSE-MOE-DEVRIG-ADMISSION-001",
+  "issue": 3,
+  "disposition": "DRAFT/HOLD",
+  "date": "2026-12-04",
+  "baseline": "c4863a7d2522426a25b292f69e5d162425a278db",
+  "source_commit": "4e6504c78d3f2b78c5a21a64de5a17fb2b0acfb1",
+  "source_tree": "4398fd56d6540283b026284b120f46150dd38abb",
+  "source_files": [
+    {
+      "path": "commissioning/README.md",
+      "git_blob": "85cf940c55f945332872c3b88d69af9b103521aa",
+      "sha256": "38b286e5963d077faba5c1d95de925fffacd028b2d21c9b1446d6d8615e319e3",
+      "bytes": 9505
+    },
+    {
+      "path": "commissioning/launch.py",
+      "git_blob": "9193d5a83eb96ed4da5a6defd2a6df41546be60b",
+      "sha256": "9e63f200be8b2b3da7133012b4ea2897f03caac076b1a48a3f5454f0d8abde23",
+      "bytes": 8471
+    },
+    {
+      "path": "commissioning/quality.json",
+      "git_blob": "49c9d91f4428da26c05e7a7bd5232843dec52bf2",
+      "sha256": "1b8d656d74d1344fd3092a2e3970c1cc61b9665b1c4d858c4abe8531db207b8d",
+      "bytes": 1425
+    },
+    {
+      "path": "commissioning/replay.py",
+      "git_blob": "d7b35ab1677e8dd18543d1abe9e67df01978e118",
+      "sha256": "8a7ece855a0e913039bee445adee1b73a68152e3755fc72bc7018ad3387265fc",
+      "bytes": 4191
+    },
+    {
+      "path": "commissioning/report.py",
+      "git_blob": "a926a579f0136405a72f0d9b8de282b1b4c478b8",
+      "sha256": "6b369a7c47a81dacd9b3ff4fdf4b8ac7091b15073d41f77eb696da28f16e98d6",
+      "bytes": 2637
+    },
+    {
+      "path": "commissioning/test_layerlab.py",
+      "git_blob": "d9f84d10176a84145520266a6189aa9b387eb127",
+      "sha256": "5efca11b49fa2203beef3e0113b71f99a3d2b07c939e719e76ca77eeaf0b7ce9",
+      "bytes": 10741
+    },
+    {
+      "path": "commissioning/test_replay.py",
+      "git_blob": "a115c150c0f88011e85a4d016d7e314c5e6f8ac6",
+      "sha256": "c07b1c2d1d4a2fd9e76c9bafb8fbf70e7215b75d4b24e19bc4905cab712f6932",
+      "bytes": 3016
+    },
+    {
+      "path": "models/README.md",
+      "git_blob": "6c86ba1717aa3ebcbf7b7a19b45e7b45693a11a0",
+      "sha256": "ffb10abd9477fe338c2ae89bdc9c09529595d582df9995039ce3e1d90bc6babc",
+      "bytes": 1536
+    },
+    {
+      "path": "models/control-pointer.json",
+      "git_blob": "b138f42ae91d0e4cad9de57b0b92fd354a1cafa1",
+      "sha256": "082224189c1e4b22e40a0473371f8f7f64a5f0349d936b7265121a2bc2406ad2",
+      "bytes": 1073
+    },
+    {
+      "path": "models/registry.json",
+      "git_blob": "dd96233b43c455039d9d26de05636f511fc41300",
+      "sha256": "7cd25ce8ed38a5e479c1ce4ab0b28ae3435d36ab0ceb557bcb3de07cea9239e8",
+      "bytes": 1460
+    },
+    {
+      "path": "tools/layerlab.py",
+      "git_blob": "408143a4db6160e8b8deb34a1b04003bc9af7f2f",
+      "sha256": "8f6e82448d83422beba4daea331d8a271bec62c0ede8e3a459b4fc6e38442fba",
+      "bytes": 23753
+    },
+    {
+      "path": "tools/pointer_plan.py",
+      "git_blob": "1d692c3927cc4829296200fe3ffc19a0ad46305e",
+      "sha256": "d83bd3d081e4e98c3d7e79d250ead8baf55693bbdaada2606695e597cdd48fb6",
+      "bytes": 1892
+    }
+  ],
+  "qualification_environment": {
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "jsonschema": "4.26.0",
+    "scope": "local isolated Linux host CPU; no GPU inventory or inference",
+    "checkout": "GitHub DNS unavailable in sandbox; local source files and baseline contracts were reconstructed, tested, and checked against exact remote Git blob identities. No claim of a local Git checkout."
+  },
+  "baseline_contract_blobs": {
+    "contracts/topology.schema.json": "f286b397d039108206aa4f4e4055e974dd78e81b",
+    "contracts/placement.schema.json": "4920227c4f235a7deb184fa8dd3b717fb50756ff",
+    "contracts/benchmark.schema.json": "a9ce2e767551f5ed81bef3f79141e42e86d80ca5",
+    "contracts/examples/topology.synthetic.json": "04e180771059b941525ee67291f89e4696e8a882",
+    "contracts/examples/placement.synthetic.json": "60680c67b3be638925b9f4df24c31fcf0c0a52c9",
+    "contracts/examples/benchmark.not-run.json": "b326272b63be1009eb61ba2305415e6ab48e85c4",
+    "contracts/check_examples.py": "6e68e944561e45f5e6486a9fd0cf796f86167c8c"
+  },
+  "executions": [
+    {
+      "command": "K80_CONTRACTS_DIR=/tmp/k80-contracts python -m unittest discover -s commissioning -p 'test_*.py' -v",
+      "exit": 0,
+      "tests": 29,
+      "sha256": "bf4d7a94871da00fd49b17a318e816b3cc7c8b5f8245fc2fba6397befa17a3f6",
+      "file": "host-tests.txt"
+    },
+    {
+      "command": "python commissioning/replay.py --schemas /tmp/k80-contracts",
+      "exit": 0,
+      "cases": 6,
+      "sha256": "fccfb9bdf21e32b21b59c4dc6881abbedfc3237b8a381831397cf3b6231dc50d",
+      "file": "synthetic-replay.json"
+    },
+    {
+      "command": "python /tmp/k80-contracts/check_examples.py",
+      "exit": 0,
+      "sha256": "bd86c60004f2971271ebb43264e643892fb4b74e97ccff779bb209b8a12ad64c",
+      "file": "bootstrap-check.txt"
+    },
+    {
+      "command": "python tools/layerlab.py inventory /tmp/k80-not-authorized",
+      "exit": 2,
+      "expected_refusal": true,
+      "sha256": "6e27c05a92323c0e09b079c8cfdfff1f4abdaa716b71f7dd800743d8bf99aa67",
+      "file": "inventory-refusal.txt"
+    },
+    {
+      "command": "python tools/layerlab.py matrix",
+      "exit": 0,
+      "sha256": "d5825e196fec908b4fef9e4b23d7f58dbbd9cd5c6f4cb447054e6e8368d159de"
+    },
+    {
+      "command": "python tools/layerlab.py registry",
+      "exit": 0,
+      "sha256": "688f9d804aad7960b1b7e4da61d62fd2231a444354bad490c0aee3b35319d5c0"
+    },
+    {
+      "command": "python tools/pointer_plan.py /tmp",
+      "exit": 0,
+      "sha256": "c232c0b17308dc968605c84b302a4873a523652f50ebc6e3c5f8479c517419b7",
+      "note": "Sandbox storage only, not owner capacity."
+    }
+  ],
+  "blockers": [
+    "runtime #1 exact binary and qualified flags",
+    "fabric #2 exact placement receipt and allocation evidence",
+    "Qwen4 #4 pinned model/graph and hybrid placement",
+    "owner approved hardware discovery and staged launch",
+    "actual model bytes and tokenizer/template hashes",
+    "matched token, transfer and quality measurements"
+  ]
+}
