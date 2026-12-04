@@ -1,0 +1,209 @@
+4 December 2026 | isolated Linux x86_64 CPU environment
+Source files matched GitHub blobs at 6d87f8e7c922053318e53a8d16224f8bdacb4e2f; tree ec0bdd6355ea1c885810ac0014100bb0ca77bb29.
+No checkout network or owner hardware access. Local execution used exact lane-source files, not a full Git checkout.
+
+$ cmake --version
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+exit=0 expected=0
+
+$ ninja --version
+1.12.1
+exit=0 expected=0
+
+$ g++ --version
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+exit=0 expected=0
+
+$ python3 --version
+Python 3.13.5
+exit=0 expected=0
+
+$ git --version
+git version 2.47.3
+exit=0 expected=0
+
+$ cmake -S runtime -B <RELEASE_BUILD> -G Ninja -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: <RELEASE_BUILD>
+exit=0 expected=0
+
+$ cmake --build <RELEASE_BUILD> --parallel 2
+[1/2] Building CXX object CMakeFiles/layerlab-reference.dir/reference.cpp.o
+[2/2] Linking CXX executable layerlab-reference
+exit=0 expected=0
+
+$ ctest --test-dir <RELEASE_BUILD> -V
+Internal ctest changing into directory: <RELEASE_BUILD>
+UpdateCTestConfiguration  from :<RELEASE_BUILD>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<RELEASE_BUILD>/DartConfiguration.tcl
+Test project <RELEASE_BUILD>
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: quant
+
+1: Test command: <RELEASE_BUILD>/layerlab-reference "quant"
+1: Working Directory: <RELEASE_BUILD>
+1: Test timeout computed to be: 10000000
+1: quant PASS checks=939 scope=host_cpu_synthetic
+1/3 Test #1: quant ............................   Passed    0.00 sec
+test 2
+    Start 2: graph
+
+2: Test command: <RELEASE_BUILD>/layerlab-reference "graph"
+2: Working Directory: <RELEASE_BUILD>
+2: Test timeout computed to be: 10000000
+2: graph PASS checks=44 scope=host_cpu_synthetic
+2/3 Test #2: graph ............................   Passed    0.00 sec
+test 3
+    Start 3: negative
+
+3: Test command: <RELEASE_BUILD>/layerlab-reference "negative"
+3: Working Directory: <RELEASE_BUILD>
+3: Test timeout computed to be: 10000000
+3: negative PASS checks=11 scope=host_cpu_synthetic
+3/3 Test #3: negative .........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.01 sec
+exit=0 expected=0
+
+$ cmake -S runtime -B <UBSAN_BUILD> -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fsanitize=undefined -fno-sanitize-recover=all
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: <UBSAN_BUILD>
+exit=0 expected=0
+
+$ cmake --build <UBSAN_BUILD> --parallel 2
+[1/2] Building CXX object CMakeFiles/layerlab-reference.dir/reference.cpp.o
+[2/2] Linking CXX executable layerlab-reference
+exit=0 expected=0
+
+$ ctest --test-dir <UBSAN_BUILD> -V
+Internal ctest changing into directory: <UBSAN_BUILD>
+UpdateCTestConfiguration  from :<UBSAN_BUILD>/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<UBSAN_BUILD>/DartConfiguration.tcl
+Test project <UBSAN_BUILD>
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: quant
+
+1: Test command: <UBSAN_BUILD>/layerlab-reference "quant"
+1: Working Directory: <UBSAN_BUILD>
+1: Test timeout computed to be: 10000000
+1: quant PASS checks=939 scope=host_cpu_synthetic
+1/3 Test #1: quant ............................   Passed    0.00 sec
+test 2
+    Start 2: graph
+
+2: Test command: <UBSAN_BUILD>/layerlab-reference "graph"
+2: Working Directory: <UBSAN_BUILD>
+2: Test timeout computed to be: 10000000
+2: graph PASS checks=44 scope=host_cpu_synthetic
+2/3 Test #2: graph ............................   Passed    0.00 sec
+test 3
+    Start 3: negative
+
+3: Test command: <UBSAN_BUILD>/layerlab-reference "negative"
+3: Working Directory: <UBSAN_BUILD>
+3: Test timeout computed to be: 10000000
+3: negative PASS checks=11 scope=host_cpu_synthetic
+3/3 Test #3: negative .........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.01 sec
+exit=0 expected=0
+
+$ python3 runtime/test_interfaces.py -v
+test_capacity (__main__.Interfaces.test_capacity) ... ok
+test_copy (__main__.Interfaces.test_copy) ... ok
+test_copy_negative (__main__.Interfaces.test_copy_negative) ... ok
+test_cpu_only (__main__.Interfaces.test_cpu_only) ... ok
+test_cpu_prefix (__main__.Interfaces.test_cpu_prefix) ... ok
+test_digest (__main__.Interfaces.test_digest) ... ok
+test_missing_component (__main__.Interfaces.test_missing_component) ... ok
+test_mode_conflict (__main__.Interfaces.test_mode_conflict) ... ok
+test_observed_identity (__main__.Interfaces.test_observed_identity) ... ok
+test_one_to_six (__main__.Interfaces.test_one_to_six) ... ok
+test_order (__main__.Interfaces.test_order) ... ok
+test_other_sass (__main__.Interfaces.test_other_sass) ... ok
+test_overlap (__main__.Interfaces.test_overlap) ... ok
+test_ptx (__main__.Interfaces.test_ptx) ... ok
+test_sass (__main__.Interfaces.test_sass) ... ok
+test_unknown_budget (__main__.Interfaces.test_unknown_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.004s
+
+OK
+exit=0 expected=0
+
+$ python3 runtime/test_cpu_control.py -v
+test_bad_model (__main__.CPUControl.test_bad_model) ... ok
+test_binary_mutation (__main__.CPUControl.test_binary_mutation) ... ok
+test_cuda_reject (__main__.CPUControl.test_cuda_reject) ... ok
+test_identity (__main__.CPUControl.test_identity) ... ok
+test_no_approval (__main__.CPUControl.test_no_approval) ... ok
+test_synthetic_wrapper (__main__.CPUControl.test_synthetic_wrapper) ... ok
+test_wrong_help (__main__.CPUControl.test_wrong_help) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.169s
+
+OK
+exit=0 expected=0
+
+$ python3 compatibility/build.py build --pin qwen4 --source <MISSING_UPSTREAM> --build <UPSTREAM_BUILD> --cmake /usr/bin/cmake --ninja /usr/bin/ninja --cc /usr/bin/gcc --cxx /usr/bin/g++ --cuda
+BLOCKED: explicit CUDA 11.8 toolkit root missing
+exit=1 expected=1
+
+$ python3 compatibility/build.py build --pin qwen4 --source <MISSING_UPSTREAM> --build <UPSTREAM_BUILD> --cmake /usr/bin/cmake --ninja /usr/bin/ninja --cc /usr/bin/gcc --cxx /usr/bin/g++
+BLOCKED: pinned upstream checkout missing
+exit=1 expected=1
+
+$ git ls-remote https://github.com/techrote/K80-LAYERLAB.git HEAD
+fatal: unable to access 'https://github.com/techrote/K80-LAYERLAB.git/': Could not resolve host: github.com
+exit=128 expected=128
+
+Artifact SHA-256:
+<RELEASE_BUILD>/layerlab-reference 7f290afacc513e42a8ca56cdbdefc77f540c3c6a1cabc7c9720f6d22a5bbabd8
+<UBSAN_BUILD>/layerlab-reference 84032a5349f830023a4d6a055dfdf0d3c173c6c18e4b39bdc6c4c685caad2934
+
+Exact source files: git blob / sha256
+compatibility/build.py 7a2a9fae467bc2926ec940a402de30146c39d298 69ebe1a55a18ef2712415355d3c48e5a42be6798659f75acb19a36038c1a3c7d
+runtime/CMakeLists.txt a466df15c919645e271f676704568b255fd2aec9 d0371d944bab1961299b6ff4738d490eb498fb90a43e934b4a7b9a846993969d
+runtime/cpu_control.py daf32e94519d46ab701b60e6490d2ff24b3ca91b 842be9a04b1ac324d49d6d313293313855f409fda83fd841f06be72b8ccb8561
+runtime/placement.py df20329b3c0bcc3b62c2fc9ec6a1dce43882c00c 8f7e61ba4f3c9467c4f006c096f2fb1291bdf5bb5db6471e93946e8e1da0e60a
+runtime/reference.cpp 6f20a52a3cdd8bfde80b951e447804ce2418e5f9 d1c1d0f27feb9af12b0a0f3a40f1f1834d2e1bb396d6454ec1232877d6e351fd
+runtime/test_cpu_control.py d97852bf4e8b3f5e292f97aa76e7f34fc6ed398b 0f2d308c27431fc65984dcbbe09f59df770f463de5ae222ecbbd89f34ed59708
+runtime/test_interfaces.py a4c0008664b19e35c176f2d62e3273c823d61bc1 613fb91568a4c4b8d94b01eea31e0ecbf853ac9ce3ed7ba5aa86c8ec4de920c8
