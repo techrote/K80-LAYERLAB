@@ -1,3 +1,51 @@
+function canonical(x){if(x===null||typeof x!=="object")return JSON.stringify(x);if(Array.isArray(x))return "["+x.map(canonical).join(",")+"]";return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canonical(x[k])).join(",")+"}";}
+
+function sha256(str){
+  const bytes=[];for(const c of str){const n=c.codePointAt(0);if(n<128)bytes.push(n);else if(n<2048)bytes.push(192|n>>6,128|n&63);else if(n<65536)bytes.push(224|n>>12,128|n>>6&63,128|n&63);else bytes.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|n&63);}
+  const bit=bytes.length*8;bytes.push(128);while(bytes.length%64!==56)bytes.push(0);for(let i=7;i>=0;i--)bytes.push(Math.floor(bit/2**(8*i))&255);
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],r=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let off=0;off<bytes.length;off+=64){const w=Array(64);for(let i=0;i<16;i++){const j=off+i*4;w[i]=(bytes[j]<<24)|(bytes[j+1]<<16)|(bytes[j+2]<<8)|bytes[j+3];}for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(b,17)^r(b,19)^(b>>>10)))|0;}
+    let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0;const t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}[a,b,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0);}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function planIdentity(t,m,p){const x={...p};delete x.plan_id;return "fabric-v1-"+sha256(canonical({topology:t,manifest:m,placement:x}));}
+
+function maxTensor(m,start,end){return Math.max(0,...m.layers.slice(start,end).flatMap(l=>l.tensors.map(x=>x.bytes)),start===0?m.embedding.bytes:0,end===m.layers.length?m.output.bytes:0);}
+
+function fitsTensor(m,d,start,end){return m.device_max_tensor_bytes?.[d.id]==null?m.scope==="synthetic":maxTensor(m,start,end)<=m.device_max_tensor_bytes[d.id];}
+
+function traceReceipt(t,m,p,events,coverage){
+  validatePlan(t,m,p);need(p.admission==="FIT_ESTIMATE","trace requires plan");
+  need(coverage&&coverage.topology_id===t.topology_id&&coverage.plan_id===p.plan_id&&coverage.runtime_id===p.runtime_id&&coverage.model_digest===sha256(canonical(m.model)),"trace identity mismatch");
+  need(coverage.scope===t.scope,"trace scope mismatch");const endpoints=new Set(["host",...p.devices.map(d=>d.id)]);
+  for(const e of events){need(endpoints.has(e.from)&&endpoints.has(e.to),"trace endpoint absent from placement");id(e.cache_id,"cache_id");integer(e.token_index,"token_index");if(e.elapsed_us!==null)number(e.elapsed_us,"elapsed_us");if(e.wait_us!==null)number(e.wait_us,"wait_us");need(Array.isArray(e.link_ids)&&e.link_ids.every(k=>t.links.some(l=>l.id===k)),"trace link");}
+  const decode=events.filter(e=>e.stage==="decode");
+  const hasDecodeWitness=integer(coverage.decode_tokens,"decoded tokens")>0&&coverage.instrumentation==="all_backend_copy_paths"&&coverage.dropped_events===0&&coverage.complete===true;
+  const a=account(events,{complete:hasDecodeWitness});
+  // Exact zero-copy result is allowed only when a positive decode witness and explicit
+  // all-backend-copy-path accounting are present. Synthetic receipts never certify physical residency.
+  const exactWeight=decode.some(e=>e.purpose==="weight"&&e.observation==="exact"&&e.api_bytes>0);
+  return {...a,steady_state_no_weight_copy:exactWeight?"FAIL":hasDecodeWitness&&events.length===0?"PASS":hasDecodeWitness?a.steady_state_no_weight_copy:"INCONCLUSIVE",scope:t.scope,topology_id:t.topology_id,plan_id:p.plan_id,runtime_id:p.runtime_id,model_digest:coverage.model_digest,decode_tokens:coverage.decode_tokens,copy_timing:events.map(e=>({event_id:e.event_id,copy_id:e.copy_id,request_id:e.request_id,cache_id:e.cache_id,token_index:e.token_index,api_bytes:e.observation==="exact"?e.api_bytes:null,elapsed_us:e.elapsed_us,wait_us:e.wait_us,observation:e.observation})),warning:"A nonzero weight copy falsifies strict zero-weight-copy residency; repeated full streaming requires actual weight identity and coverage. No physical wire bytes inferred from API copies."};
+}
+
+function compareMatched(t,m,options={}){
+  validateTopology(t);validateModel(m,t);need(t.scope==="synthetic","comparison is modelled only");
+  const req=integer(options.requests??4,"requests",1),tokens=integer(options.tokens??8,"tokens",1);need(req<=32&&tokens<=256,"comparison limits");
+  const cpuSpeed=number(options.cpu_relative_speed??0.15,"CPU speed",0.00001);
+  const total=m.layers.reduce((s,l)=>s+l.compute_us,0);const cpuWeights=sum([...m.layers.flatMap(l=>l.tensors.map(x=>x.bytes)),m.embedding.bytes,m.output.bytes]);const cpuMemory=sum([hostBytes(hostAlloc(t,m)),cpuWeights,...m.layers.map(l=>sum([l.kv_bytes,l.recurrent_bytes])*req)]);
+  const cpuUs=total/cpuSpeed*tokens*req;
+  const cpu=t.host.memory_available_bytes!==null&&cpuMemory<=t.host.memory_available_bytes?{status:"MODELLED",latency_us:total/cpuSpeed*tokens,aggregate_tokens_per_second:req*tokens*1e6/cpuUs,required_host_bytes:cpuMemory}: {status:"NO_FIT_OR_UNKNOWN"};
+  const p=optimize(t,m,Math.min(t.devices.length,m.layers.length));
+  let split={status:p.admission};if(p.admission==="FIT_ESTIMATE"){try{const s=simulate(t,m,p,{requests:req,tokens});const one=simulate(t,m,p,{requests:1,tokens});split={status:s.status,latency_us:one.request_finish_us?.[0]??null,aggregate_tokens_per_second:s.aggregate_tokens_per_second};}catch(e){split={status:"BLOCKED",reason:String(e.message)};}}
+  const eligible=t.devices.filter(d=>{const a=segment(m,d,0,m.layers.length);return a.budget_bytes!==null&&sum(Object.values(a.memory))<=a.budget_bytes&&fitsTensor(m,d,0,m.layers.length);});
+  // Replicate all host allocations per worker rather than assuming PLE sharing. Conservative upper bound.
+  const maxHost=t.host.memory_available_bytes===null?0:Math.floor(t.host.memory_available_bytes/Math.max(1,hostBytes(hostAlloc(t,m))));const workerCount=Math.min(req,eligible.length,maxHost);
+  const independent=workerCount?{status:"MODELLED",worker_count:workerCount,latency_us:total*tokens,aggregate_tokens_per_second:req*tokens*1e6/(Math.ceil(req/workerCount)*total*tokens)}:{status:"NO_FIT_OR_UNKNOWN"};
+  return {scope:"modelled",model:m.model,topology_id:t.topology_id,requests:req,tokens,cpu_only:cpu,split_model:split,independent_workers:independent,assumptions:"Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."};
+}
+
 function need(c,m){if(!c)throw new Error(m);}
 
 function integer(x,name,min=0){need(Number.isSafeInteger(x)&&x>=min,name+" must be a safe integer >= "+min);return x;}
@@ -22,7 +70,7 @@ function validateTopology(t){
   need(Array.isArray(t.devices)&&t.devices.length<=6&&Array.isArray(t.links)&&Array.isArray(t.peer_access),"bounded topology arrays");
   const links=unique(t.links,l=>id(l.id,"link ID"),"link"),devices=unique(t.devices,d=>id(d.id,"device ID"),"device");const ord=new Set(),boards=new Map();
   for(const l of links.values()){keys(l,["id","upstream_id","generation","width","scope"]);need(l.scope===t.scope,"mixed link scope");if(l.generation!==null)integer(l.generation,"generation",1);if(l.width!==null)integer(l.width,"width",1);let p=l;const seen=new Set();while(p){need(!seen.has(p.id),"link cycle");seen.add(p.id);if(p.upstream_id===null)break;need(links.has(p.upstream_id),"missing upstream");p=links.get(p.upstream_id);}}
-  for(const d of devices.values()){keys(d,["id","board_id","ordinal","compute_capability","memory_total_bytes","memory_free_bytes","ecc","link_ids"],["numa_node"]);id(d.board_id,"board");boards.set(d.board_id,(boards.get(d.board_id)||0)+1);need(boards.get(d.board_id)<=2,"more than two devices on K80 board");if(d.ordinal!==null){integer(d.ordinal,"ordinal");need(!ord.has(d.ordinal),"duplicate ordinal");ord.add(d.ordinal);}if(d.compute_capability!==null)id(d.compute_capability,"CC");for(const k of ["memory_total_bytes","memory_free_bytes"])nullableInt(d[k],k);need(d.memory_total_bytes===null||d.memory_free_bytes===null||d.memory_free_bytes<=d.memory_total_bytes,"device free exceeds total");need(["enabled","disabled","unknown"].includes(d.ecc),"ECC");need(Array.isArray(d.link_ids)&&new Set(d.link_ids).size===d.link_ids.length&&d.link_ids.every(x=>links.has(x)),"unknown/duplicate device link");if(d.numa_node!=null){integer(d.numa_node,"NUMA");need(t.host.numa_nodes==null||d.numa_node<t.host.numa_nodes,"NUMA out of range");}}
+  for(const d of devices.values()){keys(d,["id","board_id","ordinal","compute_capability","memory_total_bytes","memory_free_bytes","ecc","link_ids"],["numa_node"]);need(d.id!=="host","reserved host alias");id(d.board_id,"board");boards.set(d.board_id,(boards.get(d.board_id)||0)+1);need(boards.get(d.board_id)<=2,"more than two devices on K80 board");if(d.ordinal!==null){integer(d.ordinal,"ordinal");need(!ord.has(d.ordinal),"duplicate ordinal");ord.add(d.ordinal);}if(d.compute_capability!==null)id(d.compute_capability,"CC");for(const k of ["memory_total_bytes","memory_free_bytes"])nullableInt(d[k],k);need(d.memory_total_bytes===null||d.memory_free_bytes===null||d.memory_free_bytes<=d.memory_total_bytes,"device free exceeds total");need(["enabled","disabled","unknown"].includes(d.ecc),"ECC");need(Array.isArray(d.link_ids)&&new Set(d.link_ids).size===d.link_ids.length&&d.link_ids.every(x=>links.has(x)),"unknown/duplicate device link");if(d.numa_node!=null){integer(d.numa_node,"NUMA");need(t.host.numa_nodes==null||d.numa_node<t.host.numa_nodes,"NUMA out of range");}}
   unique(t.peer_access,e=>JSON.stringify([e.from,e.to]),"peer direction");for(const e of t.peer_access){keys(e,["from","to","capability","direct_copy_verified"]);need(devices.has(e.from)&&devices.has(e.to)&&e.from!==e.to,"invalid peer");need(["yes","no","unknown"].includes(e.capability)&&[true,false,null].includes(e.direct_copy_verified),"peer fields");need(e.direct_copy_verified!==true||e.capability==="yes","direct verification without capability");}
   return {devices,links};
 }
@@ -55,7 +103,8 @@ function makeModel(n=40){
 }
 
 function validateModel(m,t){
-  need(m&&m.model&&Array.isArray(m.layers)&&m.layers.length===m.model.decoder_layers&&m.layers.length>=1&&m.layers.length<=128,"layer metadata");id(m.model.id,"model ID");need(m.scope===t.scope,"metadata scope");need(m.scope==="synthetic"||m.tensor_source==="authenticated_manifest","observed requires authenticated manifest");need(Array.isArray(m.model.shard_sha256)&&m.model.shard_sha256.every(h=>/^[0-9a-f]{64}$/.test(h)),"shard hashes");if(m.scope==="observed"){id(m.model.revision,"model revision");need(m.model.shard_sha256.length>0,"missing model hashes");id(m.runtime_id,"runtime build");}
+  need(m&&m.model&&Array.isArray(m.layers)&&m.layers.length===m.model.decoder_layers&&m.layers.length>=1&&m.layers.length<=128,"layer metadata");id(m.model.id,"model ID");need(m.scope===t.scope,"metadata scope");need(m.scope==="synthetic"||m.tensor_source==="authenticated_manifest","observed requires authenticated manifest");need(Array.isArray(m.model.shard_sha256)&&m.model.shard_sha256.every(h=>/^[0-9a-f]{64}$/.test(h)),"shard hashes");if(m.scope==="observed"){id(m.model.revision,"model revision");need(m.model.shard_sha256.length>0,"missing model hashes");id(m.runtime_id,"runtime build");need(m.tensor_manifest_sha256&&/^[0-9a-f]{64}$/.test(m.tensor_manifest_sha256),"missing tensor manifest hash");}
+  if(m.device_max_tensor_bytes!==undefined){need(m.device_max_tensor_bytes&&typeof m.device_max_tensor_bytes==="object","tensor limits");for(const [k,v] of Object.entries(m.device_max_tensor_bytes)){need(t.devices.some(d=>d.id===k),"tensor limit device unknown");integer(v,"max tensor bytes",1);}}
   integer(m.context_tokens,"context",1);id(m.cache_dtype,"cache dtype");
   for(const k of ["host_workspace_bytes","host_reserve_bytes","host_staging_bytes","device_workspace_bytes","device_reserve_bytes","device_other_bytes","activation_bytes"])integer(m[k],k,k==="activation_bytes"?1:0);
   const tensors=[];for(const l of m.layers){need(Array.isArray(l.tensors)&&l.tensors.length>0,"missing tensor metadata");tensors.push(...l.tensors);integer(l.kv_bytes,"KV bytes");integer(l.recurrent_bytes,"recurrent bytes");number(l.compute_us,"compute estimate",0.00001);}
@@ -78,14 +127,15 @@ function optimize(t,m,count,strategy="link-aware",speed={}){
   validateTopology(t);validateModel(m,t);integer(count,"device count",1);need(count<=6&&count<=t.devices.length&&count<=m.layers.length,"device count exceeds bound");need(["equal-layer","byte-balanced","compute-aware","link-aware"].includes(strategy),"strategy");
   for(const [k,v] of Object.entries(speed)){need(t.devices.some(d=>d.id===k),"speed device unknown");number(v,"device relative speed",0.0001);}
   const N=m.layers.length, D=t.devices, host=hostAlloc(t,m);
-  const make=(admission,reason,devices=[])=>({schema_version:1,plan_id:t.topology_id+"-"+m.model.id+"-"+strategy+"-"+count,topology_id:t.topology_id,scope:t.scope,model:{...m.model},runtime_id:m.runtime_id,context_tokens:m.context_tokens,cache_dtype:m.cache_dtype,mode:m.host_tensors.length?"cpu_ple_gpu_layers":"resident_layers",admission,reason,devices,host});
+  const make=(admission,reason,devices=[])=>{const p={schema_version:1,plan_id:"",topology_id:t.topology_id,scope:t.scope,model:{...m.model},runtime_id:m.runtime_id,context_tokens:m.context_tokens,cache_dtype:m.cache_dtype,mode:m.host_tensors.length?"cpu_ple_gpu_layers":"resident_layers",admission,reason,devices,host};p.plan_id=planIdentity(t,m,p);return p;};
   if(host.budget_bytes===null||D.filter(d=>d.memory_free_bytes!==null).length<count)return make("BLOCKED","Memory availability unknown");
+  if(m.scope==="observed"&&D.filter(d=>d.memory_free_bytes!==null&&m.device_max_tensor_bytes?.[d.id]!=null).length<count)return make("BLOCKED","Per-device maximum tensor allocation evidence unavailable");
   if(hostBytes(host)>host.budget_bytes)return make("NO_FIT","Host PLE/staging/reserve exceeds available memory");
   // DP state: exact used-device mask, last device, covered prefix; additive segment and boundary objective.
   const target=N/count;const totalWeights=sum(m.layers.flatMap(l=>l.tensors.map(x=>x.bytes)).concat([m.embedding.bytes,m.output.bytes]));
   const targetBytes=totalWeights/count;const targetCompute=m.layers.reduce((s,l)=>s+l.compute_us,0)/count;
   const cached=new Map();
-  function candidate(j,s,e){const k=j+","+s+","+e;if(cached.has(k))return cached.get(k);const d=D[j],p=segment(m,d,s,e);if(p.budget_bytes===null||sum(Object.values(p.memory))>p.budget_bytes){cached.set(k,null);return null;}const work=m.layers.slice(s,e).reduce((a,l)=>a+l.compute_us,0)/(speed[d.id]??1);
+  function candidate(j,s,e){const k=j+","+s+","+e;if(cached.has(k))return cached.get(k);const d=D[j],p=segment(m,d,s,e);if(p.budget_bytes===null||sum(Object.values(p.memory))>p.budget_bytes||!fitsTensor(m,d,s,e)){cached.set(k,null);return null;}const work=m.layers.slice(s,e).reduce((a,l)=>a+l.compute_us,0)/(speed[d.id]??1);
   let score=strategy==="equal-layer"?((e-s)/target-1)**2:strategy==="byte-balanced"?(p.memory.weights_bytes/targetBytes-1)**2:(work/targetCompute-1)**2+0.05*work/targetCompute;
   const v={p,score};cached.set(k,v);return v;}
   const boundary=new Map();
@@ -97,15 +147,17 @@ function optimize(t,m,count,strategy="link-aware",speed={}){
 }
 
 function validatePlan(t,m,p){
-  validateTopology(t);validateModel(m,t);need(p.topology_id===t.topology_id&&p.scope===t.scope&&JSON.stringify(p.model)===JSON.stringify(m.model)&&p.context_tokens===m.context_tokens&&p.cache_dtype===m.cache_dtype&&p.runtime_id===m.runtime_id,"plan identity mismatch");need(["FIT_ESTIMATE","MARGINAL","NO_FIT","BLOCKED"].includes(p.admission),"admission");if(!["FIT_ESTIMATE","MARGINAL"].includes(p.admission)){need(!p.devices.length,"refusal must not have allocations");return;}
+  validateTopology(t);validateModel(m,t);need(p.plan_id===planIdentity(t,m,p),"plan content digest mismatch");need(p.topology_id===t.topology_id&&p.scope===t.scope&&JSON.stringify(p.model)===JSON.stringify(m.model)&&p.context_tokens===m.context_tokens&&p.cache_dtype===m.cache_dtype&&p.runtime_id===m.runtime_id,"plan identity mismatch");need(["FIT_ESTIMATE","MARGINAL","NO_FIT","BLOCKED"].includes(p.admission),"admission");if(!["FIT_ESTIMATE","MARGINAL"].includes(p.admission)){need(!p.devices.length,"refusal must not have allocations");return;}
   const h=hostAlloc(t,m);need(JSON.stringify(p.host)===JSON.stringify(h)&&h.budget_bytes!==null&&hostBytes(h)<=h.budget_bytes,"host allocation mismatch");
-  unique(p.devices,x=>x.id,"plan device");let pos=0;for(const d of p.devices){const device=t.devices.find(x=>x.id===d.id);need(device&&d.layers.length===1,"device/interval");const {start,end}=d.layers[0];need(start===pos&&Number.isInteger(end)&&end>start&&end<=m.layers.length,"coverage gap, overlap or ordering");const expect=segment(m,device,start,end);need(JSON.stringify(d)===JSON.stringify(expect)&&d.budget_bytes!==null&&sum(Object.values(d.memory))<=d.budget_bytes,"allocation mismatch/exceeded");pos=end;}need(pos===m.layers.length,"incomplete coverage");
+  unique(p.devices,x=>x.id,"plan device");let pos=0;for(const d of p.devices){const device=t.devices.find(x=>x.id===d.id);need(device&&d.layers.length===1,"device/interval");const {start,end}=d.layers[0];need(start===pos&&Number.isInteger(end)&&end>start&&end<=m.layers.length,"coverage gap, overlap or ordering");const expect=segment(m,device,start,end);need(JSON.stringify(d)===JSON.stringify(expect)&&d.budget_bytes!==null&&fitsTensor(m,device,start,end)&&sum(Object.values(d.memory))<=d.budget_bytes,"allocation mismatch/exceeded");pos=end;}need(pos===m.layers.length,"incomplete coverage");
 }
 
 function simulate(t,m,p,options={}){
   validatePlan(t,m,p);need(p.admission==="FIT_ESTIMATE","simulation requires estimate");
   const requests=integer(options.requests??1,"requests",1),tokens=integer(options.tokens??8,"tokens",1),prefill=integer(options.prefill_tokens??0,"prefill"),microbatch=integer(options.microbatch??1,"microbatch",1);need(requests<=32&&tokens<=256&&prefill<=2048&&microbatch<=64,"simulation limits");
-  const speed=options.speed??{}, events=[],busy=new Map(),ready=Array(requests).fill(0),finish=Array(requests).fill(0);let unknown=false;
+  for(const d of p.devices)need(sum(Object.values(d.memory))+(requests-1)*sum([d.memory.kv_bytes,d.memory.recurrent_bytes])<=d.budget_bytes,"concurrent independent cache budget exceeded");
+  const speed=options.speed??{};for(const [k,v] of Object.entries(speed)){need(p.devices.some(d=>d.id===k),"unknown device speed");number(v,"speed",0.00001);}
+  const events=[],busy=new Map(),ready=Array(requests).fill(0),finish=Array(requests).fill(0);let unknown=false;
   const schedule=(rs,earliest,us,event)=>{if(us===null){unknown=true;return earliest;}const start=Math.max(earliest,...rs.map(k=>busy.get(k)??0)),end=start+us;for(const k of rs)busy.set(k,end);events.push({...event,start_us:start,end_us:end,resources:rs});return end;};
   // Round-robin requests, each with a separate cache identity. Stage resources and common link resources serialize conservatively.
   const run=(r,stage,index,batch)=>{let now=ready[r];for(let i=0;i<p.devices.length;i++){const d=p.devices[i],span=d.layers[0];if(i){const a=p.devices[i-1].id,x=transfer(t,a,d.id,m.activation_bytes*batch,options);for(const l of x.legs)now=schedule(["copy:"+l.from,"copy:"+l.to,...l.link_ids.map(k=>"link:"+k)],now,l.modelled_us,{request_id:"r"+r,cache_id:"cache"+r,stage,index,kind:"copy",from:l.from,to:l.to,bytes:l.bytes});}
@@ -126,7 +178,7 @@ function account(events,coverage){
   else if(es.length===1&&exact)logical=a.api_bytes;else incomplete=true;
   if(!exact)incomplete=true;if(a.stage==="decode"&&a.purpose==="weight"&&es.some(e=>e.api_bytes>0))decodeWeight=true;
   rows.push({from,to,stage:a.stage,purpose:a.purpose,kind:a.kind,logical_bytes:logical,observed_wire_bytes:exact&&es.every(e=>e.wire_bytes!==null)?sum(es.map(e=>e.wire_bytes)):null,copy_count:exact?es.length:null,link_ids:[...new Set(es.flatMap(e=>e.link_ids??[]))]});}
-  return {transfers:rows,steady_state_no_weight_copy:incomplete?"INCONCLUSIVE":decodeWeight?"FAIL":"PASS",observed_decode_weight_copy:decodeWeight,coverage_complete:!incomplete};
+  return {transfers:rows,steady_state_no_weight_copy:incomplete||!events.some(e=>e.stage==="decode")?"INCONCLUSIVE":decodeWeight?"FAIL":"PASS",observed_decode_weight_copy:decodeWeight,coverage_complete:!incomplete};
 }
 
 function launchHandoff(t,m,p,runtime){
@@ -168,4 +220,20 @@ function runTests(){
   return names;
 }
 
-export {validateTopology, linkPath, transfer, makeTopology, makeModel, optimize, validatePlan, simulate, account, launchHandoff, runTests};
+
+function extraTests(){
+  const out=[];const check=(n,c)=>{need(c,n);out.push(n);};const rejects=(fn)=>{try{fn();return false;}catch{return true;}};
+  check("SHA-256 known vector",sha256("abc")==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  const t=makeTopology(6,"shared"),m=makeModel(40),p=optimize(t,m,6);validatePlan(t,m,p);
+  const m2=makeModel(40);m2.context_tokens=2048;check("context changes plan identity",optimize(t,m2,6).plan_id!==p.plan_id);
+  const x=makeModel(12);x.device_max_tensor_bytes=Object.fromEntries(t.devices.map(d=>[d.id,100]));check("individual tensor limit",optimize(t,x,3).admission==="NO_FIT");
+  check("concurrency cache cap",rejects(()=>simulate(t,m,p,{requests:32,tokens:1})));
+  check("empty unbound trace inconclusive",account([],{complete:true}).steady_state_no_weight_copy==="INCONCLUSIVE");
+  const coverage={topology_id:t.topology_id,plan_id:p.plan_id,runtime_id:p.runtime_id,model_digest:sha256(canonical(m.model)),scope:t.scope,decode_tokens:0,instrumentation:"all_backend_copy_paths",dropped_events:0,complete:true};
+  check("no decoded tokens inconclusive",traceReceipt(t,m,p,[],coverage).steady_state_no_weight_copy==="INCONCLUSIVE");
+  check("trace identity refusal",rejects(()=>traceReceipt(t,m,p,[],{...coverage,plan_id:"wrong"})));
+  check("positive zero-copy synthetic witness",traceReceipt(t,m,p,[],{...coverage,decode_tokens:1}).steady_state_no_weight_copy==="PASS");
+  const a=compareMatched(makeTopology(4,"native"),makeModel(4));check("matched three-way model comparison",a.cpu_only.status==="MODELLED"&&a.split_model.status==="PASS"&&a.independent_workers.status==="MODELLED");
+  return out;
+}
+export {extraTests, validateTopology, linkPath, transfer, makeTopology, makeModel, optimize, validatePlan, simulate, account, traceReceipt, compareMatched, launchHandoff, runTests, canonical, sha256};

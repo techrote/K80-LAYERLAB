@@ -1,0 +1,890 @@
+[
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-1-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 1,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-1-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-1-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 1,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-1-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-1-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 1,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-1-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-1-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 1,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 370.3703703703704
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-1-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-2-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 21865.206153846157,
+      "aggregate_tokens_per_second": 671.0965924812402
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 2,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 740.7407407407408
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-2-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-2-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22041.64923076923,
+      "aggregate_tokens_per_second": 670.7863266915167
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 2,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 740.7407407407408
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-2-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-2-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22041.64923076923,
+      "aggregate_tokens_per_second": 670.7863266915167
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 2,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 740.7407407407408
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-2-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-2-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22243.298461538456,
+      "aggregate_tokens_per_second": 670.4320883237548
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 2,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 740.7407407407408
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-2-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-4-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22395.618461538463,
+      "aggregate_tokens_per_second": 670.403132742271
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-4-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-4-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22924.9476923077,
+      "aggregate_tokens_per_second": 641.9284716386721
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-4-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-4-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22924.9476923077,
+      "aggregate_tokens_per_second": 641.9284716386721
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-4-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-4-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 23227.42153846153,
+      "aggregate_tokens_per_second": 626.7175223831543
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-4-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "NO_FIT"
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-6-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22395.618461538463,
+      "aggregate_tokens_per_second": 670.403132742271
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-6-native",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 225326.0307692311,
+      "aggregate_tokens_per_second": 51.55020129610093
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-6-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22924.9476923077,
+      "aggregate_tokens_per_second": 641.9284716386721
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-6-x1",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 226208.24615384632,
+      "aggregate_tokens_per_second": 51.25880536326823
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-6-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22924.9476923077,
+      "aggregate_tokens_per_second": 641.9284716386721
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-6-shared",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 226208.24615384632,
+      "aggregate_tokens_per_second": 51.25880536326823
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-4",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 4
+    },
+    "topology_id": "fictional-6-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 144000,
+      "aggregate_tokens_per_second": 55.55555555555556,
+      "required_host_bytes": 29498777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 22776.01386958221,
+      "aggregate_tokens_per_second": 649.6926941189571
+    },
+    "independent_workers": {
+      "status": "MODELLED",
+      "worker_count": 4,
+      "latency_us": 21600,
+      "aggregate_tokens_per_second": 1481.4814814814815
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  },
+  {
+    "scope": "modelled",
+    "model": {
+      "id": "fictional-variable-layer-40",
+      "revision": "fictional-v1",
+      "shard_sha256": [],
+      "decoder_layers": 40
+    },
+    "topology_id": "fictional-6-mixed",
+    "requests": 4,
+    "tokens": 8,
+    "cpu_only": {
+      "status": "MODELLED",
+      "latency_us": 1493333.3333333335,
+      "aggregate_tokens_per_second": 5.357142857142857,
+      "required_host_bytes": 69446777216
+    },
+    "split_model": {
+      "status": "PASS",
+      "latency_us": 226312.14156969945,
+      "aggregate_tokens_per_second": 51.22470536568951
+    },
+    "independent_workers": {
+      "status": "NO_FIT_OR_UNKNOWN"
+    },
+    "assumptions": "Decoder compute estimate only; host PLE and non-boundary graph operations not timed; workers replicate host allocation; independent worker load/copy contention not modelled."
+  }
+]
