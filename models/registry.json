@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "policy": "Candidate family index only. No artifact, license, runtime, capacity or quality admission. Revisions and shard digests must be independently authenticated and locally verified before execution.",
+  "candidates": [
+    {"id":"small-dense-control","source":"https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct","status":"UNVERIFIED","tier":"first CPU/dense control"},
+    {"id":"qwen3-4b","source":"https://huggingface.co/Qwen/Qwen3-4B","status":"UNVERIFIED","tier":"dense control"},
+    {"id":"dense-7-8b","source":"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct","status":"UNVERIFIED","tier":"larger dense control"},
+    {"id":"qwen3-30b-a3b","source":"https://huggingface.co/Qwen/Qwen3-30B-A3B","status":"UNVERIFIED","tier":"conventional MoE"},
+    {"id":"gpt-oss-20b","source":"https://huggingface.co/openai/gpt-oss-20b","status":"UNVERIFIED","tier":"secondary MoE"},
+    {"id":"qwen3.5-35b-a3b","source":"https://huggingface.co/Qwen/Qwen3.5-35B-A3B","status":"UNVERIFIED","tier":"hybrid research"},
+    {"id":"qwen3-next-80b-a3b","source":"https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct","status":"UNVERIFIED","tier":"stretch"},
+    {"id":"gpt-oss-120b","source":"https://huggingface.co/openai/gpt-oss-120b","status":"UNVERIFIED","tier":"stretch"},
+    {"id":"qwen4-35b-a3b","source":"https://huggingface.co/Qwen/Qwen4-35B-A3B","status":"BLOCKED","tier":"flagship; separate PLE and exact graph required"}
+  ]
+}
