@@ -1,0 +1,6 @@
+{
+  "requests": 4,
+  "tokens": 8,
+  "prefill_tokens": 16,
+  "microbatch": 4
+}

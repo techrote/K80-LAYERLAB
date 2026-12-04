@@ -12,7 +12,7 @@ function sha256(str){
 
 function planIdentity(t,m,p){const x={...p};delete x.plan_id;return "fabric-v1-"+sha256(canonical({topology:t,manifest:m,placement:x}));}
 
-function maxTensor(m,start,end){return Math.max(0,...m.layers.slice(start,end).flatMap(l=>l.tensors.map(x=>x.bytes)),start===0?m.embedding.bytes:0,end===m.layers.length?m.output.bytes:0);}
+function maxTensor(m,start,end){let x=Math.max(start===0?m.embedding.bytes:0,end===m.layers.length?m.output.bytes:0);for(const l of m.layers.slice(start,end))for(const tensor of l.tensors)x=Math.max(x,tensor.bytes);return x;}
 
 function fitsTensor(m,d,start,end){return m.device_max_tensor_bytes?.[d.id]==null?m.scope==="synthetic":maxTensor(m,start,end)<=m.device_max_tensor_bytes[d.id];}
 
@@ -107,7 +107,7 @@ function validateModel(m,t){
   if(m.device_max_tensor_bytes!==undefined){need(m.device_max_tensor_bytes&&typeof m.device_max_tensor_bytes==="object","tensor limits");for(const [k,v] of Object.entries(m.device_max_tensor_bytes)){need(t.devices.some(d=>d.id===k),"tensor limit device unknown");integer(v,"max tensor bytes",1);}}
   integer(m.context_tokens,"context",1);id(m.cache_dtype,"cache dtype");
   for(const k of ["host_workspace_bytes","host_reserve_bytes","host_staging_bytes","device_workspace_bytes","device_reserve_bytes","device_other_bytes","activation_bytes"])integer(m[k],k,k==="activation_bytes"?1:0);
-  const tensors=[];for(const l of m.layers){need(Array.isArray(l.tensors)&&l.tensors.length>0,"missing tensor metadata");tensors.push(...l.tensors);integer(l.kv_bytes,"KV bytes");integer(l.recurrent_bytes,"recurrent bytes");number(l.compute_us,"compute estimate",0.00001);}
+  const tensors=[];for(const l of m.layers){need(Array.isArray(l.tensors)&&l.tensors.length>0&&l.tensors.length<=4096,"missing or excessive tensor metadata");tensors.push(...l.tensors);integer(l.kv_bytes,"KV bytes");integer(l.recurrent_bytes,"recurrent bytes");number(l.compute_us,"compute estimate",0.00001);}
   need(Array.isArray(m.host_tensors),"host tensors");tensors.push(m.embedding,m.output,...m.host_tensors);for(const x of tensors){need(x,"missing tensor");id(x.name,"tensor name");integer(x.bytes,"tensor bytes");}unique(tensors,x=>x.name,"tensor name");for(const x of m.host_tensors)id(x.dtype,"host tensor dtype");
 }
 
@@ -154,7 +154,7 @@ function validatePlan(t,m,p){
 
 function simulate(t,m,p,options={}){
   validatePlan(t,m,p);need(p.admission==="FIT_ESTIMATE","simulation requires estimate");
-  const requests=integer(options.requests??1,"requests",1),tokens=integer(options.tokens??8,"tokens",1),prefill=integer(options.prefill_tokens??0,"prefill"),microbatch=integer(options.microbatch??1,"microbatch",1);need(requests<=32&&tokens<=256&&prefill<=2048&&microbatch<=64,"simulation limits");
+  const requests=integer(options.requests??1,"requests",1),tokens=integer(options.tokens??8,"tokens",1),prefill=integer(options.prefill_tokens??0,"prefill"),microbatch=integer(options.microbatch??1,"microbatch",1);need(requests<=32&&tokens<=256&&prefill<=2048&&microbatch<=64,"simulation limits");need(requests*(tokens+Math.ceil(prefill/microbatch))*(3*p.devices.length-2)<=100000,"simulation event budget exceeded");
   for(const d of p.devices)need(sum(Object.values(d.memory))+(requests-1)*sum([d.memory.kv_bytes,d.memory.recurrent_bytes])<=d.budget_bytes,"concurrent independent cache budget exceeded");
   const speed=options.speed??{};for(const [k,v] of Object.entries(speed)){need(p.devices.some(d=>d.id===k),"unknown device speed");number(v,"speed",0.00001);}
   const events=[],busy=new Map(),ready=Array(requests).fill(0),finish=Array(requests).fill(0);let unknown=false;
@@ -165,7 +165,9 @@ function simulate(t,m,p,options={}){
   for(let x=0;x<prefill;x+=microbatch)for(let r=0;r<requests;r++)run(r,"prefill",x,Math.min(microbatch,prefill-x));
   const prefillEnd=[...ready];for(let x=0;x<tokens;x++)for(let r=0;r<requests;r++)run(r,"decode",x,1);
   for(let r=0;r<requests;r++)finish[r]=ready[r];const makespan=Math.max(...finish);
-  return {scope:"modelled",status:unknown?"INCONCLUSIVE":"PASS",reason:unknown?"Unknown negotiated path":"Conservative resource serialization; no hardware observation; no PLE/extra graph traffic assumed",events,request_finish_us:unknown?null:finish,prefill_finish_us:unknown?null:prefillEnd,aggregate_tokens_per_second:unknown?null:requests*tokens*1e6/makespan,decode_tokens:requests*tokens};
+  let firstDecode=Infinity,lastDecode=0,firstPrefill=Infinity,lastPrefill=0;for(const e of events){if(e.stage==="decode"){firstDecode=Math.min(firstDecode,e.start_us);lastDecode=Math.max(lastDecode,e.end_us);}else{firstPrefill=Math.min(firstPrefill,e.start_us);lastPrefill=Math.max(lastPrefill,e.end_us);}}
+  const decodeWindow=lastDecode-firstDecode,prefillWindow=lastPrefill-firstPrefill;
+  return {scope:"modelled",status:unknown?"INCONCLUSIVE":"PASS",reason:unknown?"Unknown negotiated path":"Conservative resource serialization; no hardware observation; no PLE/extra graph traffic assumed",events,request_finish_us:unknown?null:finish,prefill_finish_us:unknown?null:prefillEnd,aggregate_tokens_per_second:unknown?null:requests*tokens*1e6/makespan,decode_window_us:unknown?null:decodeWindow,decode_window_tokens_per_second:unknown?null:requests*tokens*1e6/decodeWindow,prefill_window_us:unknown||prefill===0?null:prefillWindow,decode_tokens:requests*tokens};
 }
 
 function account(events,coverage){
@@ -236,4 +238,26 @@ function extraTests(){
   const a=compareMatched(makeTopology(4,"native"),makeModel(4));check("matched three-way model comparison",a.cpu_only.status==="MODELLED"&&a.split_model.status==="PASS"&&a.independent_workers.status==="MODELLED");
   return out;
 }
-export {extraTests, validateTopology, linkPath, transfer, makeTopology, makeModel, optimize, validatePlan, simulate, account, traceReceipt, compareMatched, launchHandoff, runTests, canonical, sha256};
+
+function estimateLoad(t,m,p,opts={}){
+  validatePlan(t,m,p);need(p.admission==="FIT_ESTIMATE","load requires fit estimate");const chunk=integer(opts.chunk_bytes??8*1024*1024,"chunk",1);need(chunk<=8*1024*1024,"load chunk bound");const rows=[];let total=0,unknown=false;
+  for(const d of p.devices){const bytes=d.memory.weights_bytes,full=Math.floor(bytes/chunk),rest=bytes%chunk;let us=0;for(const [n,count] of [[chunk,full],[rest,rest?1:0]])if(count){const x=transfer(t,"host",d.id,n,opts);if(x.modelled_us===null){unknown=true;us=null;break;}us+=count*x.modelled_us;}if(us!==null)total+=us;rows.push({from:"host",to:d.id,purpose:"weight",logical_bytes:bytes,modelled_api_copy_bytes:bytes,modelled_copy_count:full+(rest?1:0),observed_wire_bytes:null,modelled_us:us});}
+  return {scope:"modelled",stage:"load",status:unknown?"INCONCLUSIVE":"MODELLED",serial_load_us:unknown?null:total,rows,limitations:"GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."};
+}
+
+function moreTests(){
+  const names=[];const c=(n,v)=>{need(v,n);names.push(n);};const t=makeTopology(4,"mixed"),m=makeModel(7);
+  // Separate reference enumerates all combinations/orderings and cut points and recomputes
+  // budgets and objective without using optimize() or segment().
+  for(const strategy of ["equal-layer","byte-balanced","compute-aware","link-aware"]){
+    const speeds={gpu0:.8,gpu1:1.2,gpu2:.9,gpu3:1.1},n=3,p=optimize(t,m,n,strategy,speeds);
+    const targetN=m.layers.length/n,targetB=(m.layers.reduce((s,l)=>s+l.tensors.reduce((a,b)=>a+b.bytes,0),0)+m.embedding.bytes+m.output.bytes)/n,targetC=m.layers.reduce((s,l)=>s+l.compute_us,0)/n;
+    const reference=(order,cuts)=>{let cost=0;for(let k=0;k<n;k++){const start=cuts[k],end=cuts[k+1],d=t.devices.find(x=>x.id===order[k]);let w=0,kv=0,rc=0,compute=0;for(let i=start;i<end;i++){const l=m.layers[i];for(const tensor of l.tensors)w+=tensor.bytes;kv+=l.kv_bytes;rc+=l.recurrent_bytes;compute+=l.compute_us;}if(start===0)w+=m.embedding.bytes;if(end===m.layers.length)w+=m.output.bytes;if(w+kv+rc+m.device_workspace_bytes+m.device_reserve_bytes+m.device_other_bytes>d.memory_free_bytes)return Infinity;const work=compute/speeds[d.id]/targetC;cost+=strategy==="equal-layer"?((end-start)/targetN-1)**2:strategy==="byte-balanced"?(w/targetB-1)**2:(work-1)**2+.05*work;if(strategy==="link-aware"&&k){const prev=t.devices.find(x=>x.id===order[k-1]);cost+=(transfer(t,prev.id,d.id,m.activation_bytes).modelled_us??1e6)/targetC+(prev.board_id===d.board_id?0:.15);}}return cost;};
+    let best=Infinity;for(const a of t.devices)for(const b of t.devices)for(const d of t.devices)if(new Set([a.id,b.id,d.id]).size===3)for(let i=1;i<6;i++)for(let j=i+1;j<7;j++)best=Math.min(best,reference([a.id,b.id,d.id],[0,i,j,7]));
+    const actual=reference(p.devices.map(x=>x.id),[0,...p.devices.map(x=>x.layers[0].end)]);c("independent exhaustive "+strategy,Math.abs(best-actual)<1e-10);
+  }
+  const p=optimize(t,m,3);const s=simulate(t,m,p,{requests:2,tokens:4,prefill_tokens:4,microbatch:2});c("separate stage windows",s.decode_window_us>0&&s.prefill_window_us>0&&s.decode_window_tokens_per_second>0);
+  const load=estimateLoad(t,m,p);c("load bytes match GPU weights",load.rows.reduce((s,x)=>s+x.logical_bytes,0)===p.devices.reduce((s,d)=>s+d.memory.weights_bytes,0)&&load.rows.every(r=>r.observed_wire_bytes===null));
+  return names;
+}
+export {estimateLoad, moreTests, extraTests, validateTopology, linkPath, transfer, makeTopology, makeModel, optimize, validatePlan, simulate, account, traceReceipt, compareMatched, launchHandoff, runTests, canonical, sha256};
