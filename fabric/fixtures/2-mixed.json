@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "topology_id": "fictional-2-mixed",
+  "scope": "synthetic",
+  "host": {
+    "memory_total_bytes": 137438953472,
+    "memory_available_bytes": 120000000000,
+    "numa_nodes": 2,
+    "cpu_profile": "fictional-dual-root"
+  },
+  "devices": [
+    {
+      "id": "gpu0",
+      "board_id": "card0",
+      "ordinal": 1,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "leaf0"
+      ],
+      "numa_node": 0
+    },
+    {
+      "id": "gpu1",
+      "board_id": "card0",
+      "ordinal": 0,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "leaf1"
+      ],
+      "numa_node": 0
+    }
+  ],
+  "links": [
+    {
+      "id": "up0",
+      "upstream_id": null,
+      "generation": 1,
+      "width": 1,
+      "scope": "synthetic"
+    },
+    {
+      "id": "leaf0",
+      "upstream_id": "up0",
+      "generation": 3,
+      "width": 8,
+      "scope": "synthetic"
+    },
+    {
+      "id": "leaf1",
+      "upstream_id": "up0",
+      "generation": 3,
+      "width": 8,
+      "scope": "synthetic"
+    }
+  ],
+  "peer_access": [
+    {
+      "from": "gpu0",
+      "to": "gpu1",
+      "capability": "unknown",
+      "direct_copy_verified": null
+    },
+    {
+      "from": "gpu1",
+      "to": "gpu0",
+      "capability": "unknown",
+      "direct_copy_verified": null
+    }
+  ]
+}

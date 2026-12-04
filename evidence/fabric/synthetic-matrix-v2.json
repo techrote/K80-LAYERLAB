@@ -1,0 +1,3024 @@
+{
+  "scope": "synthetic/modelled",
+  "model": {
+    "id": "fictional-variable-layer-40",
+    "revision": "fictional-v1",
+    "shard_sha256": [],
+    "decoder_layers": 40
+  },
+  "assumptions": {
+    "efficiency": 0.65,
+    "latency_us": 15,
+    "activation_bytes": 4096
+  },
+  "rows": [
+    {
+      "topology_id": "fictional-1-native",
+      "plan_id": "fabric-v1-20726963f6180ab4e6f8db806a4cfd7fc3ecae55cd7847377b59fbf39c2b7077",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "plan_id": "fabric-v1-20726963f6180ab4e6f8db806a4cfd7fc3ecae55cd7847377b59fbf39c2b7077",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "plan_id": "fabric-v1-20726963f6180ab4e6f8db806a4cfd7fc3ecae55cd7847377b59fbf39c2b7077",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "plan_id": "fabric-v1-20726963f6180ab4e6f8db806a4cfd7fc3ecae55cd7847377b59fbf39c2b7077",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "plan_id": "fabric-v1-7a7878a0fcaf4d64d96ccc8db6139245e7a61bc8416ab2837e9bb77ab5c223dd",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "plan_id": "fabric-v1-7a7878a0fcaf4d64d96ccc8db6139245e7a61bc8416ab2837e9bb77ab5c223dd",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "plan_id": "fabric-v1-7a7878a0fcaf4d64d96ccc8db6139245e7a61bc8416ab2837e9bb77ab5c223dd",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "plan_id": "fabric-v1-7a7878a0fcaf4d64d96ccc8db6139245e7a61bc8416ab2837e9bb77ab5c223dd",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "plan_id": "fabric-v1-007d0f72911e02e82c40965697de0ba3b183288de60fcd6d761e9e3fc1a4943c",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "plan_id": "fabric-v1-007d0f72911e02e82c40965697de0ba3b183288de60fcd6d761e9e3fc1a4943c",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "plan_id": "fabric-v1-007d0f72911e02e82c40965697de0ba3b183288de60fcd6d761e9e3fc1a4943c",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "plan_id": "fabric-v1-007d0f72911e02e82c40965697de0ba3b183288de60fcd6d761e9e3fc1a4943c",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "plan_id": "fabric-v1-5c2d9b68211fc3dbf1d5d52d2d5f6b9a6e7577334d0aa6f93266b3bdc9f3980a",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "plan_id": "fabric-v1-5c2d9b68211fc3dbf1d5d52d2d5f6b9a6e7577334d0aa6f93266b3bdc9f3980a",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "plan_id": "fabric-v1-5c2d9b68211fc3dbf1d5d52d2d5f6b9a6e7577334d0aa6f93266b3bdc9f3980a",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "plan_id": "fabric-v1-5c2d9b68211fc3dbf1d5d52d2d5f6b9a6e7577334d0aa6f93266b3bdc9f3980a",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "plan_id": "fabric-v1-49e01cec289c66c3cd1a35305bbe532f7f8192aab7131d8685509da5023f1a05",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "plan_id": "fabric-v1-49e01cec289c66c3cd1a35305bbe532f7f8192aab7131d8685509da5023f1a05",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "plan_id": "fabric-v1-49e01cec289c66c3cd1a35305bbe532f7f8192aab7131d8685509da5023f1a05",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "plan_id": "fabric-v1-49e01cec289c66c3cd1a35305bbe532f7f8192aab7131d8685509da5023f1a05",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "plan_id": "fabric-v1-e4f8429146053a9853a730a540a7060ec409bb52b6f3eb0783c0c948a68cbcac",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "plan_id": "fabric-v1-e4f8429146053a9853a730a540a7060ec409bb52b6f3eb0783c0c948a68cbcac",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "plan_id": "fabric-v1-e4f8429146053a9853a730a540a7060ec409bb52b6f3eb0783c0c948a68cbcac",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "plan_id": "fabric-v1-e4f8429146053a9853a730a540a7060ec409bb52b6f3eb0783c0c948a68cbcac",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "plan_id": "fabric-v1-3482ab7684011e3a1bb9991e230d56605b5dbb24b3d196a1ce01547fa6020164",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "plan_id": "fabric-v1-3482ab7684011e3a1bb9991e230d56605b5dbb24b3d196a1ce01547fa6020164",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "plan_id": "fabric-v1-3482ab7684011e3a1bb9991e230d56605b5dbb24b3d196a1ce01547fa6020164",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "plan_id": "fabric-v1-3482ab7684011e3a1bb9991e230d56605b5dbb24b3d196a1ce01547fa6020164",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "plan_id": "fabric-v1-7d5353c14fb5b83a20e9378ab5d9705e221e0a88d2ff12de12ba6fd07f52f458",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "plan_id": "fabric-v1-7d5353c14fb5b83a20e9378ab5d9705e221e0a88d2ff12de12ba6fd07f52f458",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "plan_id": "fabric-v1-7d5353c14fb5b83a20e9378ab5d9705e221e0a88d2ff12de12ba6fd07f52f458",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "plan_id": "fabric-v1-7d5353c14fb5b83a20e9378ab5d9705e221e0a88d2ff12de12ba6fd07f52f458",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "plan_id": "fabric-v1-3ffb5d53ab88a26e6d6d5d8a6124f1132151a65edbf64eebbefe6de54f8ed8de",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "plan_id": "fabric-v1-3ffb5d53ab88a26e6d6d5d8a6124f1132151a65edbf64eebbefe6de54f8ed8de",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "plan_id": "fabric-v1-3ffb5d53ab88a26e6d6d5d8a6124f1132151a65edbf64eebbefe6de54f8ed8de",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "plan_id": "fabric-v1-3ffb5d53ab88a26e6d6d5d8a6124f1132151a65edbf64eebbefe6de54f8ed8de",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "plan_id": "fabric-v1-3e8d42e3fafdaf8ca9aec9a36f646704d37c50940c2bfee1a8b4229a5539f82f",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "plan_id": "fabric-v1-3e8d42e3fafdaf8ca9aec9a36f646704d37c50940c2bfee1a8b4229a5539f82f",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "plan_id": "fabric-v1-3e8d42e3fafdaf8ca9aec9a36f646704d37c50940c2bfee1a8b4229a5539f82f",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "plan_id": "fabric-v1-3e8d42e3fafdaf8ca9aec9a36f646704d37c50940c2bfee1a8b4229a5539f82f",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "plan_id": "fabric-v1-1482998f99bd42cda92727747169eb7906ff8b14711f8a15f1459ea195b59a5f",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "plan_id": "fabric-v1-1482998f99bd42cda92727747169eb7906ff8b14711f8a15f1459ea195b59a5f",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "plan_id": "fabric-v1-1482998f99bd42cda92727747169eb7906ff8b14711f8a15f1459ea195b59a5f",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "plan_id": "fabric-v1-1482998f99bd42cda92727747169eb7906ff8b14711f8a15f1459ea195b59a5f",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "plan_id": "fabric-v1-fcdd730b1d1ddacbc399cbc87456bf5239d3d338ddb7c997a7c1e8e0aef42801",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "plan_id": "fabric-v1-fcdd730b1d1ddacbc399cbc87456bf5239d3d338ddb7c997a7c1e8e0aef42801",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "plan_id": "fabric-v1-fcdd730b1d1ddacbc399cbc87456bf5239d3d338ddb7c997a7c1e8e0aef42801",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "plan_id": "fabric-v1-fcdd730b1d1ddacbc399cbc87456bf5239d3d338ddb7c997a7c1e8e0aef42801",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "load": null,
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "plan_id": "fabric-v1-608b1acd4b6d3316ebed8d15f27a76933b7cbb1692b4cf1ffb7cad6b8b5d4b7f",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 15436874.615384614,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 2364796.153846154
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 5850000000,
+            "modelled_api_copy_bytes": 5850000000,
+            "modelled_copy_count": 698,
+            "observed_wire_bytes": null,
+            "modelled_us": 2260470
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 2643009.2307692305
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6860000000,
+            "modelled_api_copy_bytes": 6860000000,
+            "modelled_copy_count": 818,
+            "observed_wire_bytes": null,
+            "modelled_us": 2650731.5384615385
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6880000000,
+            "modelled_api_copy_bytes": 6880000000,
+            "modelled_copy_count": 821,
+            "observed_wire_bytes": null,
+            "modelled_us": 2658468.846153846
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 7400000000,
+            "modelled_api_copy_bytes": 7400000000,
+            "modelled_copy_count": 883,
+            "observed_wire_bytes": null,
+            "modelled_us": 2859398.846153846
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.03076923106
+        ],
+        "session_tokens_per_second": 35.50410919097601,
+        "decode_window_tokens_per_second": 35.50410919097601,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1782715.107692332,
+          1801730.8615384866,
+          1820746.615384641,
+          1839762.3692307957
+        ],
+        "session_tokens_per_second": 17.393550675449024,
+        "decode_window_tokens_per_second": 39.0151993462842,
+        "prefill_window_us": 1246408.24615385
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "plan_id": "fabric-v1-96359040144432778bd1312500a8e808a29d84939bcc4f3b3b6b0b7b370ee146",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 15436874.615384616,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 2364796.153846154
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6780000000,
+            "modelled_api_copy_bytes": 6780000000,
+            "modelled_copy_count": 809,
+            "observed_wire_bytes": null,
+            "modelled_us": 2619827.3076923075
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6950000000,
+            "modelled_api_copy_bytes": 6950000000,
+            "modelled_copy_count": 829,
+            "observed_wire_bytes": null,
+            "modelled_us": 2685511.923076923
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 2635286.9230769235
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 2643009.2307692305
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 2488443.076923077
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "session_tokens_per_second": 35.50410919097601,
+        "decode_window_tokens_per_second": 35.50410919097601,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1851715.1076923322,
+          1871480.8615384868,
+          1891246.6153846413,
+          1911012.369230796
+        ],
+        "session_tokens_per_second": 16.745051217476085,
+        "decode_window_tokens_per_second": 37.40751127719462,
+        "prefill_window_us": 1291408.2461538503
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "plan_id": "fabric-v1-8590a05d538f346bcaa8508e511113549d6404b7c57faa1d0d5a5a3e4649daf5",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 15436874.615384616,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 2712555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 2662330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 2295250.3846153845
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 2635286.9230769235
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 2643009.2307692305
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 2488443.076923077
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "session_tokens_per_second": 35.50410919097601,
+        "decode_window_tokens_per_second": 35.50410919097601,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1793865.107692332,
+          1812980.8615384866,
+          1832096.615384641,
+          1851212.3692307957
+        ],
+        "session_tokens_per_second": 17.285969201521944,
+        "decode_window_tokens_per_second": 38.70141423526471,
+        "prefill_window_us": 1252408.24615385
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "plan_id": "fabric-v1-8590a05d538f346bcaa8508e511113549d6404b7c57faa1d0d5a5a3e4649daf5",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 15436874.615384616,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 2712555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 2662330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 2295250.3846153845
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 2635286.9230769235
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 2643009.2307692305
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 2488443.076923077
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "session_tokens_per_second": 35.50410919097601,
+        "decode_window_tokens_per_second": 35.50410919097601,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1793865.107692332,
+          1812980.8615384866,
+          1832096.615384641,
+          1851212.3692307957
+        ],
+        "session_tokens_per_second": 17.285969201521944,
+        "decode_window_tokens_per_second": 38.70141423526471,
+        "prefill_window_us": 1252408.24615385
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "plan_id": "fabric-v1-e26e083bf2b4a7458983009ace7183be9d86969a11bc52fa73717b9d76c27e8a",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307691,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 18841719.230769232
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 5850000000,
+            "modelled_api_copy_bytes": 5850000000,
+            "modelled_copy_count": 698,
+            "observed_wire_bytes": null,
+            "modelled_us": 18010470
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6860000000,
+            "modelled_api_copy_bytes": 6860000000,
+            "modelled_copy_count": 818,
+            "observed_wire_bytes": null,
+            "modelled_us": 21119962.307692308
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6880000000,
+            "modelled_api_copy_bytes": 6880000000,
+            "modelled_copy_count": 821,
+            "observed_wire_bytes": null,
+            "modelled_us": 21181545.769230768
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 7400000000,
+            "modelled_api_copy_bytes": 7400000000,
+            "modelled_copy_count": 883,
+            "observed_wire_bytes": null,
+            "modelled_us": 22782475.769230768
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1792970.8615384893,
+          1812096.892307721,
+          1831222.9230769528,
+          1850348.9538461845
+        ],
+        "session_tokens_per_second": 17.294035232372764,
+        "decode_window_tokens_per_second": 38.785746566322594,
+        "prefill_window_us": 1253465.9692307692
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "plan_id": "fabric-v1-460273d774b788cb7bb2152435ef4a8ced671db03bc855b558b5d3ade2192f71",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 18841719.230769232
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6780000000,
+            "modelled_api_copy_bytes": 6780000000,
+            "modelled_copy_count": 809,
+            "observed_wire_bytes": null,
+            "modelled_us": 20873673.46153846
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6950000000,
+            "modelled_api_copy_bytes": 6950000000,
+            "modelled_copy_count": 829,
+            "observed_wire_bytes": null,
+            "modelled_us": 21397050.384615384
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1861970.8615384889,
+          1881846.8923077206,
+          1901722.9230769523,
+          1921598.953846184
+        ],
+        "session_tokens_per_second": 16.652798408299645,
+        "decode_window_tokens_per_second": 37.19652774705265,
+        "prefill_window_us": 1298465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "plan_id": "fabric-v1-3ecfb3518f520e8e7d05911f41021ee02e015d6004b1b378c2ecb3b3734f0fe3",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 21612555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 21212330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 18287558.076923076
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "session_tokens_per_second": 17.18767750615233,
+        "decode_window_tokens_per_second": 38.47562674483597,
+        "prefill_window_us": 1259465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "plan_id": "fabric-v1-3ecfb3518f520e8e7d05911f41021ee02e015d6004b1b378c2ecb3b3734f0fe3",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 21612555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 21212330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 18287558.076923076
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "session_tokens_per_second": 17.18767750615233,
+        "decode_window_tokens_per_second": 38.47562674483597,
+        "prefill_window_us": 1259465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "plan_id": "fabric-v1-2832effc46e574457b56a43e75fd0f8134fe6ebb7d8a98ba6c87baacba81c891",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307691,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 18841719.230769232
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 5850000000,
+            "modelled_api_copy_bytes": 5850000000,
+            "modelled_copy_count": 698,
+            "observed_wire_bytes": null,
+            "modelled_us": 18010470
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6860000000,
+            "modelled_api_copy_bytes": 6860000000,
+            "modelled_copy_count": 818,
+            "observed_wire_bytes": null,
+            "modelled_us": 21119962.307692308
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6880000000,
+            "modelled_api_copy_bytes": 6880000000,
+            "modelled_copy_count": 821,
+            "observed_wire_bytes": null,
+            "modelled_us": 21181545.769230768
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 7400000000,
+            "modelled_api_copy_bytes": 7400000000,
+            "modelled_copy_count": 883,
+            "observed_wire_bytes": null,
+            "modelled_us": 22782475.769230768
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1792970.8615384893,
+          1812096.892307721,
+          1831222.9230769528,
+          1850348.9538461845
+        ],
+        "session_tokens_per_second": 17.294035232372764,
+        "decode_window_tokens_per_second": 38.785746566322594,
+        "prefill_window_us": 1253465.9692307692
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "plan_id": "fabric-v1-d3237fca6d433f1904f500b71333f6ded97227ee62331f1f6b5b6245010c2f99",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 18841719.230769232
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6780000000,
+            "modelled_api_copy_bytes": 6780000000,
+            "modelled_copy_count": 809,
+            "observed_wire_bytes": null,
+            "modelled_us": 20873673.46153846
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6950000000,
+            "modelled_api_copy_bytes": 6950000000,
+            "modelled_copy_count": 829,
+            "observed_wire_bytes": null,
+            "modelled_us": 21397050.384615384
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1861970.8615384889,
+          1881846.8923077206,
+          1901722.9230769523,
+          1921598.953846184
+        ],
+        "session_tokens_per_second": 16.652798408299645,
+        "decode_window_tokens_per_second": 37.19652774705265,
+        "prefill_window_us": 1298465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "plan_id": "fabric-v1-daef0ec0100749e8658222c88ac1416b752a539ba716030bcbbea7152ad42bfd",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 21612555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 21212330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 18287558.076923076
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "session_tokens_per_second": 17.18767750615233,
+        "decode_window_tokens_per_second": 38.47562674483597,
+        "prefill_window_us": 1259465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "plan_id": "fabric-v1-daef0ec0100749e8658222c88ac1416b752a539ba716030bcbbea7152ad42bfd",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 122994566.92307693,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 21612555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 21212330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 18287558.076923076
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "session_tokens_per_second": 35.3656426590175,
+        "decode_window_tokens_per_second": 35.3656426590175,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "session_tokens_per_second": 17.18767750615233,
+        "decode_window_tokens_per_second": 38.47562674483597,
+        "prefill_window_us": 1259465.9692307687
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "plan_id": "fabric-v1-6b10c5411c219fde2468d6649cb470ef222490828321b4d2aacd4c83dfe9b808",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 138190662.19836003,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 37672488.461538464
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 5850000000,
+            "modelled_api_copy_bytes": 5850000000,
+            "modelled_copy_count": 698,
+            "observed_wire_bytes": null,
+            "modelled_us": 36010470
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6860000000,
+            "modelled_api_copy_bytes": 6860000000,
+            "modelled_copy_count": 818,
+            "observed_wire_bytes": null,
+            "modelled_us": 21119962.307692308
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6880000000,
+            "modelled_api_copy_bytes": 6880000000,
+            "modelled_copy_count": 821,
+            "observed_wire_bytes": null,
+            "modelled_us": 10758117.420929324
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 7400000000,
+            "modelled_api_copy_bytes": 7400000000,
+            "modelled_copy_count": 883,
+            "observed_wire_bytes": null,
+            "modelled_us": 11571230.162046075
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "session_tokens_per_second": 35.34165432735551,
+        "decode_window_tokens_per_second": 35.34165432735551,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1794755.7643108268,
+          1813900.9875829865,
+          1833046.2108551462,
+          1852191.4341273059
+        ],
+        "session_tokens_per_second": 17.276831870825163,
+        "decode_window_tokens_per_second": 38.746088244535436,
+        "prefill_window_us": 1254694.2894181956
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "plan_id": "fabric-v1-5ab55e17e07b411c011192ab40d0707d10ab8122907b6ed1d2115fd304dc599a",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 142567233.8500586,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 6120000000,
+            "modelled_api_copy_bytes": 6120000000,
+            "modelled_copy_count": 730,
+            "observed_wire_bytes": null,
+            "modelled_us": 37672488.461538464
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6780000000,
+            "modelled_api_copy_bytes": 6780000000,
+            "modelled_copy_count": 809,
+            "observed_wire_bytes": null,
+            "modelled_us": 41735211.92307692
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6950000000,
+            "modelled_api_copy_bytes": 6950000000,
+            "modelled_copy_count": 829,
+            "observed_wire_bytes": null,
+            "modelled_us": 21397050.384615384
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 10695566.825458804
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 10070090.87075361
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "session_tokens_per_second": 35.34165432735551,
+        "decode_window_tokens_per_second": 35.34165432735551,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1863755.7643108268,
+          1883650.9875829865,
+          1903546.2108551462,
+          1923441.4341273059
+        ],
+        "session_tokens_per_second": 16.63684655650505,
+        "decode_window_tokens_per_second": 37.16005125890941,
+        "prefill_window_us": 1299694.2894181956
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "plan_id": "fabric-v1-b473e5c79e8f0528086f118a3a163d1024cf1993b1a6dd29296b65dbfd328f65",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 145674926.15775087,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 43212555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 42412330
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 18287558.076923076
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 20996825.384615388
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 10695566.825458804
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 10070090.87075361
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "session_tokens_per_second": 35.34165432735551,
+        "decode_window_tokens_per_second": 35.34165432735551,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1805905.7643108265,
+          1825150.9875829862,
+          1844396.210855146,
+          1863641.4341273056
+        ],
+        "session_tokens_per_second": 17.170684990154644,
+        "decode_window_tokens_per_second": 38.43659976193537,
+        "prefill_window_us": 1260694.2894181954
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "plan_id": "fabric-v1-fec4c59f95847528ec85a49a068b1d04b16dcc5d1e033c8aff15477fd8056175",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "load": {
+        "scope": "modelled",
+        "stage": "load",
+        "status": "MODELLED",
+        "serial_load_us": 146462743.41663414,
+        "rows": [
+          {
+            "from": "host",
+            "to": "gpu0",
+            "purpose": "weight",
+            "logical_bytes": 7020000000,
+            "modelled_api_copy_bytes": 7020000000,
+            "modelled_copy_count": 837,
+            "observed_wire_bytes": null,
+            "modelled_us": 43212555
+          },
+          {
+            "from": "host",
+            "to": "gpu1",
+            "purpose": "weight",
+            "logical_bytes": 6890000000,
+            "modelled_api_copy_bytes": 6890000000,
+            "modelled_copy_count": 822,
+            "observed_wire_bytes": null,
+            "modelled_us": 42412330
+          },
+          {
+            "from": "host",
+            "to": "gpu4",
+            "purpose": "weight",
+            "logical_bytes": 5940000000,
+            "modelled_api_copy_bytes": 5940000000,
+            "modelled_copy_count": 709,
+            "observed_wire_bytes": null,
+            "modelled_us": 9288260.92737212
+          },
+          {
+            "from": "host",
+            "to": "gpu5",
+            "purpose": "weight",
+            "logical_bytes": 6820000000,
+            "modelled_api_copy_bytes": 6820000000,
+            "modelled_copy_count": 814,
+            "observed_wire_bytes": null,
+            "modelled_us": 10664299.027723545
+          },
+          {
+            "from": "host",
+            "to": "gpu2",
+            "purpose": "weight",
+            "logical_bytes": 6840000000,
+            "modelled_api_copy_bytes": 6840000000,
+            "modelled_copy_count": 816,
+            "observed_wire_bytes": null,
+            "modelled_us": 21058393.846153844
+          },
+          {
+            "from": "host",
+            "to": "gpu3",
+            "purpose": "weight",
+            "logical_bytes": 6440000000,
+            "modelled_api_copy_bytes": 6440000000,
+            "modelled_copy_count": 768,
+            "observed_wire_bytes": null,
+            "modelled_us": 19826904.615384616
+          }
+        ],
+        "limitations": "GPU weight copies only. Excludes file IO, page faults, allocation, CPU PLE read/load and verification; no measurement."
+      },
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226312.14156969945
+        ],
+        "session_tokens_per_second": 35.34940699386279,
+        "decode_window_tokens_per_second": 35.34940699386279,
+        "prefill_window_us": null
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1805328.6457477638,
+          1824567.6634439765,
+          1843806.6811401893,
+          1863045.698836402
+        ],
+        "session_tokens_per_second": 17.176175560259292,
+        "decode_window_tokens_per_second": 38.449209822535984,
+        "prefill_window_us": 1260297.1325575942
+      }
+    }
+  ]
+}
