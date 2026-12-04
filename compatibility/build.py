@@ -5,7 +5,6 @@ import hashlib
 import json
 import pathlib
 import re
-import shutil
 import subprocess
 import sys
 
@@ -45,7 +44,8 @@ def build(a):
              '-DLLAMA_BUILD_SERVER=OFF','-DLLAMA_BUILD_APP=OFF','-DLLAMA_BUILD_UI=OFF',
              '-DLLAMA_BUILD_EXAMPLES=OFF','-DLLAMA_BUILD_MTMD=OFF','-DLLAMA_OPENSSL=OFF',
              '-DLLAMA_LLGUIDANCE=OFF','-DGGML_CCACHE=OFF','-DGGML_OPENMP=OFF',
-             '-DGGML_BLAS=OFF','-DGGML_CPU_ALL_VARIANTS=OFF','-DGGML_AVX=OFF','-DGGML_AVX2=OFF',
+             '-DGGML_BLAS=OFF','-DGGML_CPU_ALL_VARIANTS=OFF','-DGGML_CPU_REPACK=OFF',
+             '-DGGML_SSE42=OFF','-DGGML_AVX=OFF','-DGGML_AVX2=OFF','-DGGML_LLAMAFILE=OFF',
              '-DGGML_AVX512=OFF','-DGGML_FMA=OFF','-DGGML_F16C=OFF','-DGGML_BMI2=OFF',
              '-DFETCHCONTENT_FULLY_DISCONNECTED=ON','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON']
     if a.cuda:
@@ -55,11 +55,11 @@ def build(a):
         need('release 11.8,' in run([nvcc,'--version']), 'requires CUDA 11.8 nvcc')
         need('release 11.8,' in run([dump,'--version']), 'requires matching cuobjdump')
         gcc = run([cxx,'-dumpfullversion','-dumpversion'])
-        need(re.fullmatch(r'11\.[0-9.]+',gcc) is not None, 'candidate host profile requires GCC 11.x')
+        need(re.fullmatch(r'11\.[0-9.]+',gcc) is not None and run([cc,'-dumpfullversion','-dumpversion'])==gcc, 'candidate host profile requires matched GCC/G++ 11.x')
         flags += ['-DGGML_CUDA=ON','-DCMAKE_CUDA_ARCHITECTURES=37-real','-DGGML_CUDA_NO_VMM=ON',
                   '-DGGML_CUDA_GRAPHS=OFF','-DGGML_CUDA_FA=OFF','-DGGML_CUDA_NCCL=OFF',
                   '-DGGML_CUDA_NO_PEER_COPY=ON','-DGGML_CUDA_FORCE_MMQ=OFF','-DGGML_CUDA_FORCE_CUBLAS=OFF',
-                  '-DGGML_CUDA_CUB_3DOT2=OFF','-DGGML_CUDA_CCCL_VERSION=',
+                  ('-DGGML_CUDA_CCCL_VERSION=' if a.pin=='qwen4' else '-DGGML_CUDA_CUB_3DOT2=OFF'),
                   '-DCUDAToolkit_ROOT='+str(toolkit),'-DCMAKE_CUDA_COMPILER='+str(nvcc),'-DCMAKE_CUDA_HOST_COMPILER='+str(cxx)]
     else:
         flags += ['-DGGML_CUDA=OFF']
@@ -98,7 +98,7 @@ def inspect(a):
     need(p.is_file() and re.fullmatch(r'libggml-cuda\.so(?:\.[0-9]+)*',p.name),'requires actual backend shared object')
     before=sha(p); need('release 11.8,' in run([dump,'--version']),'requires matching CUDA 11.8 tool')
     elf=run([dump,'--list-elf',p]); sass=run([dump,'--gpu-architecture','sm_37','--dump-sass',p]); run([dump,'--list-ptx',p])
-    print(json.dumps({'backend_sha256':before,'functions':native_functions(elf,sass),'scope':'native_binary_inspection'})); need(sha(p)==before,'artifact changed')
+    functions=native_functions(elf,sass); need(sha(p)==before,'artifact changed'); print(json.dumps({'backend_sha256':before,'functions':functions,'scope':'native_binary_inspection'}))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
