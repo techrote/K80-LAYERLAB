@@ -1,0 +1,26 @@
+# Local build and experiment outputs
+build/
+.venv/
+__pycache__/
+*.py[cod]
+*.gguf
+*.gguf_file
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.cubin
+*.fatbin
+*.exe
+*.dll
+*.so
+*.zip
+*.tar
+*.tar.gz
+*.log
+.local/
+private/
+artifacts/
+model-cache/
+.env
+.env.*

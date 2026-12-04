@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "K80-LAYERLAB placement v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "topology_id",
+    "scope",
+    "model",
+    "runtime_id",
+    "context_tokens",
+    "cache_dtype",
+    "mode",
+    "admission",
+    "devices",
+    "host"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topology_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "synthetic",
+        "observed"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "shard_sha256",
+        "decoder_layers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shard_sha256": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "decoder_layers": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "runtime_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "context_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cache_dtype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "resident_layers",
+        "cpu_ple_gpu_layers",
+        "mixed_cpu_gpu",
+        "cpu_expert",
+        "expert_cache",
+        "cpu_only"
+      ]
+    },
+    "admission": {
+      "enum": [
+        "FIT_ESTIMATE",
+        "MARGINAL",
+        "NO_FIT",
+        "BLOCKED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "budget_bytes",
+          "layers",
+          "memory"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "budget_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end"
+              ],
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "memory": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "weights_bytes",
+              "kv_bytes",
+              "recurrent_bytes",
+              "workspace_bytes",
+              "reserve_bytes",
+              "other_bytes"
+            ],
+            "properties": {
+              "weights_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kv_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recurrent_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "workspace_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reserve_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "other_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "budget_bytes",
+        "layers",
+        "tensors",
+        "workspace_bytes",
+        "reserve_bytes",
+        "other_bytes"
+      ],
+      "properties": {
+        "budget_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "tensors": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "bytes",
+              "dtype"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dtype": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "workspace_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

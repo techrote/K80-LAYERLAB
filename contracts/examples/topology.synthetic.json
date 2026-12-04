@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "topology_id": "synthetic-3-k80-v1",
+  "scope": "synthetic",
+  "host": {
+    "memory_total_bytes": 137438953472,
+    "memory_available_bytes": 120000000000,
+    "numa_nodes": null,
+    "cpu_profile": null
+  },
+  "devices": [
+    {
+      "id": "gpu0",
+      "board_id": "card0",
+      "ordinal": 0,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink0"
+      ],
+      "numa_node": null
+    },
+    {
+      "id": "gpu1",
+      "board_id": "card0",
+      "ordinal": 1,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink0"
+      ],
+      "numa_node": null
+    },
+    {
+      "id": "gpu2",
+      "board_id": "card1",
+      "ordinal": 2,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink1"
+      ],
+      "numa_node": null
+    },
+    {
+      "id": "gpu3",
+      "board_id": "card1",
+      "ordinal": 3,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink1"
+      ],
+      "numa_node": null
+    },
+    {
+      "id": "gpu4",
+      "board_id": "card2",
+      "ordinal": 4,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink2"
+      ],
+      "numa_node": null
+    },
+    {
+      "id": "gpu5",
+      "board_id": "card2",
+      "ordinal": 5,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12000000000,
+      "memory_free_bytes": 10500000000,
+      "ecc": "unknown",
+      "link_ids": [
+        "uplink2"
+      ],
+      "numa_node": null
+    }
+  ],
+  "links": [
+    {
+      "id": "uplink0",
+      "upstream_id": null,
+      "generation": 2,
+      "width": 1,
+      "scope": "synthetic"
+    },
+    {
+      "id": "uplink1",
+      "upstream_id": null,
+      "generation": 2,
+      "width": 1,
+      "scope": "synthetic"
+    },
+    {
+      "id": "uplink2",
+      "upstream_id": null,
+      "generation": 2,
+      "width": 1,
+      "scope": "synthetic"
+    }
+  ],
+  "peer_access": [
+    {
+      "from": "gpu0",
+      "to": "gpu1",
+      "capability": "unknown",
+      "direct_copy_verified": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-receipt-not-run",
+  "stage": "decode",
+  "scope": "synthetic",
+  "status": "NOT RUN",
+  "reason": "Bootstrap fixture; no execution, source build or hardware.",
+  "source_commit": null,
+  "build_id": null,
+  "model_id": "fictional-4-layer-ple-fixture",
+  "topology_id": "synthetic-3-k80-v1",
+  "plan_id": "synthetic-ple-plan",
+  "limits": {
+    "max_seconds": 30,
+    "repetitions": 1,
+    "max_generated_tokens": 32
+  },
+  "metrics": [
+    {
+      "name": "decode_throughput",
+      "unit": "tokens/s",
+      "value": null,
+      "kind": "unavailable",
+      "sample_count": 0,
+      "device_id": null
+    }
+  ],
+  "artifacts": []
+}

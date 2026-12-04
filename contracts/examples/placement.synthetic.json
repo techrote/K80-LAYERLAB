@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "plan_id": "synthetic-ple-plan",
+  "topology_id": "synthetic-3-k80-v1",
+  "scope": "synthetic",
+  "model": {
+    "id": "fictional-4-layer-ple-fixture",
+    "revision": null,
+    "shard_sha256": [],
+    "decoder_layers": 4
+  },
+  "runtime_id": null,
+  "context_tokens": 1024,
+  "cache_dtype": "f16",
+  "mode": "cpu_ple_gpu_layers",
+  "admission": "FIT_ESTIMATE",
+  "reason": "Illustrative arithmetic only; no real model or allocation.",
+  "devices": [
+    {
+      "id": "gpu0",
+      "budget_bytes": 10500000000,
+      "layers": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "memory": {
+        "weights_bytes": 3000000000,
+        "kv_bytes": 250000000,
+        "recurrent_bytes": 100000000,
+        "workspace_bytes": 500000000,
+        "reserve_bytes": 1000000000,
+        "other_bytes": 0
+      }
+    },
+    {
+      "id": "gpu1",
+      "budget_bytes": 10500000000,
+      "layers": [
+        {
+          "start": 2,
+          "end": 4
+        }
+      ],
+      "memory": {
+        "weights_bytes": 3000000000,
+        "kv_bytes": 250000000,
+        "recurrent_bytes": 100000000,
+        "workspace_bytes": 500000000,
+        "reserve_bytes": 1000000000,
+        "other_bytes": 0
+      }
+    }
+  ],
+  "host": {
+    "budget_bytes": 120000000000,
+    "layers": [],
+    "tensors": [
+      {
+        "name": "fictional_ple",
+        "bytes": 40960000000,
+        "dtype": "bf16"
+      }
+    ],
+    "workspace_bytes": 1000000000,
+    "reserve_bytes": 8000000000,
+    "other_bytes": 0
+  }
+}
