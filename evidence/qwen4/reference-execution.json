@@ -1,0 +1,194 @@
+{
+  "scope": "host_cpu",
+  "execution": "V8 JS isolate; direct function objects serialized to reference.mjs and test runner; not Node CLI or real llama.cpp",
+  "source_base": "c4863a7d2522426a25b292f69e5d162425a278db",
+  "sourceTreeBase": "91ab1e387aca4b5382dcfb36991ed4f910eb7c8a",
+  "tests": [
+    {
+      "name": "hash exact expected",
+      "status": "PASS"
+    },
+    {
+      "name": "trigram distinct",
+      "status": "PASS"
+    },
+    {
+      "name": "EOS cuts prior tokens",
+      "status": "PASS"
+    },
+    {
+      "name": "current EOS still sees predecessors",
+      "status": "PASS"
+    },
+    {
+      "name": "missing cached predecessor",
+      "status": "PASS"
+    },
+    {
+      "name": "uint64 wrap exact",
+      "status": "PASS"
+    },
+    {
+      "name": "independent sequence state",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reset",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid head bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe numeric multipliers",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid token",
+      "status": "PASS"
+    },
+    {
+      "name": "row block bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "bad row alignment",
+      "status": "PASS"
+    },
+    {
+      "name": "fp16 subnormal",
+      "status": "PASS"
+    },
+    {
+      "name": "BF16 signed decode",
+      "status": "PASS"
+    },
+    {
+      "name": "Q8 signed values",
+      "status": "PASS"
+    },
+    {
+      "name": "Q5 high bit and halves",
+      "status": "PASS"
+    },
+    {
+      "name": "IQ4 nonlinear halves",
+      "status": "PASS"
+    },
+    {
+      "name": "multi-block offset",
+      "status": "PASS"
+    },
+    {
+      "name": "truncated row rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "nonfinite rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "selected rows only with duplicate accounting",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid row index",
+      "status": "PASS"
+    },
+    {
+      "name": "matching manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest mismatched hash constants",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest mismatch tokenizer",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest duplicate PLE",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest actual bytes mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "sparse tail always retained",
+      "status": "PASS"
+    },
+    {
+      "name": "stable tie",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid sparse budget",
+      "status": "PASS"
+    },
+    {
+      "name": "chunked causal convolution parity",
+      "status": "PASS"
+    },
+    {
+      "name": "recurrent delta hand control",
+      "status": "PASS"
+    },
+    {
+      "name": "four residual streams",
+      "status": "PASS"
+    },
+    {
+      "name": "routed/shared experts",
+      "status": "PASS"
+    },
+    {
+      "name": "single GPU no fit",
+      "status": "PASS"
+    },
+    {
+      "name": "six device plan covers exact trunk",
+      "status": "PASS"
+    },
+    {
+      "name": "host cap fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "individual tensor cap fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "actual planning forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "matrix full factorial",
+      "status": "PASS"
+    },
+    {
+      "name": "four streams and host stage accounting",
+      "status": "PASS"
+    },
+    {
+      "name": "no unsupported launch",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded preview only",
+      "status": "PASS"
+    }
+  ],
+  "exit_code": 0,
+  "model": null,
+  "runtime": null,
+  "topology": null,
+  "limitations": [
+    "JS engine version not exposed",
+    "No model weights or GGUF bytes",
+    "No CUDA/device access",
+    "No timing claim"
+  ]
+}
