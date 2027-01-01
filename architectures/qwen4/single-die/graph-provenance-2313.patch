@@ -1,0 +1,163 @@
+--- a/ggml-cpu.c
++++ b/ggml-cpu.c
+@@ -3513,6 +3513,149 @@
+     return 0;
+ }
+ 
++// Metadata-only diagnostics for the narrowly requested actual Layer38 route.
++// Never inspect data values or pointers' addresses. Graph indices/temporary
++// labels identify relationships inside this CPU partition, NOT model ownership.
++static int k80_meta_graph_node(const struct ggml_cgraph * g, const struct ggml_tensor * t) {
++    if (!t) return -1;
++    for (int i = 0; i < g->n_nodes; ++i) if (g->nodes[i] == t) return i;
++    return -1;
++}
++static int k80_meta_graph_leaf(const struct ggml_cgraph * g, const struct ggml_tensor * t) {
++    if (!t) return -1;
++    for (int i = 0; i < g->n_leafs; ++i) if (g->leafs[i] == t) return i;
++    return -1;
++}
++static int k80_meta_consumers(const struct ggml_cgraph * g, const struct ggml_tensor * t) {
++    int count = 0;
++    for (int i = 0; i < g->n_nodes; ++i) {
++        const struct ggml_tensor * node = g->nodes[i];
++        bool uses = node->view_src == t;
++        for (int j = 0; j < GGML_MAX_SRC; ++j) uses = uses || node->src[j] == t;
++        count += uses;
++    }
++    return count;
++}
++#define K80_META_CAP 256
++struct k80_meta_table {
++    const struct ggml_tensor * tensors[K80_META_CAP];
++    int count;
++    bool overflow;
++};
++static int k80_meta_label(struct k80_meta_table * table, const struct ggml_tensor * t) {
++    if (!t) return -1;
++    for (int i = 0; i < table->count; ++i) if (table->tensors[i] == t) return i;
++    if (table->count == K80_META_CAP) { table->overflow = true; return -2; }
++    const int label = table->count++;
++    table->tensors[label] = t;
++    return label;
++}
++static bool k80_meta_single_anchor(const struct ggml_tensor * t, int width) {
++    return t && t->ne[0] == width && t->ne[1] == 8 && t->ne[2] == 1 && t->ne[3] == 1 &&
++        t->op == GGML_OP_MUL_MAT_ID && t->src[2] && t->src[2]->type == GGML_TYPE_I32 &&
++        t->src[2]->ne[0] == 8 && t->src[2]->ne[1] == 1 &&
++        t->src[2]->ne[2] == 1 && t->src[2]->ne[3] == 1;
++}
++static void k80_meta_graph38(const struct ggml_cgraph * g) {
++    // Labels locate diagnostic anchors only; no acceptance based on names.
++    static const char * names[] = {"ffn_moe_gate-38", "ffn_moe_up-38", "ffn_moe_down-38", "ffn_moe_out-38"};
++    int at[4] = {-1, -1, -1, -1};
++    bool duplicate = false;
++    for (int i = 0; i < g->n_nodes; ++i) {
++        for (int j = 0; j < 4; ++j) if (!strcmp(g->nodes[i]->name, names[j])) {
++            if (at[j] >= 0) duplicate = true;
++            at[j] = i;
++        }
++    }
++    // Not all partitions contain this layer. Do not count those as a trace.
++    if (at[0] < 0 && at[1] < 0 && at[2] < 0 && at[3] < 0) return;
++    if (duplicate || at[0] < 0 || at[1] < 0 || at[2] < 0 || at[3] < 0) {
++        fprintf(stderr, "K80_GRAPH_META38 refusal=missing_or_duplicate_anchors cpu_partition_only=1\n");
++        return;
++    }
++    const struct ggml_tensor * gate = g->nodes[at[0]], *up = g->nodes[at[1]], *down = g->nodes[at[2]], *out = g->nodes[at[3]];
++    if (!k80_meta_single_anchor(gate, 512) || !k80_meta_single_anchor(up, 512) ||
++        !k80_meta_single_anchor(down, 2048) || out->ne[0] != 2048 ||
++        out->ne[1] != 1 || out->ne[2] != 1 || out->ne[3] != 1) {
++        fprintf(stderr, "K80_GRAPH_META38 refusal=not_single_token_separate_top8 cpu_partition_only=1\n");
++        return;
++    }
++    const int first = at[0] < at[1] ? at[0] : at[1];
++    if (at[2] <= at[0] || at[2] <= at[1] || at[3] < at[2] || at[3] - first > 64) {
++        fprintf(stderr, "K80_GRAPH_META38 refusal=unexpected_local_span cpu_partition_only=1\n");
++        return;
++    }
++    struct k80_meta_table table = {0};
++    // Include all local nodes in the routed span, then one-level source and
++    // view relationships. Also include the immediate route provenance ancestors
++    // with bounded depth; do not crawl into previous layers or parameter banks.
++    for (int i = first; i <= at[3]; ++i) k80_meta_label(&table, g->nodes[i]);
++    const int span_count = table.count;
++    for (int i = 0; i < span_count; ++i) {
++        const struct ggml_tensor * t = table.tensors[i];
++        for (int j = 0; j < GGML_MAX_SRC; ++j) k80_meta_label(&table, t->src[j]);
++        k80_meta_label(&table, t->view_src);
++    }
++    // Walk just router ID and weighted multiply's immediate input ancestry,
++    // retaining shape and edge evidence without reading router or weight data.
++    const struct ggml_tensor * frontier[16] = {gate->src[2], up->src[2], down->src[2]};
++    int nf = 3;
++    for (int i = first; i <= at[3] && nf < 16; ++i) {
++        const struct ggml_tensor * t = g->nodes[i];
++        if (t->op == GGML_OP_MUL && t->src[0] == down) frontier[nf++] = t->src[1];
++    }
++    for (int level = 0; level < 5 && nf > 0; ++level) {
++        const struct ggml_tensor * next[16] = {0}; int nn = 0;
++        for (int i = 0; i < nf; ++i) {
++            const struct ggml_tensor * t = frontier[i];
++            if (!t) continue;
++            k80_meta_label(&table, t);
++            // Stop at logits or unmatched ops: beyond this is outside routed provenance.
++            if (t->op == GGML_OP_MUL_MAT || t->op == GGML_OP_MUL_MAT_ID || t->op == GGML_OP_NONE) continue;
++            for (int j = 0; j < GGML_MAX_SRC; ++j) if (t->src[j]) {
++                k80_meta_label(&table, t->src[j]);
++                bool seen = false; for (int k = 0; k < nn; ++k) seen = seen || next[k] == t->src[j];
++                if (!seen) { if (nn == 16) table.overflow = true; else next[nn++] = t->src[j]; }
++            }
++            k80_meta_label(&table, t->view_src);
++        }
++        memcpy(frontier, next, sizeof(frontier)); nf = nn;
++    }
++    // Ensure every declared reference has a label before serialization.
++    // Bound expansion to one extra level, not a full graph walk.
++    const int label_count = table.count;
++    for (int i = 0; i < label_count; ++i) {
++        const struct ggml_tensor * t = table.tensors[i];
++        for (int j = 0; j < GGML_MAX_SRC; ++j) k80_meta_label(&table, t->src[j]);
++        k80_meta_label(&table, t->view_src);
++    }
++    if (table.overflow) {
++        fprintf(stderr, "K80_GRAPH_META38 refusal=metadata_bound cpu_partition_only=1\n");
++        return;
++    }
++    fprintf(stderr, "K80_GRAPH_META38 begin layer=38 cpu_partition_only=1 outside_consumers_unknown=1 publish_allowed=0 metadata_labels=%d span_nodes=%d gate=%d up=%d down=%d out=%d\n",
++        table.count, at[3] - first + 1, k80_meta_label(&table,gate), k80_meta_label(&table,up), k80_meta_label(&table,down), k80_meta_label(&table,out));
++    for (int i = 0; i < table.count; ++i) {
++        const struct ggml_tensor * t = table.tensors[i];
++        fprintf(stderr, "K80_GRAPH_META38 tensor label=%d node=%d leaf=%d op=%d type=%d ne=%lld,%lld,%lld,%lld nb=%zu,%zu,%zu,%zu flags=%d local_consumers=%d view_offs=%zu",
++            i, k80_meta_graph_node(g,t), k80_meta_graph_leaf(g,t), (int)t->op, (int)t->type,
++            (long long)t->ne[0], (long long)t->ne[1], (long long)t->ne[2], (long long)t->ne[3],
++            t->nb[0], t->nb[1], t->nb[2], t->nb[3], t->flags, k80_meta_consumers(g,t), t->view_offs);
++        // A source outside the bounded set is printed -2, not confused with NULL (-1).
++        for (int j = 0; j < GGML_MAX_SRC; ++j) {
++            const struct ggml_tensor * source = t->src[j];
++            int label = source ? -2 : -1;
++            for (int k = 0; k < table.count; ++k) if (table.tensors[k] == source) label = k;
++            fprintf(stderr, " src%d=%d", j, label);
++        }
++        int view = t->view_src ? -2 : -1;
++        for (int k = 0; k < table.count; ++k) if (table.tensors[k] == t->view_src) view = k;
++        fprintf(stderr, " view=%d params0=%d params1=%d\n", view, t->op_params[0], t->op_params[1]);
++    }
++    fprintf(stderr, "K80_GRAPH_META38 end metadata_only=1 no_values_read=1 outside_consumers_unknown=1 publish_allowed=0\n");
++}
++#undef K80_META_CAP
++
+ static thread_ret_t ggml_graph_compute_thread(void * data) {
+     struct ggml_compute_state * state = (struct ggml_compute_state *) data;
+     struct ggml_threadpool    * tp    = state->threadpool;
+@@ -3540,6 +3683,10 @@
+ #else
+     GGML_PRINT_DEBUG("thread #%d compute-start cplan %p last-graph %d\n", state->ith, (const void *)cplan, state->last_graph);
+ #endif
++
++    // Explicit opt-in diagnostics only, no alternate execution or tensor-data reads.
++    const char * k80_meta_env = state->ith == 0 ? getenv("K80_GRAPH_PROVENANCE_38") : NULL;
++    if (k80_meta_env && !strcmp(k80_meta_env, "1")) k80_meta_graph38(cgraph);
+ 
+     const bool moe_profile = state->ith == 0 && getenv("K80_MOE_LAYER_CPU");
+     int moe_layer = -1, moe_nodes = 0, moe_stage = 0;
