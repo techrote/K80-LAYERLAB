@@ -1,0 +1,74 @@
+{
+  "scope": "offline NVRTC/PTX/ptxas/SASS compile only; no CUDA driver or GPU launch",
+  "nvrtc": "11.4",
+  "tool_sha256": {
+    "nvrtc64_112_0.dll": "43c323524fec22f4a41135fc85699152edc31d9725ea0b444821acdf5c496631",
+    "nvrtc-builtins64_114.dll": "b6f328deb83e29a1094d50bbdfb570432addacf1c9f2a3828b6dfb1a2bca70f6",
+    "ptxas.exe": "5642c3fa4cd655deb27288c9ce416fdfd8aff894f6e45073762e1ac124ca7b9f",
+    "nvdisasm.exe": "22424c29c14080a9a19977714e38bbffbc2aad953bcc367e929d6e7a7c59a3e2"
+  },
+  "source_sha256": "027b524ff511655baf45cdb0a1ecf948bf8562c2b2383b1279d0735a9cf09c4b",
+  "artifacts": {
+    "q8q8-group4-warp4.ptx": "ac964deb4eb379b676898c295097f027fdd70951578831e60ea21ba6267c6519",
+    "q8q8-group4-warp4.cubin": "95f4749ad4ece56d5215007ddb7254e3cbfe269802c8e9720ac5291ea6a72262",
+    "q8q8-group4-warp4.sass": "6bf318897f99d3828239e2d7571a7c1afa072cce94b638353da6dd324f7180e2"
+  },
+  "nvrtc_log": "",
+  "wrong_target_exit": 6,
+  "wrong_target_log": "q8q8_group4_warp4.cu(5): catastrophic error: #error directive: \"Q8xQ8 grouped kernel is a compute_37 candidate only\"\n\n1 catastrophic error detected in the compilation of \"q8q8_group4_warp4.cu\".\nCompilation terminated.\n",
+  "ptxas_log": "ptxas q8q8-group4-warp4.ptx, line 287; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 293; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 390; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 393; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 402; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 405; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 414; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 417; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 426; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 429; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 438; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 441; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'q8q8_group4_warp4' for 'sm_37'\nptxas info    : Function properties for q8q8_group4_warp4\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 29 registers, 352 bytes cmem[0], 4 bytes cmem[2]\n",
+  "sass_counts": {
+    "SHFL": 11,
+    "BAR": 1,
+    "LDG": 0,
+    "LDS": 5,
+    "STS": 9,
+    "FFMA": 0,
+    "DP4A": 0
+  },
+  "reserved_shared": "dynamic shared as q8q8_plan; not actual occupancy",
+  "host": "XeonRig",
+  "prior_source": "8ec9d3abdc8812aaf29c877b3804f09af6f786a8",
+  "actual_integration_reference": "a38a69b69e0b7cbdf725b809c424c4a9d4396222",
+  "sass_header": ".headerflags\t@\"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_SM37 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM37)\"",
+  "sass_aligned_ld_e_u16_instruction_sites": 14,
+  "host_fixture": {
+    "exit": 0,
+    "compiler": "MSVC 14.44 /O2 /std:c++17 /fp:strict /EHsc /W4 /WX",
+    "checks": 12615,
+    "log": "shape nb=1 rows=1 max_abs=0\nshape nb=7 rows=3 max_abs=5.9884e-07\nshape nb=9 rows=5 max_abs=2.22893e-05\nshape nb=65 rows=13 max_abs=9.87792e-05\nshape nb=256 rows=260 max_abs=0.00643542\nshape nb=64 rows=12288 max_abs=0.000370031\nQ8Q8_GROUP4_CPU_PASS checks=12615\n",
+    "log_sha256": "093a365dd1fbf71908ac0c4ea747fd418c516e5966b0e5c08baddfc97988a030",
+    "exe_sha256": "a571c9111e46d46fc5f49f469cb49fa87dc4a40d5a48a3441b7c76e8c902c826"
+  },
+  "handoff": {
+    "name": "q8q8_group4_warp4",
+    "args": [
+      "device_w_u64",
+      "device_x_u64",
+      "device_out_u64",
+      "block_count_u32",
+      "row_count_u32"
+    ],
+    "qkv0": {
+      "nb": 64,
+      "rows": 12288,
+      "grid_x": 3072,
+      "block_x": 128,
+      "shared_bytes": 2432,
+      "weight_bytes": 26738688,
+      "activation_bytes": 2176,
+      "output_bytes": 49152
+    },
+    "hc": {
+      "nb": 256,
+      "rows": 260,
+      "grid_x": 65,
+      "block_x": 128,
+      "shared_bytes": 9728,
+      "weight_bytes": 2263040,
+      "activation_bytes": 8704,
+      "output_bytes": 1040
+    }
+  },
+  "disposition": "compile/CPU qualified, HOLD physical device validation and timing"
+}
