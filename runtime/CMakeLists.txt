@@ -44,3 +44,12 @@ if(LAYERLAB_BUILD_SM37)
     $<$<COMPILE_LANGUAGE:CUDA>:--ftz=false>)
   # Deliberately no add_test() for physical witness.
 endif()
+
+# KAT qwen35moe single-sequence recurrent reference; bounded CPU only.
+add_executable(layerlab-kat-gdn-test kepler/test_kat_gdn.cpp)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(layerlab-kat-gdn-test PRIVATE -Wall -Wextra -Werror -ffp-contract=off)
+elseif(MSVC)
+  target_compile_options(layerlab-kat-gdn-test PRIVATE /fp:strict)
+endif()
+add_test(NAME kat_gdn_host COMMAND layerlab-kat-gdn-test)
