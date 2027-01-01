@@ -1,0 +1,590 @@
+{
+  "root_cause": "Original second shfl_down computed peer without adding it; all-ones result exactly half. Unconditional XOR subgroup reduction fixes this.",
+  "original_failure": {
+    "pci": "0000:0B:00.0",
+    "cubin_sha256": "95f4749ad4ece56d5215007ddb7254e3cbfe269802c8e9720ac5291ea6a72262",
+    "checks": [
+      {
+        "nb": 1,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 16.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 2,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 48.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 3,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 96.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 4,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 160.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 7,
+        "rows": 3,
+        "nonfinite": "none",
+        "max_abs": 480.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 8,
+        "rows": 4,
+        "nonfinite": "none",
+        "max_abs": 576.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 9,
+        "rows": 5,
+        "nonfinite": "none",
+        "max_abs": 656.0,
+        "nan_count": 0
+      }
+    ],
+    "telemetry": [
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "1",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "5",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ]
+    ]
+  },
+  "corrected_randomized": {
+    "pci": "0000:0B:00.0",
+    "cubin_sha256": "b2bbb4928f799b249bbb258b220e93a85c98f7a26c25f5987bf38e1d11cb0d75",
+    "checks": [
+      {
+        "nb": 1,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 7,
+        "rows": 3,
+        "nonfinite": "none",
+        "max_abs": 4.684552550315857e-07,
+        "nan_count": 0
+      },
+      {
+        "nb": 9,
+        "rows": 5,
+        "nonfinite": "none",
+        "max_abs": 3.400491550564766e-06,
+        "nan_count": 0
+      },
+      {
+        "nb": 128,
+        "rows": 3072,
+        "nonfinite": "none",
+        "max_abs": 0.0020766681554960087,
+        "nan_count": 0
+      },
+      {
+        "nb": 256,
+        "rows": 7,
+        "nonfinite": "none",
+        "max_abs": 0.0013058720123808598,
+        "nan_count": 0
+      },
+      {
+        "nb": 9,
+        "rows": 5,
+        "nonfinite": "weights",
+        "max_abs": 3.238090084778378e-05,
+        "nan_count": 1
+      },
+      {
+        "nb": 9,
+        "rows": 5,
+        "nonfinite": "activation",
+        "max_abs": 0,
+        "nan_count": 5
+      }
+    ],
+    "telemetry": [
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "1",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "1",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "35",
+          "7",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "35",
+          "17",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "35",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "35",
+          "5",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ]
+    ]
+  },
+  "corrected_deterministic": {
+    "pci": "0000:0B:00.0",
+    "cubin_sha256": "b2bbb4928f799b249bbb258b220e93a85c98f7a26c25f5987bf38e1d11cb0d75",
+    "checks": [
+      {
+        "nb": 1,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 2,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 3,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 4,
+        "rows": 1,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 7,
+        "rows": 3,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 8,
+        "rows": 4,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      },
+      {
+        "nb": 9,
+        "rows": 5,
+        "nonfinite": "none",
+        "max_abs": 0.0,
+        "nan_count": 0
+      }
+    ],
+    "telemetry": [
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "0",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "1",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "32",
+          "1",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "0",
+          "65"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ],
+      [
+        [
+          "00000000:0B:00.0",
+          "33",
+          "5",
+          "9"
+        ],
+        [
+          "00000000:0C:00.0",
+          "35",
+          "0",
+          "9"
+        ]
+      ]
+    ]
+  },
+  "compile": {
+    "scope": "offline NVRTC/PTX/ptxas/SASS compile only; no CUDA driver or GPU launch",
+    "nvrtc": "11.4",
+    "tool_sha256": {
+      "nvrtc64_112_0.dll": "43c323524fec22f4a41135fc85699152edc31d9725ea0b444821acdf5c496631",
+      "nvrtc-builtins64_114.dll": "b6f328deb83e29a1094d50bbdfb570432addacf1c9f2a3828b6dfb1a2bca70f6",
+      "ptxas.exe": "5642c3fa4cd655deb27288c9ce416fdfd8aff894f6e45073762e1ac124ca7b9f",
+      "nvdisasm.exe": "22424c29c14080a9a19977714e38bbffbc2aad953bcc367e929d6e7a7c59a3e2"
+    },
+    "source_sha256": "7f632c9b1cade69c25afc287408ed4cab3a32ca52fce6b8a3b215d8dd129577c",
+    "artifacts": {
+      "q8q8-group4-warp4.ptx": "ce5d68e6104f591e716bc6f87cb6ada7db5dfe7bb5cb0e46b140f87e5ea1c3ff",
+      "q8q8-group4-warp4.cubin": "b2bbb4928f799b249bbb258b220e93a85c98f7a26c25f5987bf38e1d11cb0d75",
+      "q8q8-group4-warp4.sass": "0b17f28279f4fab17c881ac92660d292f61baf35e6d8a17b8d448d2e89251f19"
+    },
+    "nvrtc_log": "",
+    "wrong_target_exit": 6,
+    "wrong_target_log": "q8q8_group4_warp4_xor1613.cu(5): catastrophic error: #error directive: \"Q8xQ8 grouped kernel is a compute_37 candidate only\"\n\n1 catastrophic error detected in the compilation of \"q8q8_group4_warp4_xor1613.cu\".\nCompilation terminated.\n",
+    "ptxas_log": "ptxas q8q8-group4-warp4.ptx, line 286; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 291; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 389; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 392; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 401; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 404; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 413; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 416; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 425; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 428; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 437; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas q8q8-group4-warp4.ptx, line 440; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'q8q8_group4_warp4' for 'sm_37'\nptxas info    : Function properties for q8q8_group4_warp4\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 29 registers, 352 bytes cmem[0], 4 bytes cmem[2]\n",
+    "sass_counts": {
+      "SHFL": 12,
+      "BAR": 1,
+      "LDG": 0,
+      "LDS": 5,
+      "STS": 9,
+      "FFMA": 0,
+      "DP4A": 0
+    },
+    "reserved_shared": "dynamic shared as q8q8_plan; not actual occupancy"
+  },
+  "qualification": "Physical native one-die K80, no model integration claim for this PR",
+  "receipt_custody": {
+    "original_failure": "c60ba9461a09c5f096810c6297bee7b815879d4703e32dbd137bf8766b75902e",
+    "corrected_randomized": "46948264209cc15ecfcb56582c616a45639b5a8c388de8392317f7d41174c08d",
+    "corrected_deterministic": "4cac80292f3869f6ff367a35b731af218f108eb4c65aab5da233154149d97c8e",
+    "compile_original": "a219e0fb05c241b80d084845c9ca710cb650bc9cf65f04aab34d319c1a7a866a"
+  },
+  "sanitization": "Only local build directory prefix in recorded ptxas diagnostic log removed; actual measurement values and source/cubin hashes unchanged. Raw original receipts retained at hashes recorded above. Portable scripts published separately after original measured run, syntax-only validation, no new GPU execution."
+}

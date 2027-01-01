@@ -54,9 +54,9 @@ extern "C" __global__ void q8q8_group4_warp4(
         }
         // Four-lane reduction, two shuffles per packed 32-value dot.
         // All lanes participate, including a non-divisible final block group.
-        int peer=__shfl_down(dot,2,4);
-        if(sub<2u)dot+=peer;
-        peer=__shfl_down(dot,1,4);
+        dot += __shfl_xor(dot,2,4);
+        dot += __shfl_xor(dot,1,4);
+        
         if(sub==0u&&b<nb){
             float wd=q8_half(w[b*17u]),xd=scales[b];
             if(!q8_finite(wd)||!q8_finite(xd))bad=1u;
@@ -73,3 +73,4 @@ extern "C" __global__ void q8q8_group4_warp4(
     // #5 must reject it through the existing independent CPU oracle.
     if(lane==0u)out[row]=(bad||!q8_finite(accum))?__uint_as_float(0x7fc00000u):accum;
 }
+
