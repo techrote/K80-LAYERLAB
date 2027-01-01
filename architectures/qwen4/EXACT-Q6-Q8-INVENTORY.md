@@ -1,6 +1,8 @@
 # Qwen4 Q6/Q8: real tensor headers, not a synthetic quant guess
 
-Draft/HOLD. Base #5 a6d5cba9d1b748006ca11e4f4a8146de447b84b6.
+Draft/HOLD. **Historical illustrative stage counts below use the pre-correction sparse indexer floor; see [QSA cache row correction](../../evidence/qwen4/qsa-row-floor-20270101.md) for corrected estimates. Actual tensor inventory is unchanged.**
+
+Base #5 a6d5cba9d1b748006ca11e4f4a8146de447b84b6.
 Read #6 c097c76067b1d73c495f441645ec17b365c9dca2 and #7
 779fac4d5b1f081fa76b92e76c4903f0ca5a12c4; no changes to their paths.
 

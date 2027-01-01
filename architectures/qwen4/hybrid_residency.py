@@ -104,7 +104,8 @@ def load_shape(family):
 def state_floor(shape, layer, context, sequences, kv_bytes=2, index_bytes=4, recurrence_bytes=4):
     """Unpadded modelled bytes, NOT an allocator estimate.
 
-    Sparse layers retain raw and pooled index keys, separate ordinary K/V;
+    Sparse layers allocate a raw and a pooled indexer slot in every cache row,
+    not only one pooled slot per complete group, plus ordinary K/V;
     linear layers retain matrix recurrence and convolution history. Actual
     backend buffers, PLE history, allocator padding and scratch are extra.
     """
@@ -116,8 +117,11 @@ def state_floor(shape, layer, context, sequences, kv_bytes=2, index_bytes=4, rec
         raise ValueError("context exceeds publisher configuration")
     if shape.sparse(layer):
         ordinary = product(sequences, context, 2, shape.kv_heads, shape.head_dim, kv_bytes)
-        pooled = (context + shape.indexer_block - 1) // shape.indexer_block
-        indexer = product(sequences, context + pooled, shape.indexer_kv_heads, shape.indexer_dim, index_bytes)
+        # qwen4exp sets indexer_kpool_row=2 (raw | pooled); the cache
+        # constructor doubles key width for *every* allocated cell. Only
+        # representative pooled slots are read, but all slots take storage.
+        # index_bytes remains caller-specified illustrative bytes/element.
+        indexer = product(sequences, context, 2, shape.indexer_kv_heads, shape.indexer_dim, index_bytes)
         return total((ordinary, indexer)), 0
     matrix = product(sequences, shape.linear_value_heads, shape.linear_key_dim, shape.linear_value_dim, recurrence_bytes)
     channels = 2 * shape.linear_key_heads * shape.linear_key_dim + shape.linear_value_heads * shape.linear_value_dim

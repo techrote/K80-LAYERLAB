@@ -34,9 +34,21 @@ class HybridResidencyTests(unittest.TestCase):
     def test_state_floors(self):
         self.assertEqual(state_floor(self.flash,0,2048,1),(0,3_268_608))
         self.assertEqual(state_floor(self.q4,0,2048,1),(0,2_195_456))
-        self.assertEqual(state_floor(self.flash,3,2048,1),(5_505_024,0))
-        self.assertEqual(state_floor(self.q4,3,5,2),(27_648,0))
+        self.assertEqual(state_floor(self.flash,3,2048,1),(6_291_456,0))
+        self.assertEqual(state_floor(self.q4,3,5,2),(30_720,0))
         self.assertGreater(state_floor(self.flash,0,2048,2)[1],state_floor(self.flash,0,2048,1)[1])
+
+    def test_qsa_indexer_allocates_both_slots_per_cell(self):
+        # Independent source-shaped byte layout, not old logical pool count.
+        for s in (self.flash,self.q4):
+            for context in (1,3,4,5,1024,2048,200_000,262_144):
+                for sequences in (1,2):
+                    for index_bytes in (2,4):
+                        expected = sequences*context*(2*s.kv_heads*s.head_dim*2+2*s.indexer_dim*index_bytes)
+                        with self.subTest(s=s.publisher, context=context, sequences=sequences, index_bytes=index_bytes):
+                            self.assertEqual(state_floor(s,3,context,sequences,index_bytes=index_bytes),(expected,0))
+        self.assertEqual(sum(state_floor(self.q4,i,200_000,1)[0] for i in range(40)),6_144_000_000)
+        self.assertEqual(sum(state_floor(self.q4,i,200_000,1,index_bytes=2)[0] for i in range(40)),5_120_000_000)
 
     def test_actual_shape_fixture_byte_counts(self):
         self.assertEqual(synthetic_inventory(self.flash)[0].expert_bytes[0],2_764_800)
