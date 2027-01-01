@@ -1,0 +1,176 @@
+{
+  "base": "dfa2371fd71abe4308214383f963018b0a9cf071",
+  "upstream": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "host": "DESKTOP-PI5APCH",
+  "selected_die": "0000:0B:00.0",
+  "scope": "Tiny deterministic fixture and actual production GGML graph integration only; no full real-model run in this iteration",
+  "standalone": {
+    "log": "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=227.887 alloc_ms=0.553 weight_validate_copy_ms=4.298 activation_copy_ms=2.304 launch_ms=0.098 sync_ms=0.660 output_copy_ms=0.050 total_ms=235.854\nfixture iteration=0 exact_rows=260 oracle_ms=1.063\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=37.618 alloc_ms=0.571 weight_validate_copy_ms=4.053 activation_copy_ms=2.356 launch_ms=0.015 sync_ms=0.681 output_copy_ms=0.046 total_ms=45.343\nfixture iteration=1 exact_rows=260 oracle_ms=0.951\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.015 alloc_ms=0.000 weight_validate_copy_ms=0.457 activation_copy_ms=0.021 launch_ms=0.009 sync_ms=0.682 output_copy_ms=0.022 total_ms=1.208\nfixture iteration=2 exact_rows=260 oracle_ms=0.889\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=1 context_ms=0.018 alloc_ms=0.000 weight_validate_copy_ms=3.470 activation_copy_ms=2.946 launch_ms=0.038 sync_ms=0.679 output_copy_ms=0.034 total_ms=7.187\nfixture iteration=3 exact_rows=260 oracle_ms=0.928\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.025 alloc_ms=0.000 weight_validate_copy_ms=0.471 activation_copy_ms=0.014 launch_ms=0.008 sync_ms=0.683 output_copy_ms=0.021 total_ms=1.221\nfixture iteration=4 exact_rows=260 oracle_ms=0.842\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.013 alloc_ms=0.000 weight_validate_copy_ms=0.459 activation_copy_ms=0.012 launch_ms=0.006 sync_ms=0.670 output_copy_ms=0.020 total_ms=1.180\nfixture iteration=5 exact_rows=260 oracle_ms=0.846\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=65.821 alloc_ms=0.643 weight_validate_copy_ms=4.145 activation_copy_ms=2.497 launch_ms=0.015 sync_ms=0.672 output_copy_ms=0.045 total_ms=73.842\nfixture iteration=6 exact_rows=260 oracle_ms=0.997\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=38.020 alloc_ms=0.694 weight_validate_copy_ms=4.105 activation_copy_ms=2.351 launch_ms=0.015 sync_ms=0.669 output_copy_ms=0.032 total_ms=45.889\nfixture iteration=7 exact_rows=260 oracle_ms=0.998\nPASS 2080 exact rows, cold/warm/mutation/owner switch/release\n",
+    "telemetry": {
+      "exit": 0,
+      "samples": [
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "17",
+            "27"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "9",
+            "0"
+          ]
+        ]
+      ]
+    }
+  },
+  "actual_graph": {
+    "log": "plan work=8832 x-type=0 output-type=0 contiguous=1/1/1\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=219.623 alloc_ms=0.559 weight_validate_copy_ms=4.308 activation_copy_ms=2.356 launch_ms=0.063 sync_ms=0.653 output_copy_ms=0.044 total_ms=227.612\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.364\ngraph fixture=0 maxerr=0 rows=260\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.029 alloc_ms=0.000 weight_validate_copy_ms=0.468 activation_copy_ms=0.018 launch_ms=0.008 sync_ms=0.667 output_copy_ms=0.022 total_ms=1.213\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.281\ngraph fixture=1 maxerr=0 rows=260\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=1 context_ms=0.012 alloc_ms=0.000 weight_validate_copy_ms=3.387 activation_copy_ms=2.998 launch_ms=0.024 sync_ms=0.658 output_copy_ms=0.027 total_ms=7.108\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.407\ngraph fixture=2 maxerr=0 rows=260\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.014 alloc_ms=0.000 weight_validate_copy_ms=0.344 activation_copy_ms=0.013 launch_ms=0.006 sync_ms=0.699 output_copy_ms=0.020 total_ms=1.096\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.164\ngraph fixture=3 maxerr=0 rows=260\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=1 upload=1 context_ms=37.709 alloc_ms=0.765 weight_validate_copy_ms=4.162 activation_copy_ms=2.424 launch_ms=0.035 sync_ms=0.656 output_copy_ms=0.050 total_ms=45.805\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.420\ngraph fixture=4 maxerr=0 rows=260\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040 cold=0 upload=0 context_ms=0.027 alloc_ms=0.000 weight_validate_copy_ms=0.412 activation_copy_ms=0.015 launch_ms=0.007 sync_ms=0.685 output_copy_ms=0.020 total_ms=1.165\nK80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=0.169\ngraph fixture=5 maxerr=0 rows=260\nPASS checked actual ggml graph fixture\n",
+    "telemetry": {
+      "exit": 0,
+      "samples": [
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "37",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "26"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "37",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "34",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "37",
+            "9",
+            "0"
+          ]
+        ]
+      ]
+    }
+  },
+  "artifact_sha256": {
+    "k80-single.h": "aaa58a11b0d8893cd9c008153df35db3ed05e4a1288352a65fad07d8da475e49",
+    "fixture.c": "77fa5f755b124b868906aa2b0775dea4d267560d2206774df07eb7f947a872f7",
+    "graph-fixture.c": "6701e641e856ccc57e49ccb81f6959da646177550e52d5185381aa6d7b607700",
+    "fixture.exe": "1caf3e183e277ec8050ec1d8fa81febf05951c8757e6cf608531f404d4d8a3e8",
+    "graph-fixture.exe": "6249d5e6820d0900865278f08906dd87741d55bf1953ef414f89408362f393f5",
+    "ggml-cpu.dll": "9f03fe0a3ae63c39d17d81c7c0dc30d6d6e94a169f2eb0b88db476e4050fa637",
+    "k80-single.ptx": "4eb754d4a9980c3097f71d60a458f090cd6653b0f36ae0c7e1e2b667b3e3b444"
+  }
+}
