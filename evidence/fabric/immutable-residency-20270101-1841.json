@@ -1,0 +1,45 @@
+{
+  "source_commit": "f461c23893b0dcb6d31c541ca3a7d8c61ccd07d5",
+  "source_blob": "f8f002addadfe8ce4c31084c921be471395c3933",
+  "warm_calls": 30,
+  "exact_oracle_values": 507904,
+  "full_bank_bytes": 285212672,
+  "selected_bytes_per_warm": 8912896,
+  "selected_bytes_over_30": 267386880,
+  "payload_bytes": {
+    "activation": 4384,
+    "output": 65536,
+    "combined": 69920,
+    "weight_warm": 0
+  },
+  "full_layer38_triplet_raw_bytes": 725614592,
+  "down_bank_plus_dispatch_bytes": 285282592,
+  "cold_group_gpu_down_ms": 1050.0794,
+  "cpu_down_ms": {
+    "min": 0.5305,
+    "median": 0.76215,
+    "max": 1.5329
+  },
+  "gpu_down_ms": {
+    "min": 2.2476,
+    "median": 2.38485,
+    "max": 2.5589
+  },
+  "measured_snapshot_ms": {
+    "min": 1.452,
+    "median": 1.473,
+    "max": 1.681
+  },
+  "hypothetical_gpu_after_zero_snapshot_ms": {
+    "min": 0.7879,
+    "median": 0.8992,
+    "max": 0.9796
+  },
+  "hypothetical_paired_gpu_minus_cpu_ms": {
+    "min": -0.6001,
+    "median": 0.1405,
+    "max": 0.3892
+  },
+  "hypothetical_wins": 8,
+  "disposition": "Keep CPU default; existing source cannot prove immutable GGML backing. Arithmetic removes only measured validation time, not a new GPU measurement."
+}
