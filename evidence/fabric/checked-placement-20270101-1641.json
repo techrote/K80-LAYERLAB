@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "source_pins": {
+    "hc": {
+      "commit": "6bf23f1534fb2f1868a99f6d4e1184177dbac645",
+      "blob": "535b33255fdf2404ac7cac46b5937124d9e42d67"
+    },
+    "qkv": {
+      "commit": "ca5aaf2861dc992b15277c709f2a3504b288ab87",
+      "blob": "61bda9bcdd88d6f2c5d7d79b2893de9869c637bb"
+    },
+    "batch": {
+      "commit": "2b73203bfb61040b7ac82e7cab6658843dbb6d29",
+      "blob": "033582ce992f0e5cf0e21f4bdee706064e5c7fed"
+    }
+  },
+  "hc": {
+    "cpu_direct_ms": {
+      "min": 0.187,
+      "median": 0.199,
+      "max": 0.25
+    },
+    "warm_checked_ms": {
+      "min": 0.835,
+      "median": 0.877,
+      "max": 1.002
+    },
+    "warm_snapshot_ms": {
+      "min": 0.364,
+      "median": 0.3705,
+      "max": 0.477
+    },
+    "warm_oracle_ms": {
+      "min": 0.169,
+      "median": 0.176,
+      "max": 0.196
+    },
+    "warm_sync_wait_ms": {
+      "min": 0.11,
+      "median": 0.1155,
+      "max": 0.116
+    },
+    "cold_checked_ms": 183.186,
+    "row_checks": 2860,
+    "whole_decode": {
+      "cpu": {
+        "runs": 11,
+        "ms_per_token": 210.52,
+        "tok_s": 4.75
+      },
+      "gpu": {
+        "runs": 11,
+        "ms_per_token": 213.98,
+        "tok_s": 4.67
+      },
+      "observed_delta_pct": -1.684
+    },
+    "single_selected_operator_zero_time_bound_pct_of_cpu_token_time": 0.118754,
+    "zero_sync_enclosing_floor_ms": {
+      "min": 0.72,
+      "median": 0.761,
+      "max": 0.892
+    },
+    "single": {
+      "batch": 1,
+      "optimistic_separate_cpu_cap_ms": 0.25,
+      "observed_snapshot_only_headroom_ms": -0.114,
+      "remaining_if_existing_oracle_ms": -0.283,
+      "maximum_snapshot_ms_before_other_costs": 0.081,
+      "snapshot_reduction_required_pct": 77.747,
+      "theoretical_min_independent_columns_at_zero_other_costs": 5,
+      "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+    },
+    "batches": [
+      {
+        "batch": 2,
+        "optimistic_separate_cpu_cap_ms": 0.5,
+        "observed_snapshot_only_headroom_ms": 0.136,
+        "remaining_if_existing_oracle_ms": -0.202,
+        "maximum_snapshot_ms_before_other_costs": 0.162,
+        "snapshot_reduction_required_pct": 55.495,
+        "theoretical_min_independent_columns_at_zero_other_costs": 5,
+        "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+      },
+      {
+        "batch": 4,
+        "optimistic_separate_cpu_cap_ms": 1.0,
+        "observed_snapshot_only_headroom_ms": 0.636,
+        "remaining_if_existing_oracle_ms": -0.04,
+        "maximum_snapshot_ms_before_other_costs": 0.324,
+        "snapshot_reduction_required_pct": 10.989,
+        "theoretical_min_independent_columns_at_zero_other_costs": 5,
+        "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+      }
+    ]
+  },
+  "qkv": {
+    "cpu_direct_ms": {
+      "min": 0.739,
+      "median": 0.757,
+      "max": 0.817
+    },
+    "warm_checked_ms": {
+      "min": 12.619,
+      "median": 12.668,
+      "max": 12.913
+    },
+    "warm_snapshot_ms": {
+      "min": 4.351,
+      "median": 4.375,
+      "max": 4.65
+    },
+    "warm_oracle_ms": {
+      "min": 0.497,
+      "median": 0.518,
+      "max": 0.53
+    },
+    "warm_sync_wait_ms": {
+      "min": 7.424,
+      "median": 7.4275,
+      "max": 7.436
+    },
+    "cold_checked_ms": 276.749,
+    "row_checks": 135168,
+    "whole_decode": {
+      "cpu": {
+        "runs": 11,
+        "ms_per_token": 199.12,
+        "tok_s": 5.02
+      },
+      "gpu": {
+        "runs": 11,
+        "ms_per_token": 222.44,
+        "tok_s": 4.5
+      },
+      "observed_delta_pct": -10.359
+    },
+    "single_selected_operator_zero_time_bound_pct_of_cpu_token_time": 0.410305,
+    "zero_sync_enclosing_floor_ms": {
+      "min": 5.194999999999999,
+      "median": 5.2405,
+      "max": 5.484
+    },
+    "single": {
+      "batch": 1,
+      "optimistic_separate_cpu_cap_ms": 0.817,
+      "observed_snapshot_only_headroom_ms": -3.534,
+      "remaining_if_existing_oracle_ms": -4.031,
+      "maximum_snapshot_ms_before_other_costs": 0.32,
+      "snapshot_reduction_required_pct": 92.645,
+      "theoretical_min_independent_columns_at_zero_other_costs": 14,
+      "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+    },
+    "batches": [
+      {
+        "batch": 2,
+        "optimistic_separate_cpu_cap_ms": 1.634,
+        "observed_snapshot_only_headroom_ms": -2.717,
+        "remaining_if_existing_oracle_ms": -3.711,
+        "maximum_snapshot_ms_before_other_costs": 0.64,
+        "snapshot_reduction_required_pct": 85.291,
+        "theoretical_min_independent_columns_at_zero_other_costs": 14,
+        "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+      },
+      {
+        "batch": 4,
+        "optimistic_separate_cpu_cap_ms": 3.268,
+        "observed_snapshot_only_headroom_ms": -1.083,
+        "remaining_if_existing_oracle_ms": -3.071,
+        "maximum_snapshot_ms_before_other_costs": 1.28,
+        "snapshot_reduction_required_pct": 70.581,
+        "theoretical_min_independent_columns_at_zero_other_costs": 14,
+        "screen": "cannot_break_even_with_measured_snapshot_and_oracle"
+      }
+    ]
+  },
+  "placement": {
+    "serial_decode": "retain CPU for both observed operators; no batching sequential tokens",
+    "qkv_B2_B4": "experimental correctness only; current snapshot alone exceeds optimistic separate CPU cap at both supported widths",
+    "hc_B2_B4": "hypothetical mathematical screen only; current #7 batch evidence is QKV shape, not HC launch",
+    "next_measurement": "separate matched CPU batched versus GPU batched independent columns, complete oracle and full snapshot, measured enclosing wall; report cold/warm separately, matched outputs and order-balanced repetitions",
+    "admission": "no batch speed promotion without actual matching batched measurements; do not remove validation or use single-column timings as batched CPU measurement"
+  },
+  "limits": "Optimistic arithmetic combines favorable extrema from measured sequential path, not a hard bound on a new batch implementation. Oracle assumed existing per-column work; batched CPU and oracle may differ. No claimed isolated kernel timing, no forecast, no serial independence, no other layer/quant extrapolation."
+}
