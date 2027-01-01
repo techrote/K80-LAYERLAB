@@ -1,0 +1,255 @@
+{
+  "source_commit": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "scope": "actual pinned source audit only; no graph/tensor/model execution",
+  "files": {
+    "src/llama-context.cpp": {
+      "git_blob": "e97f7509d7731fa14c14b05b871b239098d7985a",
+      "raw_sha256": "36431fdafe6e5335bb76751ee2a50da3c8cd694efa3d474c5692ec87ab99e447"
+    },
+    "src/llama-context.h": {
+      "git_blob": "28e2f7817b0e7ec9006eaa1b67375b66635ad0c6",
+      "raw_sha256": "354565259a8106b14233bab372a4ec19b1f71a2fe0fe9b3e6b4943b6f62a12fc"
+    },
+    "src/llama-graph.cpp": {
+      "git_blob": "164a40803869ac58d0afe19456b2ab0ff30d6a20",
+      "raw_sha256": "0b80e45076e3a94561bf69f8b4557d32a181eae2529405c82cccfc422b94dcb7"
+    },
+    "src/llama-graph.h": {
+      "git_blob": "754e74e76cb9698104418828897bfad9c8ec3862",
+      "raw_sha256": "40bd9d6b17a5d42ce4cacf38a637c02cbe8a95714d8665a36171fc37a7d55620"
+    },
+    "src/llama-model.cpp": {
+      "git_blob": "2ad84fe1ab41bde73bcc38e79f366f026dc274b9",
+      "raw_sha256": "10de0c96d24f62a450850b9c7e8eb5e57339d4679dc83085b2e61184dd5364dd"
+    },
+    "common/common.h": {
+      "git_blob": "274c3a8f53c7ff159137a0f763f7b8e1589f8f58",
+      "raw_sha256": "a6b5451a7c0fa7fd28e0e931e16f63b23e5183f99747145964f1449c8bacee60"
+    },
+    "common/common.cpp": {
+      "git_blob": "80a6e0fc471787a08470be1045e9538be12966dd",
+      "raw_sha256": "d03d2cdbff1d813d747c56238a34ed8bf9d643df96f1ca2114ee7c7f4895e421"
+    },
+    "ggml/src/ggml-backend.cpp": {
+      "git_blob": "2e7e0ed7fa1693d53bedcc05b08843181b8454ee",
+      "raw_sha256": "b6708a0c29be40c619eb72b708978ce2c2a202498073186e305c23156b50dddd"
+    },
+    "ggml/src/ggml-impl.h": {
+      "git_blob": "9a04f64b16ce656c4dee288e4f278636e59328da",
+      "raw_sha256": "6a721ce20af2f377aeda25f56b339a2c9c88ad1d6ceb04159b868a04b606cdd4"
+    },
+    "ggml/src/ggml.c": {
+      "git_blob": "9ff564a2c5e14c463d139f6b855a6cb6aebe2f6d",
+      "raw_sha256": "1c1fe539de48fc402f09d9e4d97b97bbce8073b1c0197c29a6a068acd16510ec"
+    }
+  },
+  "anchors": [
+    {
+      "label": "default-f32",
+      "source": "common/common.h",
+      "line": 630
+    },
+    {
+      "label": "cli-to-context",
+      "source": "common/common.cpp",
+      "line": 2449
+    },
+    {
+      "label": "context-type-request",
+      "source": "src/llama-context.cpp",
+      "line": 420
+    },
+    {
+      "label": "f32-first",
+      "source": "src/llama-context.cpp",
+      "line": 877
+    },
+    {
+      "label": "requested-f32-returns",
+      "source": "src/llama-context.cpp",
+      "line": 879
+    },
+    {
+      "label": "bf16-eval-callback-refusal",
+      "source": "src/llama-context.cpp",
+      "line": 892
+    },
+    {
+      "label": "bf16-cpu-layer-refusal",
+      "source": "src/llama-context.cpp",
+      "line": 905
+    },
+    {
+      "label": "cpu-placement",
+      "source": "src/llama-model.cpp",
+      "line": 1983
+    },
+    {
+      "label": "gpu-layer-count",
+      "source": "src/llama-model.cpp",
+      "line": 1978
+    },
+    {
+      "label": "reuse-guard",
+      "source": "src/llama-context.cpp",
+      "line": 2390
+    },
+    {
+      "label": "build-before-split",
+      "source": "src/llama-context.cpp",
+      "line": 2404
+    },
+    {
+      "label": "allocate-after-graph-build",
+      "source": "src/llama-context.cpp",
+      "line": 2418
+    },
+    {
+      "label": "allocation-failure-invalidates-borrow",
+      "source": "src/llama-context.cpp",
+      "line": 2422
+    },
+    {
+      "label": "model-input-setting",
+      "source": "src/llama-context.cpp",
+      "line": 2440
+    },
+    {
+      "label": "metadata-owner-reset",
+      "source": "src/llama-graph.cpp",
+      "line": 1676
+    },
+    {
+      "label": "metadata-buffer-reuse",
+      "source": "src/llama-graph.cpp",
+      "line": 1664
+    },
+    {
+      "label": "scheduler-copy-ordinal",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2705
+    },
+    {
+      "label": "graph-uid-assignment",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 1554
+    },
+    {
+      "label": "split-original-copy-mapping",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 1896
+    },
+    {
+      "label": "rewrite-original-source",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 1909
+    },
+    {
+      "label": "split-graph-view",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2008
+    },
+    {
+      "label": "split-optimizer",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2010
+    },
+    {
+      "label": "slice-no-leafs",
+      "source": "ggml/src/ggml.c",
+      "line": 7830
+    },
+    {
+      "label": "slice-no-uid",
+      "source": "ggml/src/ggml.c",
+      "line": 7838
+    },
+    {
+      "label": "copy-slot-resolution",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 1312
+    },
+    {
+      "label": "weight-copy-call",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2297
+    },
+    {
+      "label": "copy-wait",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2291
+    },
+    {
+      "label": "allocator-reuse",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2697
+    },
+    {
+      "label": "scheduler-reset-copy-table",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2634
+    },
+    {
+      "label": "reset-expert-cache-per-graph",
+      "source": "src/llama-context.cpp",
+      "line": 4036
+    },
+    {
+      "label": "context-local-cache-reset",
+      "source": "src/llama-context.h",
+      "line": 471
+    },
+    {
+      "label": "copy-first-node-guard",
+      "source": "src/llama-context.cpp",
+      "line": 4068
+    },
+    {
+      "label": "multi-copy-refusal",
+      "source": "src/llama-context.cpp",
+      "line": 4073
+    },
+    {
+      "label": "id-read-native",
+      "source": "src/llama-context.cpp",
+      "line": 4087
+    },
+    {
+      "label": "id-stride",
+      "source": "src/llama-context.cpp",
+      "line": 4093
+    },
+    {
+      "label": "id-used-set",
+      "source": "src/llama-context.cpp",
+      "line": 4095
+    },
+    {
+      "label": "selected-expert-byte-copy",
+      "source": "src/llama-context.cpp",
+      "line": 4133
+    },
+    {
+      "label": "callback-changes-graph-slices",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2441
+    },
+    {
+      "label": "callback-forces-synchronization",
+      "source": "ggml/src/ggml-backend.cpp",
+      "line": 2449
+    }
+  ],
+  "runner": {
+    "sha256": "47c9c40e41f055fed1f4fc6c633222a7d88f0d2c731b6c3376901cd2d5167429",
+    "n_gpu_layers": 0,
+    "explicit_act_type": false,
+    "warmup": false
+  },
+  "source_inferred_act_type": "F32 for exactly retained runner, runtime operands still unobserved",
+  "status": "HOLD: full pre-split ownership plus post-split copy/consumer correlation and actual CPU numerical transaction still required",
+  "base": "30f5a325ba63702b0ee305b9e6f9d287b7cc88d4",
+  "hybrid_diagnostic_head": "12234965607058677a8adf71e90bd97397defbd1",
+  "audit_input_sha256": "1aaedeacaf7813f68dd93b2dc93de63118abe9677babda269baa9cd74676759d",
+  "qualification": "actual pinned source hashes and 39 unique anchored checks, no graph or model execution; preceding anchor literal typo corrected before final successful audit"
+}
