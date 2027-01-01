@@ -86,6 +86,24 @@ FMA contraction and flush-to-zero in CUDA; legacy driver/runtime/native-code
 compatibility must be separately proven. Do not install/upgrade drivers or
 toolkits automatically or execute the GPU witness during build/CTest.
 
+A second build-only path for Linux using already provisioned, independently
+verified CUDA 11.x and a compatible host compiler/sysroot is:
+
+```sh
+bash runtime/kepler/qualify_sm37.sh /path/to/cuda /path/to/g++ \
+  /path/to/compatible/sysroot /path/to/new-output
+```
+
+This requires Bash, Python 3, GNU coreutils and NVIDIA's `cuobjdump`; it
+never runs the witness. It preserves compiler output, cubin/PTX listings,
+SASS and binary SHA-256 digests. It checks native-only SM3.7 images, presence
+of the packed kernel/shared reduction, and absence of PTX fallback,
+FP32 FMA or later dot/tensor instructions in the emitted SASS. The independently
+verified compile-only checkpoint on CUDA 11.8.89, GCC 11.3.0 and a Debian
+Bookworm glibc 2.36 sysroot is recorded in
+[the January 1 receipt](../../evidence/runtime/native-sm37-compile-20270101.md).
+It does not establish native device execution or Windows portability.
+
 An independent, expressly owner-authorized bounded device stage can run the
 small synthetic witness with **explicit observed device ordinals**. It refuses
 without the exact `--owner-approved-gk210 --devices <ordinal> [<ordinal>]`
