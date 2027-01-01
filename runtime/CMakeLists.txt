@@ -29,7 +29,7 @@ if(LAYERLAB_BUILD_SM37)
      OR NOT CMAKE_CUDA_COMPILER_VERSION VERSION_LESS 12.0)
     message(FATAL_ERROR "This isolated native reference targets NVIDIA CUDA 11.x SM3.7")
   endif()
-  add_library(layerlab-kepler STATIC kepler/packed_cuda.cu)
+  add_library(layerlab-kepler STATIC kepler/packed_cuda.cu kepler/packed_strided_cuda.cu)
   set_target_properties(layerlab-kepler PROPERTIES CUDA_ARCHITECTURES "37-real"
     CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
   target_compile_options(layerlab-kepler PRIVATE
@@ -53,3 +53,12 @@ elseif(MSVC)
   target_compile_options(layerlab-kat-gdn-test PRIVATE /fp:strict)
 endif()
 add_test(NAME kat_gdn_host COMMAND layerlab-kat-gdn-test)
+
+# Alternative 4-row/CTA shuffle path: CPU contract only, never CUDA auto-run.
+add_executable(layerlab-strided-test kepler/test_strided.cpp)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(layerlab-strided-test PRIVATE -Wall -Wextra -Werror -ffp-contract=off)
+elseif(MSVC)
+  target_compile_options(layerlab-strided-test PRIVATE /fp:strict)
+endif()
+add_test(NAME kepler_strided_host COMMAND layerlab-strided-test)

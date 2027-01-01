@@ -129,3 +129,33 @@ and [NVIDIA architecture matrix](https://docs.nvidia.com/datacenter/tesla/driver
 `cudaPeekAtLastError` is not dispatch proof. The shared reduction is designed
 for compatibility/reference correctness, not claimed optimal. Actual native
 build and hardware qualification are separate gates.
+
+## Optional resident strided warp path (CPU-qualified; native compilation HOLD)
+
+`packed_strided.hpp` describes a separate view with explicit row/slot byte
+strides and optional route input stride in FP32 elements. Buffer spans are
+exact from the beginning through the last physically required byte/value,
+excluding trailing alignment padding. Adjacent rows/slots/inputs may not
+overlap. A logical tail must have a complete stored packed block; only its
+logical values are decoded and multiplied. A shared input must have stride
+zero. Router IDs remain caller-translated local slots.
+
+`launch_strided` in `packed_strided_cuda.hpp` accepts the existing persistent
+device buffer arrangement directly; it allocates nothing or copies nothing.
+Outputs and statuses remain dense route-major. It is an opt-in candidate,
+never the default or an automatic fallback. Each 128-thread block evaluates
+four output rows via four complete warps, reducing with Kepler-compatible
+legacy shuffle rather than a full-block shared-memory tree. Q8_0 decodes
+one half scale per warp/block and broadcasts it; Q4_K/Q5_K/Q6_K retain
+the existing verified scalar byte decoder. The ordering differs from
+the original 128-lane path, hence arbitrary FP32 results need not be
+bit-identical; the CPU warp ordering plus independent analytic fixtures
+are the reference. No speedup is established before physical measurement.
+
+This lane does not implement device memory ownership, graph mapping, PLE
+lookup or GGUF loading; integration can retain its existing owned buffers and
+pass the explicit view once a compatible build and device witness succeed.
+Host allocation/device-alias legality remains the owner of the resident
+context. The CUDA 11.4/MSVC host compiler mismatch currently blocks a native
+object; do not use the optional path as an admitted GPU implementation.
+See [strided receipt](../../evidence/runtime/strided-sm37-20270101.md).
