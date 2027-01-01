@@ -1,0 +1,37 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1360,7 +1360,7 @@
+ 
+ #include "k80-single.h"
+ 
+-void ggml_compute_forward_mul_mat(
++static void ggml_compute_forward_mul_mat_impl(
+         const struct ggml_compute_params * params,
+               struct ggml_tensor * dst) {
+ 
+@@ -1597,6 +1597,25 @@
+     }
+ 
+     ggml_compute_forward_mul_mat_scale(params, dst);
++}
++
++void ggml_compute_forward_mul_mat(const struct ggml_compute_params *params,struct ggml_tensor *dst){
++#if defined(_WIN32)
++    const bool profile=k80_qkv_profile(params,dst);
++    double started=0;
++    if(profile){
++        ggml_barrier(params->threadpool);
++        if(params->ith==0)started=k80_ms();
++        ggml_barrier(params->threadpool);
++    }
++#endif
++    ggml_compute_forward_mul_mat_impl(params,dst);
++#if defined(_WIN32)
++    if(profile){
++        ggml_barrier(params->threadpool);
++        if(params->ith==0)fprintf(stderr,"K80_QKV profile operator=%s threads=%d activation=%d result=%d elapsed_ms=%.3f\n",dst->src[0]->name,params->nth,(int)dst->src[1]->type,(int)dst->type,k80_ms()-started);
++    }
++#endif
+ }
+ 
+ // ggml_compute_forward_mul_mat_id

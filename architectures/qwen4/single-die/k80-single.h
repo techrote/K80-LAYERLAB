@@ -118,10 +118,93 @@ done:
 #undef K80_CALL
 }
 #ifndef K80_STANDALONE_FIXTURE
+
+// QKV0 experiment: exact 26.7 MB Q8_0 fused QKV/gate operator, one slot only.
+// Opt-in selection avoids evicting prior HC residency every token.
+enum { K80_QKV_N=2048,K80_QKV_ROWS=12288,K80_QKV_PACKED=2176,K80_QKV_MAX_THREADS=64 };
+struct k80_qkv_work {
+    unsigned char packed[K80_QKV_PACKED];
+    float got[K80_QKV_ROWS];
+    float maxerr[K80_QKV_MAX_THREADS];
+    int bad[K80_QKV_MAX_THREADS],crop[K80_QKV_MAX_THREADS];
+    bool ok;
+    double oracle_start;
+};
+static bool k80_qkv_match(const struct ggml_compute_params * params,struct ggml_tensor *dst) {
+    const struct ggml_tensor *w=dst->src[0],*x=dst->src[1];
+    return !params->use_ref&&w&&x&&!strcmp(w->name,"blk.0.attn_qkv_gate.weight")&&
+        w->type==GGML_TYPE_Q8_0&&w->ne[0]==K80_QKV_N&&w->ne[1]==K80_QKV_ROWS&&w->ne[2]==1&&w->ne[3]==1&&
+        x->ne[0]==K80_QKV_N&&x->ne[1]==1&&x->ne[2]==1&&x->ne[3]==1&&
+        dst->ne[0]==K80_QKV_ROWS&&dst->ne[1]==1&&dst->ne[2]==1&&dst->ne[3]==1&&
+        (x->type==GGML_TYPE_F32||x->type==GGML_TYPE_BF16)&&(dst->type==GGML_TYPE_F32||dst->type==GGML_TYPE_BF16)&&
+        ggml_is_contiguous(w)&&ggml_is_contiguous(x)&&ggml_is_contiguous(dst)&&!dst->src[2]&&
+        ggml_get_op_params_i32(dst,1)!=GGML_HINT_SRC0_IS_HADAMARD&&params->wdata&&params->wsize>=sizeof(void *)&&
+        params->nth>0&&params->nth<=K80_QKV_MAX_THREADS;
+}
+static bool k80_qkv_try(const struct ggml_compute_params *params,struct ggml_tensor *dst,const char *ptx) {
+    if(!k80_qkv_match(params,dst))return false;
+    const struct ggml_tensor *w=dst->src[0],*x=dst->src[1];
+    struct k80_qkv_work *work=NULL;
+    unsigned char *shared=(unsigned char*)params->wdata;
+    const int ith=params->ith,nth=params->nth;
+    if(ith==0){
+        work=(struct k80_qkv_work*)calloc(1,sizeof(*work));
+        if(work){
+            if(x->type==GGML_TYPE_BF16)ggml_cpu_bf16_to_vec_dot_type((const ggml_bf16_t*)x->data,work->packed,K80_QKV_N,GGML_TYPE_Q8_0);
+            else type_traits_cpu[GGML_TYPE_Q8_0].from_float((const float*)x->data,work->packed,K80_QKV_N);
+            work->ok=k80_q8_gpu(getenv("K80_SINGLE_COLD")?NULL:params->threadpool,ptx,w->data,work->packed,work->got,64,K80_QKV_ROWS);
+            work->oracle_start=k80_ms();
+        }else fprintf(stderr,"K80_QKV host allocation failed; CPU fallback\n");
+        memcpy(shared,&work,sizeof(work));
+    }
+    ggml_barrier(params->threadpool);
+    memcpy(&work,shared,sizeof(work));
+    if(work&&work->ok){
+        // Every row gets an independent CPU dot; worker partitions do not overlap.
+        const int begin=K80_QKV_ROWS*ith/nth,end=K80_QKV_ROWS*(ith+1)/nth;
+        float maxerr=0;int bad=0,crop=0;
+        for(int j=begin;j<end;j++){
+            float ref=0;
+            ggml_vec_dot_q8_0_q8_0(K80_QKV_N,&ref,0,(const char*)w->data+j*w->nb[1],0,work->packed,0,1);
+            float err=fabsf(ref-work->got[j]);if(err>maxerr)maxerr=err;
+            if(!isfinite(ref)||!isfinite(work->got[j])||err>1.0e-3f+1.0e-4f*fabsf(ref))bad++;
+            if(dst->type==GGML_TYPE_BF16&&GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(ref))!=GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(work->got[j])))crop++;
+        }
+        work->maxerr[ith]=maxerr;work->bad[ith]=bad;work->crop[ith]=crop;
+    }
+    ggml_barrier(params->threadpool);
+    if(ith==0){
+        bool ok=work&&work->ok;
+        if(ok){
+            float maxerr=0;int bad=0,crop=0;
+            for(int k=0;k<nth;k++){if(work->maxerr[k]>maxerr)maxerr=work->maxerr[k];bad+=work->bad[k];crop+=work->crop[k];}
+            fprintf(stderr,"K80_SINGLE operator=%s activation=%d result=%d elements=%d max_abs=%g mismatch=%d bf16_crop_diff=%d oracle_ms=%.3f oracle_threads=%d\n",w->name,(int)x->type,(int)dst->type,K80_QKV_ROWS,(double)maxerr,bad,crop,k80_ms()-work->oracle_start,nth);
+            ok=!bad;
+            if(ok){
+                if(dst->type==GGML_TYPE_F32)memcpy(dst->data,work->got,sizeof(work->got));
+                else for(int j=0;j<K80_QKV_ROWS;j++)((ggml_bf16_t*)dst->data)[j]=GGML_FP32_TO_BF16(work->got[j]);
+            }
+        }
+        free(work);*shared=(unsigned char)ok;
+    }
+    ggml_barrier(params->threadpool);
+    const bool ok=*shared!=0;
+    ggml_barrier(params->threadpool);
+    return ok;
+}
+static bool k80_qkv_profile(const struct ggml_compute_params *params,struct ggml_tensor *dst) {
+    return getenv("K80_QKV_PROFILE")&&k80_qkv_match(params,dst);
+}
+
 // Called only from the generic no-repack CPU backend. All threads enter same barriers.
 static bool k80_single_try(const struct ggml_compute_params * params, struct ggml_tensor * dst){
     const struct ggml_tensor * w=dst->src[0],*x=dst->src[1];
     const char * ptx=getenv("K80_SINGLE_PTX");
+    const char *target=getenv("K80_SINGLE_TARGET");
+    if(target&&*target){
+        if(!ptx||!*ptx||strcmp(target,"qkv0"))return false;
+        return k80_qkv_try(params,dst,ptx);
+    }
     if(!ptx||!*ptx||params->use_ref||!w||!x||strcmp(w->name,"blk.0.hc_attn_down_inject.weight")||
        w->type!=GGML_TYPE_Q8_0||w->ne[0]!=8192||w->ne[1]!=260||w->ne[2]!=1||w->ne[3]!=1||
        x->ne[0]!=8192||x->ne[1]!=1||x->ne[2]!=1||x->ne[3]!=1||dst->ne[0]!=260||dst->ne[1]!=1||dst->ne[2]!=1||dst->ne[3]!=1||
