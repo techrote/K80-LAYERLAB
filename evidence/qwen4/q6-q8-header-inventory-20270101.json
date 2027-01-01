@@ -1,0 +1,1674 @@
+{
+  "model_repo": "Xylolabs/Qwen4-35B-A3B-GGUF",
+  "model_revision": "32a098ccfab6b92702735d15dc71ecc591d2ff68",
+  "scope": "publisher GGUF metadata only; no tensor payload read or full SHA verification",
+  "upstream_config_revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+  "variants": {
+    "Q6_K": {
+      "dtype_counts": {
+        "BF16": 31,
+        "F32": 335,
+        "Q6_K": 113,
+        "Q8_0": 433
+      },
+      "illustrative_stage_floors": [
+        {
+          "devices": 1,
+          "host_required_bytes": 59377102848,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 2015531520,
+              "embedding_bytes": 540344320,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 6843432960,
+              "hot_expert_count": 2652,
+              "id": "gpu0",
+              "kv_floor_bytes": 55050240,
+              "output_bytes": 544833536,
+              "recurrent_floor_bytes": 65863680,
+              "required_bytes": 10736144896,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 2,
+          "host_required_bytes": 59377102848,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 1028819200,
+              "embedding_bytes": 540344320,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8435589120,
+              "hot_expert_count": 3269,
+              "id": "gpu0",
+              "kv_floor_bytes": 27525120,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 32931840,
+              "required_bytes": 10736298240,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 986712320,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8474296320,
+              "hot_expert_count": 3284,
+              "id": "gpu1",
+              "kv_floor_bytes": 27525120,
+              "output_bytes": 544833536,
+              "recurrent_floor_bytes": 32931840,
+              "required_bytes": 10737387776,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 4,
+          "host_required_bytes": 59377102848,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 537628672,
+              "embedding_bytes": 540344320,
+              "end": 10,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 6866075648,
+              "hot_expert_count": 2560,
+              "id": "gpu0",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 17563648,
+              "required_bytes": 8643710976,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 491190528,
+              "embedding_bytes": 0,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 6606028800,
+              "hot_expert_count": 2560,
+              "id": "gpu1",
+              "kv_floor_bytes": 16515072,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 15368192,
+              "required_bytes": 7800191232,
+              "reserve_bytes": 536870912,
+              "start": 10,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 495521792,
+              "embedding_bytes": 0,
+              "end": 30,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 6606028800,
+              "hot_expert_count": 2560,
+              "id": "gpu2",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 17563648,
+              "required_bytes": 7801212928,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 491190528,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 6801063936,
+              "hot_expert_count": 2560,
+              "id": "gpu3",
+              "kv_floor_bytes": 16515072,
+              "output_bytes": 544833536,
+              "recurrent_floor_bytes": 15368192,
+              "required_bytes": 8540059904,
+              "reserve_bytes": 536870912,
+              "start": 30,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 6,
+          "host_required_bytes": 59377102848,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 340286208,
+              "embedding_bytes": 540344320,
+              "end": 6,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 4223664128,
+              "hot_expert_count": 1536,
+              "id": "gpu0",
+              "kv_floor_bytes": 5505024,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 5791865600,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 344266496,
+              "embedding_bytes": 0,
+              "end": 13,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 4624220160,
+              "hot_expert_count": 1792,
+              "id": "gpu1",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 5661562624,
+              "reserve_bytes": 536870912,
+              "start": 6,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 344266496,
+              "embedding_bytes": 0,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 4624220160,
+              "hot_expert_count": 1792,
+              "id": "gpu2",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 5661562624,
+              "reserve_bytes": 536870912,
+              "start": 13,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 298179328,
+              "embedding_bytes": 0,
+              "end": 26,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 3963617280,
+              "hot_expert_count": 1536,
+              "id": "gpu3",
+              "kv_floor_bytes": 5505024,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 4949367552,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 344266496,
+              "embedding_bytes": 0,
+              "end": 33,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 4624220160,
+              "hot_expert_count": 1792,
+              "id": "gpu4",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 5661562624,
+              "reserve_bytes": 536870912,
+              "start": 26,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 344266496,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 4819255296,
+              "hot_expert_count": 1792,
+              "id": "gpu5",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 544833536,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 6401431296,
+              "reserve_bytes": 536870912,
+              "start": 33,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        }
+      ],
+      "inventory": {
+        "global_tensors": {
+          "output_hc_down.weight": 2228224,
+          "output_hc_norm.weight": 32768,
+          "output_hc_up.weight": 2228224
+        },
+        "input_bytes": 540344320,
+        "layers": [
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 0,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 92525312,
+            "expert_bytes": 2834432,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 1,
+            "max_dense_tensor_bytes": 33554432,
+            "packed_expert_bank_bytes": 725614592
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 2,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 3,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 4,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 5,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 6,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 7,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 8,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 9,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 10,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 11,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 12,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 13,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 14,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 15,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 16,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 17,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 18,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 19,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 20,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 21,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 22,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 23,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 24,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 25,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 26,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 27,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 28,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 29,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 30,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 31,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 32,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 33,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 34,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 35,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 36,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 37,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 50418432,
+            "expert_bytes": 2580480,
+            "expert_formats": {
+              "ffn_down_exps": "Q6_K",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q6_K"
+            },
+            "layer": 38,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 660602880
+          },
+          {
+            "dense_bytes": 46087168,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 39,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          }
+        ],
+        "optional_mtp_tensor_bytes": 927026176,
+        "optional_mtp_tensor_count": 30,
+        "output_bytes": 540344320,
+        "ple_bytes": 21760487424,
+        "ple_dims": [
+          128,
+          160003584
+        ],
+        "ple_dtype": "Q8_0",
+        "total_tensor_bytes": 52667420160
+      },
+      "selected_metadata": {
+        "general.architecture": "qwen4exp",
+        "general.base_model.0.name": "Qwen4-35B-A3B",
+        "general.base_model.0.organization": "Qwen",
+        "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "general.base_model.count": 1,
+        "general.file_type": 18,
+        "general.license": "apache-2.0",
+        "general.name": "Qwen4-35B-A3B",
+        "general.organization": "Xylolabs",
+        "general.quantization_version": 2,
+        "general.sampling.temp": 1.0,
+        "general.sampling.top_k": 20,
+        "general.sampling.top_p": 0.949999988079071,
+        "general.size_label": "35B-A3B",
+        "general.type": "model",
+        "qwen4exp.attention.head_count": 16,
+        "qwen4exp.attention.head_count_kv": 2,
+        "qwen4exp.attention.indexer.head_count": 4,
+        "qwen4exp.attention.indexer.key_length": 128,
+        "qwen4exp.attention.indexer.top_k": 2048,
+        "qwen4exp.attention.key_length": 256,
+        "qwen4exp.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "qwen4exp.attention.value_length": 256,
+        "qwen4exp.block_count": 41,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.embedding_length": 2048,
+        "qwen4exp.embedding_length_per_layer_input": 128,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_feed_forward_length": 512,
+        "qwen4exp.expert_shared_feed_forward_length": 512,
+        "qwen4exp.expert_used_count": 8,
+        "qwen4exp.full_attention_interval": 4,
+        "qwen4exp.hyper_connection.count": 4,
+        "qwen4exp.hyper_connection.low_rank": 256,
+        "qwen4exp.nextn_predict_layers": 1,
+        "qwen4exp.ple.conv_kernel": 4,
+        "qwen4exp.ple.eos_token_id": 248044,
+        "qwen4exp.ple.heads_per_ngram": 8,
+        "qwen4exp.ple.image_token_id": 248056,
+        "qwen4exp.ple.ngram_size": 3,
+        "qwen4exp.rope.dimension_count": 64,
+        "qwen4exp.rope.freq_base": 10000000.0,
+        "qwen4exp.ssm.conv_kernel": 4,
+        "qwen4exp.ssm.group_count": 16,
+        "qwen4exp.ssm.inner_size": 4096,
+        "qwen4exp.ssm.state_size": 128,
+        "qwen4exp.ssm.time_step_rank": 32,
+        "split.count": 2,
+        "split.no": 0,
+        "split.tensors.count": 912
+      },
+      "shards": [
+        {
+          "data_start": 10991520,
+          "extracted_metadata_sha256": "df744c87f1237d250ff80ef97ea6e8e9265fe7f62be730d5ac0c3cabb01e30d3",
+          "file_size": 44930605216,
+          "filename": "Qwen4-35B-A3B-Q6_K-00001-of-00002.gguf",
+          "header_read": 10991508,
+          "tensor_count": 670
+        },
+        {
+          "data_start": 15712,
+          "extracted_metadata_sha256": "3f31b6631aefafc3c831c021e4f1cb03c58ef6b2f2f6f022d359e316a7980400",
+          "file_size": 7747822176,
+          "filename": "Qwen4-35B-A3B-Q6_K-00002-of-00002.gguf",
+          "header_read": 15688,
+          "tensor_count": 242
+        }
+      ]
+    },
+    "Q8_0": {
+      "dtype_counts": {
+        "BF16": 151,
+        "F32": 335,
+        "Q6_K": 4,
+        "Q8_0": 422
+      },
+      "illustrative_stage_floors": [
+        {
+          "devices": 1,
+          "host_required_bytes": 66463379456,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 2113835520,
+              "embedding_bytes": 1017118720,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5789581312,
+              "hot_expert_count": 1810,
+              "id": "gpu0",
+              "kv_floor_bytes": 55050240,
+              "output_bytes": 1021607936,
+              "recurrent_floor_bytes": 65863680,
+              "required_bytes": 10734146048,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 2,
+          "host_required_bytes": 66463379456,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 1068140800,
+              "embedding_bytes": 1017118720,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 7917993984,
+              "hot_expert_count": 2369,
+              "id": "gpu0",
+              "kv_floor_bytes": 27525120,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 32931840,
+              "required_bytes": 10734799104,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 1045694720,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 7935361024,
+              "hot_expert_count": 2452,
+              "id": "gpu1",
+              "kv_floor_bytes": 27525120,
+              "output_bytes": 1021607936,
+              "recurrent_floor_bytes": 32931840,
+              "required_bytes": 10734209280,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 4,
+          "host_required_bytes": 66463379456,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 547459072,
+              "embedding_bytes": 1017118720,
+              "end": 10,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8472821760,
+              "hot_expert_count": 2535,
+              "id": "gpu0",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 17563648,
+              "required_bytes": 10737061888,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 520681728,
+              "embedding_bytes": 0,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8556380160,
+              "hot_expert_count": 2560,
+              "id": "gpu1",
+              "kv_floor_bytes": 16515072,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 15368192,
+              "required_bytes": 9780033792,
+              "reserve_bytes": 536870912,
+              "start": 10,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 525012992,
+              "embedding_bytes": 0,
+              "end": 30,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8296333312,
+              "hot_expert_count": 2560,
+              "id": "gpu2",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 17563648,
+              "required_bytes": 9521008640,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 520681728,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 8489533440,
+              "hot_expert_count": 2540,
+              "id": "gpu3",
+              "kv_floor_bytes": 16515072,
+              "output_bytes": 1021607936,
+              "recurrent_floor_bytes": 15368192,
+              "required_bytes": 10734795008,
+              "reserve_bytes": 536870912,
+              "start": 30,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        },
+        {
+          "devices": 6,
+          "host_required_bytes": 66463379456,
+          "reason": "caller inventory and unpadded state estimate only",
+          "stage_summaries": [
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 338320128,
+              "embedding_bytes": 1017118720,
+              "end": 6,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5133828096,
+              "hot_expert_count": 1536,
+              "id": "gpu0",
+              "kv_floor_bytes": 5505024,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 7176837888,
+              "reserve_bytes": 536870912,
+              "start": 0,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 364910336,
+              "embedding_bytes": 0,
+              "end": 13,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5989466112,
+              "hot_expert_count": 1792,
+              "id": "gpu1",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 7047452416,
+              "reserve_bytes": 536870912,
+              "start": 6,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 364910336,
+              "embedding_bytes": 0,
+              "end": 20,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5989466112,
+              "hot_expert_count": 1792,
+              "id": "gpu2",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 7047452416,
+              "reserve_bytes": 536870912,
+              "start": 13,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 315874048,
+              "embedding_bytes": 0,
+              "end": 26,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5068816384,
+              "hot_expert_count": 1536,
+              "id": "gpu3",
+              "kv_floor_bytes": 5505024,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 6072261376,
+              "reserve_bytes": 536870912,
+              "start": 20,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 364910336,
+              "embedding_bytes": 0,
+              "end": 33,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5794430976,
+              "hot_expert_count": 1792,
+              "id": "gpu4",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 0,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 6852417280,
+              "reserve_bytes": 536870912,
+              "start": 26,
+              "workspace_bytes": 134217728
+            },
+            {
+              "budget_bytes": 10737418240,
+              "dense_bytes": 364910336,
+              "embedding_bytes": 0,
+              "end": 40,
+              "extra_state_bytes": 0,
+              "hot_expert_bytes": 5989466112,
+              "hot_expert_count": 1792,
+              "id": "gpu5",
+              "kv_floor_bytes": 11010048,
+              "output_bytes": 1021607936,
+              "recurrent_floor_bytes": 10977280,
+              "required_bytes": 8069060352,
+              "reserve_bytes": 536870912,
+              "start": 33,
+              "workspace_bytes": 134217728
+            }
+          ],
+          "status": "FIT_ESTIMATE"
+        }
+      ],
+      "inventory": {
+        "global_tensors": {
+          "output_hc_down.weight": 2228224,
+          "output_hc_norm.weight": 32768,
+          "output_hc_up.weight": 2228224
+        },
+        "input_bytes": 1017118720,
+        "layers": [
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 0,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 75813632,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 1,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 2,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 3,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 4,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 5,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 6,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 7,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 8,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 9,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 10,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 11,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 12,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 13,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 14,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 15,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 16,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 17,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 18,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 19,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 20,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 21,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 22,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 23,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 24,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3088384,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 25,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 790626304
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3088384,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 26,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 790626304
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3088384,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 27,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 790626304
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3088384,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q6_K",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 28,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 790626304
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 29,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 30,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 31,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 32,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 33,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 34,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 35,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 36,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 37,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 53367552,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 38,
+            "max_dense_tensor_bytes": 26738688,
+            "packed_expert_bank_bytes": 855638016
+          },
+          {
+            "dense_bytes": 49036288,
+            "expert_bytes": 3342336,
+            "expert_formats": {
+              "ffn_down_exps": "Q8_0",
+              "ffn_gate_exps": "Q8_0",
+              "ffn_up_exps": "Q8_0"
+            },
+            "layer": 39,
+            "max_dense_tensor_bytes": 17825792,
+            "packed_expert_bank_bytes": 855638016
+          }
+        ],
+        "optional_mtp_tensor_bytes": 927026176,
+        "optional_mtp_tensor_count": 30,
+        "output_bytes": 1017118720,
+        "ple_bytes": 21760487424,
+        "ple_dims": [
+          128,
+          160003584
+        ],
+        "ple_dtype": "Q8_0",
+        "total_tensor_bytes": 60805549568
+      },
+      "selected_metadata": {
+        "general.architecture": "qwen4exp",
+        "general.base_model.0.name": "Qwen4-35B-A3B",
+        "general.base_model.0.organization": "Qwen",
+        "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "general.base_model.count": 1,
+        "general.file_type": 7,
+        "general.license": "apache-2.0",
+        "general.name": "Qwen4 35B A3B",
+        "general.organization": "Xylolabs",
+        "general.quantization_version": 2,
+        "general.sampling.temp": 1.0,
+        "general.sampling.top_k": 20,
+        "general.sampling.top_p": 0.949999988079071,
+        "general.size_label": "35B-A3B",
+        "general.type": "model",
+        "qwen4exp.attention.head_count": 16,
+        "qwen4exp.attention.head_count_kv": 2,
+        "qwen4exp.attention.indexer.head_count": 4,
+        "qwen4exp.attention.indexer.key_length": 128,
+        "qwen4exp.attention.indexer.top_k": 2048,
+        "qwen4exp.attention.key_length": 256,
+        "qwen4exp.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "qwen4exp.attention.value_length": 256,
+        "qwen4exp.block_count": 41,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.embedding_length": 2048,
+        "qwen4exp.embedding_length_per_layer_input": 128,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_feed_forward_length": 512,
+        "qwen4exp.expert_shared_feed_forward_length": 512,
+        "qwen4exp.expert_used_count": 8,
+        "qwen4exp.full_attention_interval": 4,
+        "qwen4exp.hyper_connection.count": 4,
+        "qwen4exp.hyper_connection.low_rank": 256,
+        "qwen4exp.nextn_predict_layers": 1,
+        "qwen4exp.ple.conv_kernel": 4,
+        "qwen4exp.ple.eos_token_id": 248044,
+        "qwen4exp.ple.heads_per_ngram": 8,
+        "qwen4exp.ple.image_token_id": 248056,
+        "qwen4exp.ple.ngram_size": 3,
+        "qwen4exp.rope.dimension_count": 64,
+        "qwen4exp.rope.freq_base": 10000000.0,
+        "qwen4exp.ssm.conv_kernel": 4,
+        "qwen4exp.ssm.group_count": 16,
+        "qwen4exp.ssm.inner_size": 4096,
+        "qwen4exp.ssm.state_size": 128,
+        "qwen4exp.ssm.time_step_rank": 32,
+        "split.count": 2,
+        "split.no": 0,
+        "split.tensors.count": 912
+      },
+      "shards": [
+        {
+          "data_start": 10981312,
+          "extracted_metadata_sha256": "46a77d0dd93862ab6e2e10241cc669d0c5e696b49d382698f2310f7e2edc444b",
+          "file_size": 44747082176,
+          "filename": "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+          "header_read": 10981281,
+          "tensor_count": 516
+        },
+        {
+          "data_start": 25696,
+          "extracted_metadata_sha256": "7ef80424efe4550aafa4f37216805ca4364ef67a360dd15cc3e0e611e07e60d7",
+          "file_size": 16069474400,
+          "filename": "Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+          "header_read": 25676,
+          "tensor_count": 396
+        }
+      ]
+    }
+  }
+}
