@@ -1,0 +1,39 @@
+--- a/k80-single.h
++++ b/k80-single.h
+@@ -195,6 +195,7 @@
+ static struct {
+  const void *owner; HMODULE lib; void *ctx,*mod,*q6,*q8;
+  k80ptr dw[3],dx,dout; unsigned char *snapshot[3]; char *path;
++ unsigned char activation_snapshot[18720];size_t activation_size;
+  k80_destroy destroy; k80_pop pop; int ordinal; char bus[32],gpu[128];
+ } k80_mix;
+ static void k80_mix_drop(void){
+@@ -208,9 +209,9 @@
+  if(bank<0||bank>2||!owner||!w||!x||!out||!ids||(xrows!=1&&xrows!=8)||(bank==2&&xrows!=8))return false;
+  for(int e=0;e<8;e++){if(ids[e]<0||ids[e]>=256)return false;for(int j=0;j<e;j++)if(ids[e]==ids[j])return false;}
+  const unsigned nb=bank==2?16:8,rows=bank==2?2048:512;
+- const size_t one=bank==2?1114112:860160,rb=bank==2?544:2336,xb=rb*8+32,wb=one*256,ob=rows*8*sizeof(float);
+- unsigned char packed[18720];for(int e=0;e<8;e++)memcpy(packed+e*rb,(const char*)x+(e%xrows)*rb,rb);memcpy(packed+8*rb,ids,32);
+- int rc=0,n=0,dev=-1,major=0,minor=0; bool ok=false,pushed=false,cold=false,uploaded=false;
++ const size_t one=bank==2?1114112:860160,rb=bank==2?544:2336,xb=rb*(size_t)xrows+32,wb=one*256,ob=rows*8*sizeof(float);
++ unsigned char packed[18720];for(int e=0;e<xrows;e++)memcpy(packed+e*rb,(const char*)x+e*rb,rb);memcpy(packed+xrows*rb,ids,32);
++ int rc=0,n=0,dev=-1,major=0,minor=0; bool ok=false,pushed=false,cold=false,uploaded=false,activation_reused=false;
+  const char *stage="entry";void *popped=NULL;
+  double start=k80_ms(),t=start,context_ms=0,alloc_ms=0,weight_ms=0,activation_ms=0,launch_ms=0,sync_ms=0,output_ms=0;
+  AcquireSRWLockExclusive(&k80_lock);
+@@ -246,12 +247,12 @@
+  if(cold){MIX_CALL(h2d(k80_mix.dw[bank],w,wb));memcpy(k80_mix.snapshot[bank],w,wb);uploaded=true;}
+  else for(int e=0;e<8;e++){size_t off=(size_t)ids[e]*one;const char *p=(const char*)w+off;if(memcmp(k80_mix.snapshot[bank]+off,p,one)){
+      MIX_CALL(h2d(k80_mix.dw[bank]+off,p,one));memcpy(k80_mix.snapshot[bank]+off,p,one);uploaded=true;}}
+- weight_ms=k80_ms()-t;t=k80_ms();MIX_CALL(h2d(k80_mix.dx,packed,xb));activation_ms=k80_ms()-t;t=k80_ms();
+- {unsigned shared=bank==2?((17u*nb+1u)&~1u)*2u+4u*nb:2336u;void *args[]={&k80_mix.dw[bank],&k80_mix.dx,&k80_mix.dout,(void*)&nb,(void*)&rows};MIX_CALL(launch(bank==2?k80_mix.q8:k80_mix.q6,(rows+3)/4,8,1,128,1,1,shared,NULL,args,NULL));}
++ weight_ms=k80_ms()-t;t=k80_ms();if(k80_mix.activation_size==xb&&!memcmp(k80_mix.activation_snapshot,packed,xb)){activation_reused=true;}else{MIX_CALL(h2d(k80_mix.dx,packed,xb));memcpy(k80_mix.activation_snapshot,packed,xb);k80_mix.activation_size=xb;}activation_ms=k80_ms()-t;t=k80_ms();
++ {unsigned shared=bank==2?((17u*nb+1u)&~1u)*2u+4u*nb:2336u;void *args[]={&k80_mix.dw[bank],&k80_mix.dx,&k80_mix.dout,(void*)&nb,(void*)&rows,&xrows};MIX_CALL(launch(bank==2?k80_mix.q8:k80_mix.q6,(rows+3)/4,8,1,128,1,1,shared,NULL,args,NULL));}
+  launch_ms=k80_ms()-t;t=k80_ms();MIX_CALL(sync());sync_ms=k80_ms()-t;t=k80_ms();MIX_CALL(d2h(out,k80_mix.dout,ob));output_ms=k80_ms()-t;ok=true;
+ done:
+  if(pushed){int prc=k80_mix.pop(&popped);if(prc||popped!=k80_mix.ctx){ok=false;stage="context_pop";rc=prc?prc:-1;}}
+- if(ok)fprintf(stderr,"K80_MIXED executed bank=%d xrows=%d pci=%s weights=%zu activation=%zu output=%zu cold=%d upload=%d context_ms=%.3f alloc_ms=%.3f weight_validate_copy_ms=%.3f activation_copy_ms=%.3f launch_ms=%.3f sync_ms=%.3f output_copy_ms=%.3f total_ms=%.3f\n",bank,xrows,k80_mix.bus,wb,xb,ob,cold,uploaded,context_ms,alloc_ms,weight_ms,activation_ms,launch_ms,sync_ms,output_ms,k80_ms()-start);
++ if(ok)fprintf(stderr,"K80_MIXED executed bank=%d xrows=%d pci=%s weights=%zu activation=%zu output=%zu cold=%d upload=%d activation_reused=%d context_ms=%.3f alloc_ms=%.3f weight_validate_copy_ms=%.3f activation_copy_ms=%.3f launch_ms=%.3f sync_ms=%.3f output_copy_ms=%.3f total_ms=%.3f\n",bank,xrows,k80_mix.bus,wb,activation_reused?0:xb,ob,cold,uploaded,activation_reused,context_ms,alloc_ms,weight_ms,activation_ms,launch_ms,sync_ms,output_ms,k80_ms()-start);
+  else{fprintf(stderr,"K80_MIXED failure bank=%d stage=%s rc=%d; CPU fallback\n",bank,stage,rc);k80_mix_drop();}
+  ReleaseSRWLockExclusive(&k80_lock);return ok;
+ #undef MIX_CALL
