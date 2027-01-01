@@ -1,0 +1,134 @@
+{
+  "schema": "hc-projection-placement-v1",
+  "scope": "synthetic",
+  "coverage": "selected-projections-only",
+  "metadata_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "device": {
+    "usable_bytes": 11811160064,
+    "max_allocation_bytes": 1073741824,
+    "reserve_bytes": 536870912,
+    "other_resident_bytes": 9663676416,
+    "workspace_bytes": 134217728
+  },
+  "host": {
+    "budget_bytes": 103079215104,
+    "cpu_model_bytes": 21474836480,
+    "ple_bytes": 12884901888,
+    "other_bytes": 4294967296
+  },
+  "shards": [
+    {
+      "id": "fictional-shard-0",
+      "file_bytes": 33554432,
+      "data_start": 4096,
+      "alignment": 32,
+      "header_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "tensors": [
+    {
+      "name": "blk.0.hc_attn_down_inject.weight",
+      "dtype": "Q8_0",
+      "dimensions": [
+        8192,
+        260
+      ],
+      "bytes": 2263040,
+      "shard": "fictional-shard-0",
+      "offset": 0
+    },
+    {
+      "name": "blk.1.hc_attn_down_inject.weight",
+      "dtype": "Q8_0",
+      "dimensions": [
+        8192,
+        260
+      ],
+      "bytes": 2263040,
+      "shard": "fictional-shard-0",
+      "offset": 2263040
+    },
+    {
+      "name": "blk.2.hc_attn_down_inject.weight",
+      "dtype": "Q8_0",
+      "dimensions": [
+        8192,
+        260
+      ],
+      "bytes": 2263040,
+      "shard": "fictional-shard-0",
+      "offset": 4526080
+    }
+  ],
+  "calls": [
+    {
+      "tensor": "blk.0.hc_attn_down_inject.weight",
+      "phase": "prefill",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1
+    },
+    {
+      "tensor": "blk.1.hc_attn_down_inject.weight",
+      "phase": "prefill",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1
+    },
+    {
+      "tensor": "blk.2.hc_attn_down_inject.weight",
+      "phase": "prefill",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1
+    },
+    {
+      "tensor": "blk.0.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 0
+    },
+    {
+      "tensor": "blk.1.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 0
+    },
+    {
+      "tensor": "blk.2.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 0
+    },
+    {
+      "tensor": "blk.0.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 1
+    },
+    {
+      "tensor": "blk.1.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 1
+    },
+    {
+      "tensor": "blk.2.hc_attn_down_inject.weight",
+      "phase": "decode",
+      "activation": "Q8_0",
+      "result": "F32",
+      "repetitions": 1,
+      "token": 1
+    }
+  ]
+}

@@ -30,3 +30,11 @@ Discrete-event reference uses per-request cache identities, serial compute per G
 
 ## Evidence
 Current evidence matrices are synthetic/modelled; legacy synthetic-matrix.json records the initial source checkpoint and is historical, not current acceptance. synthetic-matrix-v2.json is the current modelled stage-separated matrix. matched-modelled-comparison.json compares CPU, split model and independent workers. Read benchmark README for explicit physical gates. CUDA compile, native device execution, true runtime copies, real model placement and physical topology all remain blocked/not run.
+
+## Single-die HC projection placement / traffic accounting (CPU only)
+
+`fabric/hc_residency.py` compares the existing one-slot helper with a
+hypothetical retained multi-slot placement using exact selected projection
+descriptors and explicitly grouped graph calls. See
+[HC residency receipt](../evidence/fabric/HC-RESIDENCY-20270101.md) for
+commands, constraints and separately replayed prior observed evidence.
