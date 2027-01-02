@@ -1,0 +1,152 @@
+--- a/ggml-cpu.c
++++ b/ggml-cpu.c
+@@ -1700,6 +1700,70 @@
+     return ptr;
+ }
+ 
++#if defined(_WIN32)
++// Exact single resident Q8_0 expert, chosen only by measured decode routing.
++// Existing generic CPU path remains authoritative for all other choices.
++struct k80_hot_work { float got[2048]; float maxerr[64]; int bad[64],crop[64]; bool ok; double oracle_start; };
++static bool k80_hot_match(const struct ggml_compute_params *params,const struct ggml_tensor*dst,int expert,int64_t count){
++    if(!getenv("K80_HOT_PROFILE")||params->use_ref||count!=1||params->nth<1||params->nth>64)return false;
++    const char* target=getenv("K80_HOT_TENSOR");const char* wanted=getenv("K80_HOT_EXPERT");
++    if(!target||!wanted||strcmp(target,"blk.38.ffn_down_exps.weight")||strcmp(wanted,"88")||expert!=88)return false;
++    const struct ggml_tensor*w=dst->src[0],*x=dst->src[1],*ids=dst->src[2];
++    return w&&x&&ids&&!strcmp(w->name,target)&&w->type==GGML_TYPE_Q8_0&&w->ne[0]==512&&w->ne[1]==2048&&w->ne[2]==256&&w->ne[3]==1&&w->nb[1]==544&&w->nb[2]==1114112&&
++      ids->type==GGML_TYPE_I32&&ids->ne[0]==8&&ids->ne[1]==1&&x->ne[0]==512&&x->ne[2]==1&&x->ne[3]==1&&
++      (x->type==GGML_TYPE_F32||x->type==GGML_TYPE_BF16||x->type==GGML_TYPE_Q8_0)&&
++      dst->ne[0]==2048&&dst->ne[1]==8&&dst->ne[2]==1&&dst->ne[3]==1&&(dst->type==GGML_TYPE_F32||dst->type==GGML_TYPE_BF16);
++}
++static bool k80_hot_try(const struct ggml_compute_params* params,struct ggml_tensor* dst,const char*weight,const char*activation,char*output,char*scratch,int expert){
++    const char* mod=getenv("K80_HOT_PTX");if(!mod||!*mod)return false;
++    const int ith=params->ith,nth=params->nth;
++    // Per-expert cache-line reserved by generic matmul ID. Preserve counter at
++    // offset 0 for fallback; use aligned-independent bytes only after it.
++    struct k80_hot_work*work=NULL;
++    if(ith==0){
++        work=(struct k80_hot_work*)calloc(1,sizeof(*work));
++        if(work){
++            work->ok=k80_q8_gpu(params->threadpool,mod,weight,activation,work->got,16,2048);
++            work->oracle_start=k80_ms();
++        }
++        memcpy(scratch+8,&work,sizeof(work));
++    }
++    ggml_barrier(params->threadpool);
++    memcpy(&work,scratch+8,sizeof(work));
++    if(work&&work->ok){
++        float maxerr=0;int bad=0,crop=0;
++        for(int j=2048*ith/nth;j<2048*(ith+1)/nth;j++){
++            float ref=0;ggml_vec_dot_q8_0_q8_0(512,&ref,0,weight+j*544,0,activation,0,1);
++            float err=fabsf(ref-work->got[j]);if(err>maxerr)maxerr=err;
++            if(!isfinite(ref)||!isfinite(work->got[j])||err>1e-3f+1e-4f*fabsf(ref))bad++;
++            if(dst->type==GGML_TYPE_BF16&&GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(ref))!=GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(work->got[j])))crop++;
++        }
++        work->maxerr[ith]=maxerr;work->bad[ith]=bad;work->crop[ith]=crop;
++    }
++    ggml_barrier(params->threadpool);
++    if(ith==0){
++        bool ok=work&&work->ok;
++        if(ok){float maxerr=0;int bad=0,crop=0;
++            for(int j=0;j<nth;j++){if(work->maxerr[j]>maxerr)maxerr=work->maxerr[j];bad+=work->bad[j];crop+=work->crop[j];}
++            fprintf(stderr,"K80_HOT oracle tensor=%s expert=%d elements=2048 max_abs=%g mismatch=%d bf16_crop_diff=%d oracle_ms=%.3f threads=%d\n",dst->src[0]->name,expert,(double)maxerr,bad,crop,k80_ms()-work->oracle_start,nth);
++            ok=!bad&&!crop;
++            if(ok){
++                if(dst->type==GGML_TYPE_F32)memcpy(output,work->got,sizeof(work->got));
++                else for(int j=0;j<2048;j++)((ggml_bf16_t*)output)[j]=GGML_FP32_TO_BF16(work->got[j]);
++            }
++        }
++        free(work);scratch[24]=(char)ok;
++    }
++    ggml_barrier(params->threadpool);bool ok=scratch[24]!=0;ggml_barrier(params->threadpool);
++    return ok;
++}
++static void k80_hot_profile_end(const struct ggml_compute_params*params,const struct ggml_tensor*dst,int expert,double start,bool gpu){
++    ggml_barrier(params->threadpool);
++    if(params->ith==0)fprintf(stderr,"K80_HOT profile tensor=%s expert=%d gpu=%d elapsed_ms=%.3f\n",dst->src[0]->name,expert,(int)gpu,k80_ms()-start);
++    ggml_barrier(params->threadpool);
++}
++#endif
++
+ // apply the scale of as (src[3]) carried by ggml_mul_mat_id_ext: per-tensor [1],
+ // per-expert [n_expert] or per-channel-per-expert [n_out, n_expert], indexed via ids
+ static void ggml_compute_forward_mul_mat_id_scale(
+@@ -1895,8 +1959,30 @@
+             continue;
+         }
+ 
++#if defined(_WIN32)
++        const bool hot=k80_hot_match(params,dst,cur_a,cne1);
++        double hot_start=0;
++        if(hot){
++            ggml_barrier(params->threadpool);
++            if(ith==0)hot_start=k80_ms();
++            ggml_barrier(params->threadpool);
++            const struct mmid_row_mapping m=MMID_MATRIX_ROW(cur_a,0);
++            const int64_t i11=m.i1%ne11,i12=m.i2;
++            const size_t rs=ggml_row_size(vec_dot_type,ne10);
++            const char* wd=(src1->type==vec_dot_type)?src1->data:params->wdata;
++            const char* activation=wd+(src1_cont||src1->type!=vec_dot_type?(i11+i12*ne11)*rs:(i11*nb11+i12*nb12));
++            const char* weight=(const char*)src0->data+cur_a*nb02;
++            char* output=(char*)dst->data+m.i1*nb1+m.i2*nb2;
++            if(k80_hot_try(params,dst,weight,activation,output,atomic_current_chunk[cur_a],cur_a)){
++                k80_hot_profile_end(params,dst,cur_a,hot_start,true);continue;
++            }
++        }
++#endif
+         // tiled takes over if profitable for this expert (see tiled.h)
+         if (ggml_compute_forward_mul_mat_id_tiled(params, dst, cur_a, cne1, (const int32_t *) &MMID_MATRIX_ROW(cur_a, 0), tiled_scratch)) {
++#if defined(_WIN32)
++            if(hot)k80_hot_profile_end(params,dst,cur_a,hot_start,false);
++#endif
+             continue;
+         }
+ 
+@@ -1952,6 +2038,9 @@
+ 
+             current_chunk = atomic_fetch_add_explicit(current_chunk_ctr, 1, memory_order_relaxed);
+         }
++#if defined(_WIN32)
++        if(hot)k80_hot_profile_end(params,dst,cur_a,hot_start,false);
++#endif
+     }
+ 
+     ggml_compute_forward_mul_mat_id_scale(params, dst);
+@@ -1966,6 +2055,17 @@
+         return;
+     }
+ 
++    // Read-only route receipt from actual decode MUL_MAT_ID, before generic or
++    // extra-buffer execution. Only singleton token columns are recorded.
++    if (getenv("K80_EXPERT_ROUTE") && params->ith==0 && tensor->op==GGML_OP_MUL_MAT_ID) {
++        const struct ggml_tensor *w=tensor->src[0], *x=tensor->src[1], *ids=tensor->src[2];
++        if(w&&x&&ids&&ids->type==GGML_TYPE_I32&&ids->ne[1]==1&&ids->ne[0]>0&&ids->ne[0]<=64&&w->ne[2]>0&&w->ne[2]<=4096){
++            fprintf(stderr,"K80_ROUTE tensor=%s quant=%d width=%lld rows=%lld experts=%lld stride=%zu used=%lld input=%d out=%d ids=",
++                w->name,(int)w->type,(long long)w->ne[0],(long long)w->ne[1],(long long)w->ne[2],w->nb[2],(long long)ids->ne[0],(int)x->type,(int)tensor->type);
++            for(int i=0;i<ids->ne[0];++i){int32_t id;memcpy(&id,(const char*)ids->data+i*ids->nb[0],sizeof(id));fprintf(stderr,"%s%d",i?",":"",id);}
++            fputc('\n',stderr);
++        }
++    }
+     // extra_buffer op?
+     if (ggml_cpu_extra_compute_forward(params, tensor)) {
+         if (tensor->op == GGML_OP_MUL_MAT) {
+--- a/k80-single.h
++++ b/k80-single.h
+@@ -84,7 +84,7 @@
+         }
+         if(dev<0){stage="selected_pci_unavailable";rc=-1;goto done;}
+         K80_CALL(create(&k80_slot.ctx,0,dev)); pushed=true;
+-        K80_CALL(load(&k80_slot.mod,ptx)); K80_CALL(fn(&k80_slot.kernel,k80_slot.mod,"k80_q8_dot"));
++        K80_CALL(load(&k80_slot.mod,ptx)); K80_CALL(fn(&k80_slot.kernel,k80_slot.mod,"q8q8_group4_warp4"));
+         context_ms=k80_ms()-t;t=k80_ms();
+         k80_slot.snapshot=(unsigned char *)malloc(wb); k80_slot.path=(char *)malloc(strlen(ptx)+1);
+         if(!k80_slot.snapshot||!k80_slot.path){stage="host_alloc";rc=-1;goto done;}
+@@ -101,7 +101,7 @@
+     }
+     weight_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(h2d(k80_slot.dx,x,xb));activation_ms=k80_ms()-t;t=k80_ms();
+-    {void * args[]={&k80_slot.dw,&k80_slot.dx,&k80_slot.dout,&nb};K80_CALL(launch(k80_slot.kernel,rows,1,1,128,1,1,0,NULL,args,NULL));}
++    {unsigned shared=((17u*(unsigned)nb+1u)&~1u)*2u+4u*(unsigned)nb; void * args[]={&k80_slot.dw,&k80_slot.dx,&k80_slot.dout,&nb,&rows};K80_CALL(launch(k80_slot.kernel,(rows+3)/4,1,1,128,1,1,shared,NULL,args,NULL));}
+     launch_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(sync());sync_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(d2h(out,k80_slot.dout,ob));output_ms=k80_ms()-t;ok=true;

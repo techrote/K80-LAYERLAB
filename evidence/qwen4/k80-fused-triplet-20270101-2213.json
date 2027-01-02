@@ -1,0 +1,229 @@
+{
+  "scope": "synthetic exact-width 8 resident slots, not real Qwen graph or prompt",
+  "cpu_dll_sha256": "b6c67f534a2e711d07a99e528ddb634821eb6e85bec6de9db9a07c283dcdcf58",
+  "banks_bytes": [
+    6881280,
+    6881280,
+    8912896
+  ],
+  "cpu_default": true,
+  "invalid_ids_refused": true,
+  "preflight": [
+    [
+      "00000000:0B:00.0",
+      "Tesla K80",
+      "0",
+      "9",
+      "12215",
+      "30"
+    ],
+    [
+      "00000000:0C:00.0",
+      "Tesla K80",
+      "0",
+      "9",
+      "12215",
+      "33"
+    ]
+  ],
+  "postflight": [
+    [
+      "00000000:0B:00.0",
+      "Tesla K80",
+      "0",
+      "9",
+      "12215",
+      "31"
+    ],
+    [
+      "00000000:0C:00.0",
+      "Tesla K80",
+      "0",
+      "9",
+      "12215",
+      "33"
+    ]
+  ],
+  "initial_upload_bytes": 22675456,
+  "results": [
+    {
+      "label": "bf16/initial-resident",
+      "crop_inputs_and_down": 1,
+      "cpu_oracle_ms": 154.906600000686,
+      "custody_ms": 22.579899996344466,
+      "device_pipeline_ms": 1.2100000021746382,
+      "oracle_download_ms": 2.0996000021114014,
+      "scanned_bytes": 22675456,
+      "selected_weight_upload_bytes": 0,
+      "activation_and_router_h2d": 2400,
+      "all_oracle_d2h": 127264,
+      "compact_output_only_bytes": 8192,
+      "gate": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.4901161193847656e-07
+      },
+      "up": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.2852251529693604e-07
+      },
+      "activation": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "packed_differences": 0,
+      "down": {
+        "elements": 16384,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 3.725290298461914e-09
+      },
+      "weighted": {
+        "elements": 2048,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "accepted": true
+    },
+    {
+      "label": "bf16/warm-mutated",
+      "crop_inputs_and_down": 1,
+      "cpu_oracle_ms": 125.8079999970505,
+      "custody_ms": 24.75609999964945,
+      "device_pipeline_ms": 1.0074999954667874,
+      "oracle_download_ms": 1.4508999956888147,
+      "scanned_bytes": 22675456,
+      "selected_weight_upload_bytes": 860160,
+      "activation_and_router_h2d": 2400,
+      "all_oracle_d2h": 127264,
+      "compact_output_only_bytes": 8192,
+      "gate": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.4901161193847656e-07
+      },
+      "up": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.2852251529693604e-07
+      },
+      "activation": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "packed_differences": 0,
+      "down": {
+        "elements": 16384,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 3.725290298461914e-09
+      },
+      "weighted": {
+        "elements": 2048,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "accepted": true
+    },
+    {
+      "label": "f32-dot/bf16-activation",
+      "crop_inputs_and_down": 0,
+      "cpu_oracle_ms": 109.22339999524411,
+      "custody_ms": 18.800599995302036,
+      "device_pipeline_ms": 1.0003000061260536,
+      "oracle_download_ms": 1.3380000018514693,
+      "scanned_bytes": 22675456,
+      "selected_weight_upload_bytes": 0,
+      "activation_and_router_h2d": 2400,
+      "all_oracle_d2h": 127264,
+      "compact_output_only_bytes": 8192,
+      "gate": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.4901161193847656e-07
+      },
+      "up": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 1.2852251529693604e-07
+      },
+      "activation": {
+        "elements": 4096,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "packed_differences": 0,
+      "down": {
+        "elements": 16384,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 4.6566128730773926e-09
+      },
+      "weighted": {
+        "elements": 2048,
+        "mismatch": 0,
+        "crop_diff": 0,
+        "max_abs": 0.0
+      },
+      "accepted": true
+    }
+  ],
+  "nonfinite_negative": {
+    "gate_nan": 4096,
+    "up_nan": 4096,
+    "weighted_nan": 2048
+  },
+  "cubin_sha256": "d663d5cfc3ea8cbb27c9422ed1ff28f5f622bd802851ec2eca68fac25fedb3cf",
+  "compile": {
+    "scope": "offline NVRTC/PTX/ptxas/SASS compile only; no CUDA driver or GPU launch",
+    "nvrtc": "11.4",
+    "tool_sha256": {
+      "nvrtc64_112_0.dll": "43c323524fec22f4a41135fc85699152edc31d9725ea0b444821acdf5c496631",
+      "nvrtc-builtins64_114.dll": "b6f328deb83e29a1094d50bbdfb570432addacf1c9f2a3828b6dfb1a2bca70f6",
+      "ptxas.exe": "5642c3fa4cd655deb27288c9ce416fdfd8aff894f6e45073762e1ac124ca7b9f",
+      "nvdisasm.exe": "22424c29c14080a9a19977714e38bbffbc2aad953bcc367e929d6e7a7c59a3e2"
+    },
+    "source_sha256": "17ef67a4fefbe167ca82085b554c4f0bd9382ebf54958aff468aaf3e634958e6",
+    "artifacts": {
+      "fused-triplet-2213.ptx": "117a67f63449fed991d35b78d135f3ec7414a35d8b1a8e1b55d8404d3e6fbc91",
+      "fused-triplet-2213.cubin": "d663d5cfc3ea8cbb27c9422ed1ff28f5f622bd802851ec2eca68fac25fedb3cf",
+      "fused-triplet-2213.sass": "c2da6d0064195fd5b63a7328a9f457aa0e06bafafd449001c2bfd1475379ffab"
+    },
+    "nvrtc_log": "",
+    "wrong_target_exit": 6,
+    "wrong_target_log": "fused-triplet-2213.cu(5): catastrophic error: #error directive: \"Q8xQ8 grouped kernel is a compute_37 candidate only\"\n\n1 catastrophic error detected in the compilation of \"fused-triplet-2213.cu\".\nCompilation terminated.\n",
+    "ptxas_log": "ptxas <isolated-output>\\fused-triplet-2213.ptx, line 290; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 294; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 470; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 474; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 558; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 561; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 570; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 573; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 582; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 585; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 593; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 596; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 604; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 607; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 969; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 974; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 978; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 982; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 987; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1406; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1411; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1415; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1419; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1424; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1714; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1718; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1722; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1726; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1730; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1993; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 1997; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2002; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2006; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2011; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2015; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2020; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2024; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2029; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas <isolated-output>\\fused-triplet-2213.ptx, line 2033; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'weighted_join_resident' for 'sm_37'\nptxas info    : Function properties for weighted_join_resident\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 22 registers, 348 bytes cmem[0], 4 bytes cmem[2]\nptxas info    : Compiling entry function 'swiglu_pack_resident' for 'sm_37'\nptxas info    : Function properties for swiglu_pack_resident\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 19 registers, 364 bytes cmem[0], 36 bytes cmem[2]\nptxas info    : Compiling entry function 'q6q8_pair_resident' for 'sm_37'\nptxas info    : Function properties for q6q8_pair_resident\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 32 registers, 364 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compiling entry function 'q6q8_group4_warp4' for 'sm_37'\nptxas info    : Function properties for q6q8_group4_warp4\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 32 registers, 356 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compiling entry function 'q8q8_group4_warp4' for 'sm_37'\nptxas info    : Function properties for q8q8_group4_warp4\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 25 registers, 352 bytes cmem[0], 8 bytes cmem[2]\n",
+    "sass_counts": {
+      "SHFL": 39,
+      "BAR": 3,
+      "LDG": 0,
+      "LDS": 37,
+      "STS": 25,
+      "FFMA": 37,
+      "DP4A": 0
+    },
+    "reserved_shared": "static shared input reuse; not actual occupancy"
+  },
+  "receipt_gate_controls": "actual full receipt accepted; packed-byte mismatch, missing mutation upload, BF16 crop mismatch, and missing nonfinite sentinel each rejected (CPU-only replay of receipt gate)",
+  "initial_trial": "First physical run matched all three oracles but immediate trailing utilization postflight refused completion; context was destroyed and verified idle after. Final run used fixed 1.2-second sample settle and one bounded nonfinite negative. No model file access.",
+  "source_identity": {
+    "prior_packed_kernel_blob": "61bc6e2514276ae6ace89bca559385206d0fc275",
+    "prior_compiler_blob": "a20b87e6a0a086d6e99cefc9fc355e72dabe1d9f",
+    "conceptual_gate_up_donor_pr7": "d098c3a045ff224310a45b5e93442557e77975b9",
+    "donor_blob": "5cea7de24347b2ad8ef806b3be971e461d797373"
+  }
+}

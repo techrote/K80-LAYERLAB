@@ -1,0 +1,102 @@
+=== OFF ===
+exit=0
+load_backend: loaded CPU backend from isolated build/bin/ggml-cpu.dll
+CPU_WITNESS begin step=0 tokens=5 position=0 phase=short_prompt
+CPU_WITNESS end step=0 rc=0
+CPU_WITNESS begin step=1 tokens=1 position=5 phase=decode_singleton
+CPU_WITNESS end step=1 rc=0
+CPU_WITNESS begin step=2 tokens=1 position=6 phase=decode_singleton
+CPU_WITNESS end step=2 rc=0
+step=0 tokens=5 position=0 next_id=11751 vocab=248320 finite=248320 logits_fnv64=8b550c084c5c5be0
+step=1 tokens=1 position=5 next_id=13 vocab=248320 finite=248320 logits_fnv64=55db6852a352a408
+step=2 tokens=1 position=6 next_id=561 vocab=248320 finite=248320 logits_fnv64=2459187f3a1bd756
+=== ON ===
+exit=0
+load_backend: loaded CPU backend from isolated build/bin/ggml-cpu.dll
+CPU_WITNESS begin step=0 tokens=5 position=0 phase=short_prompt
+CPU_WITNESS end step=0 rc=0
+CPU_WITNESS begin step=1 tokens=1 position=5 phase=decode_singleton
+K80_FULL_GRAPH38 original seq=1 graph_nodes=5419 first=5221 last=5240 gate=5221 up=5222 down=5224 out=5240 labels=26 edges=45 external_intermediate=0 intermediate_outputs=0 phase_unverified=1 publish_allowed=0
+K80_FULL_GRAPH38 tensor label=0 node=5221 op=29 type=0 flags=16 view_offs=0 ne=512,8,1,1 nb=4,2048,16384,16384 semantic_params0=0 semantic_params1=0 ref0=20 ref1=21 ref2=22 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=1 node=5222 op=29 type=0 flags=16 view_offs=0 ne=512,8,1,1 nb=4,2048,16384,16384 semantic_params0=0 semantic_params1=0 ref0=23 ref1=21 ref2=22 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=2 node=5223 op=98 type=0 flags=16 view_offs=0 ne=512,8,1,1 nb=4,2048,16384,16384 semantic_params0=2 semantic_params1=0 ref0=0 ref1=1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=3 node=5224 op=29 type=0 flags=16 view_offs=0 ne=2048,8,1,1 nb=4,8192,65536,65536 semantic_params0=0 semantic_params1=0 ref0=24 ref1=2 ref2=22 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=4 node=5225 op=6 type=0 flags=16 view_offs=0 ne=2048,8,1,1 nb=4,8192,65536,65536 arbitrary_params_redacted=1 ref0=3 ref1=25 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=5 node=5226 op=36 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=6 node=5227 op=36 type=0 flags=16 view_offs=8192 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=7 node=5228 op=36 type=0 flags=16 view_offs=16384 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=8 node=5229 op=36 type=0 flags=16 view_offs=24576 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=9 node=5230 op=36 type=0 flags=16 view_offs=32768 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=10 node=5231 op=36 type=0 flags=16 view_offs=40960 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=11 node=5232 op=36 type=0 flags=16 view_offs=49152 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=12 node=5233 op=36 type=0 flags=16 view_offs=57344 ne=2048,1,1,1 nb=4,65536,65536,65536 arbitrary_params_redacted=1 ref0=4 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=4
+K80_FULL_GRAPH38 tensor label=13 node=5234 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=5 ref1=6 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=14 node=5235 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=13 ref1=7 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=15 node=5236 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=14 ref1=8 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=16 node=5237 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=15 ref1=9 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=17 node=5238 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=16 ref1=10 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=18 node=5239 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=17 ref1=11 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=19 node=5240 op=2 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=18 ref1=12 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=20 node=-1 op=0 type=14 flags=0 view_offs=0 ne=2048,512,256,1 nb=210,1680,860160,220200960 arbitrary_params_redacted=1 ref0=-1 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=21 node=5220 op=35 type=0 flags=16 view_offs=0 ne=2048,1,1,1 nb=4,8192,8192,8192 arbitrary_params_redacted=1 ref0=-2 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-2
+K80_FULL_GRAPH38 tensor label=22 node=5213 op=36 type=26 flags=16 view_offs=0 ne=8,1,1,1 nb=4,1024,1024,1024 arbitrary_params_redacted=1 ref0=-2 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-2
+K80_FULL_GRAPH38 tensor label=23 node=-1 op=0 type=14 flags=0 view_offs=0 ne=2048,512,256,1 nb=210,1680,860160,220200960 arbitrary_params_redacted=1 ref0=-1 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=24 node=-1 op=0 type=8 flags=0 view_offs=0 ne=512,2048,256,1 nb=34,544,1114112,285212672 arbitrary_params_redacted=1 ref0=-1 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-1
+K80_FULL_GRAPH38 tensor label=25 node=5219 op=35 type=0 flags=16 view_offs=0 ne=1,8,1,1 nb=4,4,32,32 arbitrary_params_redacted=1 ref0=-2 ref1=-1 ref2=-1 ref3=-1 ref4=-1 ref5=-1 ref6=-1 ref7=-1 ref8=-1 ref9=-1 ref10=-2
+K80_FULL_GRAPH38 consumer label=22 node=5214 slot=1
+K80_FULL_GRAPH38 consumer label=20 node=5221 slot=0
+K80_FULL_GRAPH38 consumer label=21 node=5221 slot=1
+K80_FULL_GRAPH38 consumer label=22 node=5221 slot=2
+K80_FULL_GRAPH38 consumer label=23 node=5222 slot=0
+K80_FULL_GRAPH38 consumer label=21 node=5222 slot=1
+K80_FULL_GRAPH38 consumer label=22 node=5222 slot=2
+K80_FULL_GRAPH38 consumer label=0 node=5223 slot=0
+K80_FULL_GRAPH38 consumer label=1 node=5223 slot=1
+K80_FULL_GRAPH38 consumer label=24 node=5224 slot=0
+K80_FULL_GRAPH38 consumer label=2 node=5224 slot=1
+K80_FULL_GRAPH38 consumer label=22 node=5224 slot=2
+K80_FULL_GRAPH38 consumer label=3 node=5225 slot=0
+K80_FULL_GRAPH38 consumer label=25 node=5225 slot=1
+K80_FULL_GRAPH38 consumer label=4 node=5226 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5226 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5227 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5227 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5228 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5228 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5229 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5229 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5230 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5230 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5231 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5231 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5232 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5232 slot=10
+K80_FULL_GRAPH38 consumer label=4 node=5233 slot=0
+K80_FULL_GRAPH38 consumer label=4 node=5233 slot=10
+K80_FULL_GRAPH38 consumer label=5 node=5234 slot=0
+K80_FULL_GRAPH38 consumer label=6 node=5234 slot=1
+K80_FULL_GRAPH38 consumer label=13 node=5235 slot=0
+K80_FULL_GRAPH38 consumer label=7 node=5235 slot=1
+K80_FULL_GRAPH38 consumer label=14 node=5236 slot=0
+K80_FULL_GRAPH38 consumer label=8 node=5236 slot=1
+K80_FULL_GRAPH38 consumer label=15 node=5237 slot=0
+K80_FULL_GRAPH38 consumer label=9 node=5237 slot=1
+K80_FULL_GRAPH38 consumer label=16 node=5238 slot=0
+K80_FULL_GRAPH38 consumer label=10 node=5238 slot=1
+K80_FULL_GRAPH38 consumer label=17 node=5239 slot=0
+K80_FULL_GRAPH38 consumer label=11 node=5239 slot=1
+K80_FULL_GRAPH38 consumer label=18 node=5240 slot=0
+K80_FULL_GRAPH38 consumer label=12 node=5240 slot=1
+K80_FULL_GRAPH38 consumer label=19 node=5248 slot=0
+K80_FULL_GRAPH38 original_end seq=1 complete_direct_consumers=1 bounded_source_ancestry=1 publish_allowed=0
+K80_FULL_GRAPH38 post seq=1 paired=1 reason=paired_metadata_only n_copies=1 changed=0 new_edges=0 changed_metadata=0 authoritative_copy_slot_unknown=1 publish_allowed=0
+K80_FULL_GRAPH38 anchor_weight label=20 consumer=5221 post_original=20 post_graph_node=-1 post_other=-1 present=1 host_buffer=1 op=0 type=14 flags=0 view_offs=0 ne=2048,512,256,1 nb=210,1680,860160,220200960 arbitrary_params_redacted=1
+K80_FULL_GRAPH38 anchor_weight label=23 consumer=5222 post_original=23 post_graph_node=-1 post_other=-1 present=1 host_buffer=1 op=0 type=14 flags=0 view_offs=0 ne=2048,512,256,1 nb=210,1680,860160,220200960 arbitrary_params_redacted=1
+K80_FULL_GRAPH38 anchor_weight label=24 consumer=5224 post_original=24 post_graph_node=-1 post_other=-1 present=1 host_buffer=1 op=0 type=8 flags=0 view_offs=0 ne=512,2048,256,1 nb=34,544,1114112,285212672 arbitrary_params_redacted=1
+K80_FULL_GRAPH38 post_end seq=1 no_values_read=1 authoritative_copy_slot_unknown=1 publish_allowed=0
+CPU_WITNESS end step=1 rc=0
+CPU_WITNESS begin step=2 tokens=1 position=6 phase=decode_singleton
+CPU_WITNESS end step=2 rc=0
+step=0 tokens=5 position=0 next_id=11751 vocab=248320 finite=248320 logits_fnv64=8b550c084c5c5be0
+step=1 tokens=1 position=5 next_id=13 vocab=248320 finite=248320 logits_fnv64=55db6852a352a408
+step=2 tokens=1 position=6 next_id=561 vocab=248320 finite=248320 logits_fnv64=2459187f3a1bd756

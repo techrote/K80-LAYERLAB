@@ -1,0 +1,40 @@
+{
+  "scope": "source_inspection_not_build",
+  "upstream": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "revision": "74e7f44650e264c311e777cd894e24f9847dc050",
+    "qwen4Pr": 33626,
+    "externalPlePr": 31185,
+    "externalPleCommit": "5f490d7bfe78844e6390c869454c149fd7e003a8",
+    "files": {
+      "src/models/qwen4exp.cpp": "e88a12ee933bbf379c0812b8584ff7463475718b",
+      "conversion/qwen4exp.py": "409fe405c4c070f4c2f96c093e291ef4230f9aae",
+      "src/llama-graph.cpp": "e14fd2a8678b0a071796af0b7c7cef699a52daf9",
+      "common/arg.cpp": "7b9db4263b73dc455332ac2ba998d6eeec630aab",
+      "models/templates/Qwen4-35B-A3B.jinja": "88f39cd165a94be57def01c19148034e52f628f5",
+      "ggml/src/ggml-quants.c": "40ffe1e6bfda4797708607684c0de332aec3e06e"
+    }
+  },
+  "modelRepositories": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "revision": null,
+      "observedShortRevision": "c06f0c1",
+      "scope": "model card/tree only"
+    },
+    {
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": null,
+      "observedShortRevision": "1397301",
+      "scope": "file listing only"
+    },
+    {
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "93903a4ac761af2b3f55e5f42e42a5264031f542",
+      "scope": "public commit and engram listing, no bytes"
+    }
+  ],
+  "shardHashes": [],
+  "runtimeBuild": null,
+  "topology": null
+}

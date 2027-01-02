@@ -1,0 +1,56 @@
+--- a/ggml-cpu.c
++++ b/ggml-cpu.c
+@@ -1613,7 +1613,7 @@
+ #if defined(_WIN32)
+     if(profile){
+         ggml_barrier(params->threadpool);
+-        if(params->ith==0)fprintf(stderr,"K80_QKV profile operator=%s threads=%d activation=%d result=%d elapsed_ms=%.3f\n",dst->src[0]->name,params->nth,(int)dst->src[1]->type,(int)dst->type,k80_ms()-started);
++        if(params->ith==0)fprintf(stderr,"K80_HC profile operator=%s threads=%d activation=%d result=%d elapsed_ms=%.3f\n",dst->src[0]->name,params->nth,(int)dst->src[1]->type,(int)dst->type,k80_ms()-started);
+     }
+ #endif
+ }
+@@ -4175,3 +4175,4 @@
+ 
+     ggml_critical_section_end();
+ }
++
+--- a/k80-single.h
++++ b/k80-single.h
+@@ -84,7 +84,7 @@
+         }
+         if(dev<0){stage="selected_pci_unavailable";rc=-1;goto done;}
+         K80_CALL(create(&k80_slot.ctx,0,dev)); pushed=true;
+-        K80_CALL(load(&k80_slot.mod,ptx)); K80_CALL(fn(&k80_slot.kernel,k80_slot.mod,"k80_q8_dot"));
++        K80_CALL(load(&k80_slot.mod,ptx)); K80_CALL(fn(&k80_slot.kernel,k80_slot.mod,"q8q8_group4_warp4"));
+         context_ms=k80_ms()-t;t=k80_ms();
+         k80_slot.snapshot=(unsigned char *)malloc(wb); k80_slot.path=(char *)malloc(strlen(ptx)+1);
+         if(!k80_slot.snapshot||!k80_slot.path){stage="host_alloc";rc=-1;goto done;}
+@@ -101,7 +101,7 @@
+     }
+     weight_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(h2d(k80_slot.dx,x,xb));activation_ms=k80_ms()-t;t=k80_ms();
+-    {void * args[]={&k80_slot.dw,&k80_slot.dx,&k80_slot.dout,&nb};K80_CALL(launch(k80_slot.kernel,rows,1,1,128,1,1,0,NULL,args,NULL));}
++    {unsigned shared=((17u*(unsigned)nb+1u)&~1u)*2u+4u*(unsigned)nb; void * args[]={&k80_slot.dw,&k80_slot.dx,&k80_slot.dout,&nb,&rows};K80_CALL(launch(k80_slot.kernel,(rows+3)/4,1,1,128,1,1,shared,NULL,args,NULL));}
+     launch_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(sync());sync_ms=k80_ms()-t;t=k80_ms();
+     K80_CALL(d2h(out,k80_slot.dout,ob));output_ms=k80_ms()-t;ok=true;
+@@ -192,8 +192,13 @@
+     ggml_barrier(params->threadpool);
+     return ok;
+ }
++static bool k80_hc_match(const struct ggml_compute_params *params,struct ggml_tensor *dst) { const struct ggml_tensor *w=dst->src[0],*x=dst->src[1]; if(params->use_ref||!w||!x||strcmp(w->name,"blk.0.hc_attn_down_inject.weight")||
++       w->type!=GGML_TYPE_Q8_0||w->ne[0]!=8192||w->ne[1]!=260||w->ne[2]!=1||w->ne[3]!=1||
++       x->ne[0]!=8192||x->ne[1]!=1||x->ne[2]!=1||x->ne[3]!=1||dst->ne[0]!=260||dst->ne[1]!=1||dst->ne[2]!=1||dst->ne[3]!=1||
++       (x->type!=GGML_TYPE_F32&&x->type!=GGML_TYPE_BF16)||(dst->type!=GGML_TYPE_F32&&dst->type!=GGML_TYPE_BF16)||
++       !ggml_is_contiguous(w)||!ggml_is_contiguous(x)||!ggml_is_contiguous(dst)||dst->src[2]||!params->wdata||params->wsize<8704) return false; return true; }
+ static bool k80_qkv_profile(const struct ggml_compute_params *params,struct ggml_tensor *dst) {
+-    return getenv("K80_QKV_PROFILE")&&k80_qkv_match(params,dst);
++    return getenv("K80_HC_PROFILE")&&k80_hc_match(params,dst);
+ }
+ 
+ // Called only from the generic no-repack CPU backend. All threads enter same barriers.
+@@ -239,3 +244,4 @@
+ }
+ #endif // K80_STANDALONE_FIXTURE
+ #endif
++

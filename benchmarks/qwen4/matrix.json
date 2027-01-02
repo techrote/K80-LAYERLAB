@@ -1,0 +1,3461 @@
+{
+  "scope": "synthetic arithmetic; fictional weights, no actual fit",
+  "rows": [
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 1,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 2,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 4,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "NO_FIT",
+      "maximumDeviceBytes": null,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10546771968,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10553063424,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10565646336,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10590812160,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10641143808,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q4",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10350905472,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10470087296,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10476378752,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10488961664,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10514127488,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10564459136,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q5",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10466449024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10698514432,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10703233024,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10712670208,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10731544576,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10367065088,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q6",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10593557504,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10581829760,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10586548352,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10595985536,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10614859904,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10652608640,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "IQ4_NL",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10479101056,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10581829760,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10586548352,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10595985536,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10614859904,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10652608640,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q5_1",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10479101056,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10581829760,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10586548352,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10595985536,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10614859904,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10652608640,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "Q8_0",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10479101056,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 512,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10581829760,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 1024,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10586548352,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 2048,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10595985536,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 4096,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10614859904,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 8192,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10652608640,
+      "physical": "NOT RUN"
+    },
+    {
+      "devices": 6,
+      "decoder": "Q8",
+      "ple": "BF16",
+      "context": 32768,
+      "admission": "FIT_ESTIMATE",
+      "maximumDeviceBytes": 10479101056,
+      "physical": "NOT RUN"
+    }
+  ]
+}

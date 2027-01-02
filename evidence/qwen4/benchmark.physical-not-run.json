@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen4-physical-flagship-not-run",
+  "stage": "decode",
+  "scope": "physical_multi_card",
+  "status": "NOT RUN",
+  "reason": "Owner hardware not accessed; prior admission stages, pinned model and native runtime not qualified.",
+  "source_commit": "7681d21d79335c77962aa3926137d1acfc063d89",
+  "build_id": null,
+  "model_id": null,
+  "topology_id": null,
+  "plan_id": null,
+  "limits": {
+    "max_seconds": 60,
+    "repetitions": 1,
+    "max_generated_tokens": 32
+  },
+  "metrics": [
+    {
+      "name": "throughput",
+      "unit": "tokens/s",
+      "value": null,
+      "kind": "unavailable",
+      "sample_count": 0
+    },
+    {
+      "name": "peak_vram",
+      "unit": "bytes",
+      "value": null,
+      "kind": "unavailable",
+      "sample_count": 0
+    }
+  ],
+  "artifacts": []
+}

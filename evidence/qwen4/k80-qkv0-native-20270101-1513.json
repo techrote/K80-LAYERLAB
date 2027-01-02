@@ -1,0 +1,746 @@
+{
+  "repository": "techrote/K80-LAYERLAB",
+  "base": "b4ad2517d58d6eca7bc44a3d66ecc14e1ad2ea44",
+  "upstream": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "host": "XeonRig",
+  "selected_die": "0000:0B:00.0",
+  "model": {
+    "filename": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "size": 35763094048,
+    "tensor": {
+      "name": "blk.0.attn_qkv_gate.weight",
+      "shape": [
+        2048,
+        12288
+      ],
+      "quant": 8,
+      "offset": 12414726144,
+      "storage_span_bytes": 26738688
+    },
+    "tensor_payload_sha256": "1b652a24388353da339c95c6f33de16c203eab7cac4200d2a46a4e94fd5fcffd"
+  },
+  "artifact_sha256": {
+    "k80-single.h": "09c24a8df94b004d80bf80f027b5052b05e7898ba8fff43db6ed36018f4f704d",
+    "qkv-profile.patch": "5c682c76c5d4657e89abab8e68a7cf4fcaeb29573365f7fa3b671645a5952898",
+    "qkv-graph-fixture.c": "6b25411e948040185b9ff1e7900a3bc97a6ea52fc9151d235d5df08611e94cb7",
+    "run_qkv_trial.py": "f44d167b1ded79cf244cd5d2d2759fee1628101b6d8d378f3f983b28455dfc04",
+    "ggml-cpu.c": "df44010ce91b65534a62d7f5b1a8e17489f8a06bec83f1b3d40b8a5732a28c10",
+    "ggml-cpu.dll": "98052abc1d48b0e934b723b8511804cbd9c24438e255477c1ae26a71eba499c5",
+    "ggml-base.dll": "2f675a75bc2e32b5722c7f260e591446eaccdc3a8d934890ecacabd7c7c3374e",
+    "llama-completion.exe": "76418fed419f8776fad46bb6e87c46866a755e1f0e22aaaada3216458308145c",
+    "llama-completion-impl.dll": "96ecda91eed07c0f9a15866f0b3d73d8fd2a29909959c00c7e9dafc66ec1e854",
+    "llama.dll": "bbdb54a2e26a584bb22dee5093cdc4d4c5861186eba3169b5dfa3ba4d10f21b3",
+    "ggml.dll": "41349311cb3ba3b3c267cd0f777e055052391d0a26c0d47609f4047590056d76",
+    "qkv-graph-fixture.exe": "b60bc7ed7c61d13e13e7f32166a2b2d93b102134d097d1e25e7c60be41d446de",
+    "k80-single.ptx": "4eb754d4a9980c3097f71d60a458f090cd6653b0f36ae0c7e1e2b667b3e3b444"
+  },
+  "fixture": {
+    "exact_rows": 73728,
+    "log": "plan work=2304 x-type=0 output-type=0 contiguous=1/1/1\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=1 upload=1 context_ms=235.256 alloc_ms=0.575 weight_validate_copy_ms=83.955 activation_copy_ms=0.020 launch_ms=0.051 sync_ms=7.429 output_copy_ms=0.151 total_ms=327.442\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.487 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=329.139\ngraph fixture=0 maxerr=0 rows=12288\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.015 alloc_ms=0.000 weight_validate_copy_ms=3.801 activation_copy_ms=0.025 launch_ms=0.012 sync_ms=7.423 output_copy_ms=0.144 total_ms=11.421\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.329 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=13.579\ngraph fixture=1 maxerr=0 rows=12288\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=1 context_ms=0.014 alloc_ms=0.000 weight_validate_copy_ms=72.751 activation_copy_ms=1.623 launch_ms=0.012 sync_ms=6.531 output_copy_ms=0.146 total_ms=81.079\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.350 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=82.502\ngraph fixture=2 maxerr=0 rows=12288\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.012 alloc_ms=0.000 weight_validate_copy_ms=3.749 activation_copy_ms=0.020 launch_ms=0.012 sync_ms=6.532 output_copy_ms=0.141 total_ms=10.467\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.369 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=11.910\ngraph fixture=3 maxerr=0 rows=12288\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=1 upload=1 context_ms=44.719 alloc_ms=0.545 weight_validate_copy_ms=82.826 activation_copy_ms=0.023 launch_ms=0.015 sync_ms=6.535 output_copy_ms=0.147 total_ms=134.811\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.604 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=136.540\ngraph fixture=4 maxerr=0 rows=12288\nK80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.017 alloc_ms=0.000 weight_validate_copy_ms=4.102 activation_copy_ms=0.025 launch_ms=0.012 sync_ms=6.533 output_copy_ms=0.141 total_ms=10.831\nK80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=0 mismatch=0 bf16_crop_diff=0 oracle_ms=1.407 oracle_threads=2\nK80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=2 activation=0 result=0 elapsed_ms=12.313\ngraph fixture=5 maxerr=0 rows=12288\nPASS checked actual QKV0 ggml graph fixture\n",
+    "telemetry": {
+      "exit": 0,
+      "samples": [
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "91",
+            "67"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "50"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ]
+      ]
+    }
+  },
+  "runs": {
+    "cpu": {
+      "mode": "cpu",
+      "returncode": 0,
+      "elapsed": 10.234000000000378,
+      "cmd": [
+        "llama-completion.exe",
+        "-m",
+        "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "12",
+        "-tb",
+        "12",
+        "-c",
+        "128",
+        "-n",
+        "12",
+        "--temp",
+        "0",
+        "-s",
+        "42",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--color",
+        "off",
+        "--no-warmup",
+        "-p",
+        "The capital of France is"
+      ],
+      "samples": [
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ]
+      ],
+      "stdout_sha256": "1c5b634b5e7157c62605593600e929a971bc0e69a4a1e80bde3e6325da00617c",
+      "selected_log": [
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.788",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.784",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.757",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.752",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.742",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.746",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.771",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.817",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.739",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.777",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=0.749",
+        "0.07.605.700 I common_perf_print: prompt eval time =    1460.12 ms /     5 tokens (  292.02 ms per token,     3.42 tokens per second)",
+        "0.07.605.703 I common_perf_print:        eval time =    2190.34 ms /    11 runs   (  199.12 ms per token,     5.02 tokens per second)"
+      ],
+      "decode": {
+        "runs": 11,
+        "ms_per_token": 199.12,
+        "tokens_per_second": 5.02
+      },
+      "actual_gpu": {
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "max_abs_error": 0
+      },
+      "operator_profile_ms": [
+        0.788,
+        0.784,
+        0.757,
+        0.752,
+        0.742,
+        0.746,
+        0.771,
+        0.817,
+        0.739,
+        0.777,
+        0.749
+      ],
+      "stdout": " Paris. The capital of Germany is Berlin. The capital of\n\n",
+      "stderr_sha256": "90b128f76d6b76aa292a7dff6a9ee4c2f1568fa4e95c7d32d29b8ed276ed21f4",
+      "thermal": {
+        "00000000:0B:00.0": {
+          "max_temperature_c": 32,
+          "peak_vram_mib": 9,
+          "peak_sampled_util_pct": 0,
+          "final_vram_mib": 9
+        },
+        "00000000:0C:00.0": {
+          "max_temperature_c": 35,
+          "peak_vram_mib": 9,
+          "peak_sampled_util_pct": 0,
+          "final_vram_mib": 9
+        }
+      }
+    },
+    "gpu-warm": {
+      "mode": "gpu-warm",
+      "returncode": 0,
+      "elapsed": 10.188000000000102,
+      "cmd": [
+        "llama-completion.exe",
+        "-m",
+        "Qwen4-35B-A3B-Q4_K_M.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "12",
+        "-tb",
+        "12",
+        "-c",
+        "128",
+        "-n",
+        "12",
+        "--temp",
+        "0",
+        "-s",
+        "42",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--color",
+        "off",
+        "--no-warmup",
+        "-p",
+        "The capital of France is"
+      ],
+      "samples": [
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "91",
+            "5"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "91",
+            "5"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "91",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "34",
+            "9",
+            "0"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "35",
+            "9",
+            "0"
+          ]
+        ]
+      ],
+      "stdout_sha256": "1c5b634b5e7157c62605593600e929a971bc0e69a4a1e80bde3e6325da00617c",
+      "selected_log": [
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=1 upload=1 context_ms=187.263 alloc_ms=0.522 weight_validate_copy_ms=80.706 activation_copy_ms=0.017 launch_ms=0.047 sync_ms=7.433 output_copy_ms=0.148 total_ms=276.140",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.483 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=276.749",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.018 alloc_ms=0.000 weight_validate_copy_ms=4.363 activation_copy_ms=0.037 launch_ms=0.015 sync_ms=7.427 output_copy_ms=0.148 total_ms=12.008",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.516 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.725",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.017 alloc_ms=0.000 weight_validate_copy_ms=4.351 activation_copy_ms=0.029 launch_ms=0.013 sync_ms=7.424 output_copy_ms=0.146 total_ms=11.981",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.529 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.619",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.363 activation_copy_ms=0.030 launch_ms=0.014 sync_ms=7.428 output_copy_ms=0.143 total_ms=11.995",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.520 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.649",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.361 activation_copy_ms=0.030 launch_ms=0.014 sync_ms=7.426 output_copy_ms=0.143 total_ms=11.990",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.512 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.653",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.017 alloc_ms=0.000 weight_validate_copy_ms=4.650 activation_copy_ms=0.032 launch_ms=0.014 sync_ms=7.429 output_copy_ms=0.146 total_ms=12.289",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=2.14577e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.530 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.913",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.390 activation_copy_ms=0.029 launch_ms=0.014 sync_ms=7.424 output_copy_ms=0.145 total_ms=12.019",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=2.86102e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.516 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.653",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.382 activation_copy_ms=0.030 launch_ms=0.014 sync_ms=7.425 output_copy_ms=0.145 total_ms=12.012",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=2.14577e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.529 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.717",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.368 activation_copy_ms=0.030 launch_ms=0.014 sync_ms=7.428 output_copy_ms=0.147 total_ms=12.004",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.524 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.650",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.017 alloc_ms=0.000 weight_validate_copy_ms=4.437 activation_copy_ms=0.029 launch_ms=0.014 sync_ms=7.431 output_copy_ms=0.142 total_ms=12.070",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.497 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.683",
+        "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=26738688 activation=2176 output=49152 cold=0 upload=0 context_ms=0.016 alloc_ms=0.000 weight_validate_copy_ms=4.511 activation_copy_ms=0.030 launch_ms=0.014 sync_ms=7.436 output_copy_ms=0.142 total_ms=12.151",
+        "K80_SINGLE operator=blk.0.attn_qkv_gate.weight activation=0 result=0 elements=12288 max_abs=1.90735e-06 mismatch=0 bf16_crop_diff=0 oracle_ms=0.515 oracle_threads=12",
+        "K80_QKV profile operator=blk.0.attn_qkv_gate.weight threads=12 activation=0 result=0 elapsed_ms=12.781",
+        "0.08.140.993 I common_perf_print: prompt eval time =    1509.38 ms /     5 tokens (  301.88 ms per token,     3.31 tokens per second)",
+        "0.08.140.995 I common_perf_print:        eval time =    2446.87 ms /    11 runs   (  222.44 ms per token,     4.50 tokens per second)"
+      ],
+      "decode": {
+        "runs": 11,
+        "ms_per_token": 222.44,
+        "tokens_per_second": 4.5
+      },
+      "actual_gpu": {
+        "calls": 11,
+        "warm_hits": 10,
+        "row_checks": 135168,
+        "max_abs_error": 2.86102e-06
+      },
+      "operator_profile_ms": [
+        276.749,
+        12.725,
+        12.619,
+        12.649,
+        12.653,
+        12.913,
+        12.653,
+        12.717,
+        12.65,
+        12.683,
+        12.781
+      ],
+      "stdout": " Paris. The capital of Germany is Berlin. The capital of\n\n",
+      "stderr_sha256": "dcb8134b5b3c68d7a90946bb23916804fedca0a743866d0638bcd21f78354aab",
+      "thermal": {
+        "00000000:0B:00.0": {
+          "max_temperature_c": 34,
+          "peak_vram_mib": 91,
+          "peak_sampled_util_pct": 5,
+          "final_vram_mib": 9
+        },
+        "00000000:0C:00.0": {
+          "max_temperature_c": 35,
+          "peak_vram_mib": 9,
+          "peak_sampled_util_pct": 0,
+          "final_vram_mib": 9
+        }
+      }
+    }
+  },
+  "summary": {
+    "real_gpu_rows": 135168,
+    "real_gpu_calls": 11,
+    "real_warm_hits": 10,
+    "cpu_operator_mean_ms": 0.7656363636363637,
+    "gpu_warm_operator_mean_ms": 12.7043
+  },
+  "limits": [
+    "Single operator only, CPU prefill; default HC mode unchanged; opt-in QKV0 only.",
+    "Direct matched CPU operator profile includes profiling synchronization, and GPU profile includes parallel checked oracle and all host overhead; not identical timings to kernel-only events.",
+    "No acceleration: larger naive GPU kernel and exact snapshot memcmp slower than CPU. Keep opt-in and qualify alternative kernel, custody discipline before expansion."
+  ]
+}

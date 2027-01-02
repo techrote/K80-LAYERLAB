@@ -1,0 +1,37 @@
+{
+  "scope": "host_cpu",
+  "source_path": "architectures/qwen4/native_ple.cpp",
+  "source_sha256": "cacd5d4948668405288b4148641683687fc43d3deaf60e381281db90653a7358",
+  "source_git_blob": "60fd7a8453bd2d86db6742fb77dc3295693acc81",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    {
+      "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic native_ple.cpp -o native_ple && ./native_ple",
+      "exit": 0,
+      "tests": 11,
+      "binary_sha256": "f81722b014392b1a7c4fa2a8136a4fb9455ad6bcc9f5f06258ace96117114d14"
+    },
+    {
+      "command": "g++ -std=c++20 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=undefined -fno-sanitize-recover=all native_ple.cpp -o native_ple_ubsan && ./native_ple_ubsan",
+      "exit": 0,
+      "tests": 11,
+      "binary_sha256": "635f0a1168e7f55a40bfc90ece0ef780b27d9d3af6f0fd9ec705879ad02d594d"
+    }
+  ],
+  "stdout_sha256": "165f162970fbe7e28a8778fe909d637b20f42b3b3d7ef90cd562c614e1c522fd",
+  "stdout": [
+    "PASS 16 rows exact",
+    "PASS EOS cut",
+    "PASS missing predecessor cut",
+    "PASS current EOS context preserved",
+    "PASS unsigned wrap",
+    "PASS range rejected",
+    "PASS BF16 row zero",
+    "PASS BF16 selected row one",
+    "PASS row out of range",
+    "PASS declared payload truncated",
+    "PASS actual short read",
+    "11 native CPU controls PASS"
+  ],
+  "limits": "Tiny constructed raw rows, in-memory stream; not GGUF parse, actual model, real I/O timing, native CUDA, or physical dispatch. No nvcc found."
+}

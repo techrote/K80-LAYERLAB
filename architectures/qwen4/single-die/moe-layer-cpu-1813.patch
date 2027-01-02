@@ -1,0 +1,80 @@
+--- a/ggml-cpu.c
++++ b/ggml-cpu.c
+@@ -3460,6 +3460,12 @@
+     GGML_PRINT_DEBUG("thread #%d compute-start cplan %p last-graph %d\n", state->ith, (const void *)cplan, state->last_graph);
+ #endif
+ 
++    const bool moe_profile = state->ith == 0 && getenv("K80_MOE_LAYER_CPU");
++    int moe_layer = -1, moe_nodes = 0, moe_stage = 0;
++    int32_t moe_ids[8] = {0};
++    int moe_quant[3] = {0};
++    double moe_start = 0, moe_projection[3] = {0};
++    bool moe_valid = false;
+     for (int node_n = 0; node_n < cgraph->n_nodes && atomic_load_explicit(&tp->abort, memory_order_relaxed) != node_n; node_n++) {
+         struct ggml_tensor * node = cgraph->nodes[node_n];
+ 
+@@ -3472,6 +3478,42 @@
+             continue;
+         }
+ 
++        int this_moe_layer = -1, this_moe_stage = -1;
++        double this_moe_start = 0;
++        bool this_moe_end = false;
++        if (moe_profile) {
++            // Up starts the actual expert subgraph after router selection.
++            if (node->op == GGML_OP_MUL_MAT_ID && node->src[0] && node->src[2]) {
++                const struct ggml_tensor * ids = node->src[2];
++                if (ids->type == GGML_TYPE_I32 && ids->ne[0] == 8 && ids->ne[1] == 1) {
++                    int layer = -1, n = 0;
++                    if (sscanf(node->name,"ffn_moe_gate-%d%n",&layer,&n)==1 && node->name[n]=='\0') this_moe_stage=0;
++                    else if (sscanf(node->name,"ffn_moe_up-%d%n",&layer,&n)==1 && node->name[n]=='\0') this_moe_stage=1;
++                    else if (sscanf(node->name,"ffn_moe_down-%d%n",&layer,&n)==1 && node->name[n]=='\0') this_moe_stage=2;
++                    if (this_moe_stage>=0 && layer>=0 && layer<40) {
++                        this_moe_layer=layer;
++                        if(this_moe_stage==0) {
++                            moe_layer=layer;moe_stage=0;moe_nodes=0;moe_valid=true;
++                            memset(moe_projection,0,sizeof(moe_projection));
++                            for(int e=0;e<8;e++)memcpy(&moe_ids[e],(const char*)ids->data+e*ids->nb[0],sizeof(int32_t));
++                            for(int e=0;e<8;e++){if(moe_ids[e]<0||moe_ids[e]>=256)moe_valid=false;for(int j=0;j<e;j++)if(moe_ids[e]==moe_ids[j])moe_valid=false;}
++                            moe_start=k80_ms();
++                        }
++                        if(moe_layer==layer && moe_stage==this_moe_stage) {
++                            for(int e=0;e<8;e++){int32_t id;memcpy(&id,(const char*)ids->data+e*ids->nb[0],sizeof(id));if(id!=moe_ids[e])moe_valid=false;}
++                            moe_quant[this_moe_stage]=(int)node->src[0]->type;
++                            this_moe_start=k80_ms();
++                        } else moe_valid=false;
++                    }
++                }
++            }
++            if (moe_layer>=0) {
++                ++moe_nodes;
++                int layer=-1,n=0;
++                this_moe_end=sscanf(node->name,"ffn_moe_out-%d%n",&layer,&n)==1 && node->name[n]=='\0' &&
++                             layer==moe_layer && node->ne[0]==2048 && node->ne[1]==1;
++            }
++        }
+         // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
+         // Try fused ops, fall back to normal compute
+         const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
+@@ -3489,6 +3531,21 @@
+ 
+         if (node_n + 1 < cgraph->n_nodes) {
+             ggml_barrier(state->threadpool);
++        }
++        if (moe_profile && moe_layer>=0) {
++            if(this_moe_start>0 && this_moe_layer==moe_layer && this_moe_stage==moe_stage){
++                moe_projection[moe_stage++]=k80_ms()-this_moe_start;
++            }
++            if(this_moe_end){
++                const double elapsed=k80_ms()-moe_start;
++                // No trace I/O during timed subgraph. Preserve 8 actual IDs.
++                if(moe_valid && moe_stage==3)
++                    fprintf(stderr,"K80_MOE_LAYER layer=%d nodes=%d quant=%d,%d,%d gate_ms=%.6f up_ms=%.6f down_ms=%.6f total_ms=%.6f ids=%d,%d,%d,%d,%d,%d,%d,%d\n",
++                      moe_layer,moe_nodes,moe_quant[0],moe_quant[1],moe_quant[2],moe_projection[0],moe_projection[1],moe_projection[2],elapsed,
++                      moe_ids[0],moe_ids[1],moe_ids[2],moe_ids[3],moe_ids[4],moe_ids[5],moe_ids[6],moe_ids[7]);
++                else fprintf(stderr,"K80_MOE_LAYER invalid layer=%d stages=%d valid=%d\n",moe_layer,moe_stage,(int)moe_valid);
++                moe_layer=-1;
++            }
+         }
+     }
+ 

@@ -1,0 +1,16 @@
+{
+  "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/a35667515bad69354d760993f9bb9630622bfc6d",
+  "revision": "a35667515bad69354d760993f9bb9630622bfc6d",
+  "scope": "config.json file revision verified by public commit link; not current entire model snapshot or GGUF identity",
+  "published_pointer_examples": [
+    {
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "93903a4ac761af2b3f55e5f42e42a5264031f542",
+      "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "reported_sha256": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+      "reported_decimal_size": "23.7 GB",
+      "local_sha256": null,
+      "scope": "publisher pointer only; not verified payload or complete manifest"
+    }
+  ]
+}

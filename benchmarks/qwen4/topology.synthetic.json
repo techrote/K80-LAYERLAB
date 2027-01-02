@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "topology_id": "fictional-6-devices",
+  "scope": "synthetic",
+  "host": {
+    "memory_total_bytes": 137438953472,
+    "memory_available_bytes": 103079215104,
+    "numa_nodes": null
+  },
+  "devices": [
+    {
+      "id": "gpu0",
+      "board_id": "fictional-board-0",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    },
+    {
+      "id": "gpu1",
+      "board_id": "fictional-board-0",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    },
+    {
+      "id": "gpu2",
+      "board_id": "fictional-board-1",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    },
+    {
+      "id": "gpu3",
+      "board_id": "fictional-board-1",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    },
+    {
+      "id": "gpu4",
+      "board_id": "fictional-board-2",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    },
+    {
+      "id": "gpu5",
+      "board_id": "fictional-board-2",
+      "ordinal": null,
+      "compute_capability": "3.7",
+      "memory_total_bytes": 12884901888,
+      "memory_free_bytes": 10737418240,
+      "ecc": "unknown",
+      "link_ids": []
+    }
+  ],
+  "links": [],
+  "peer_access": []
+}

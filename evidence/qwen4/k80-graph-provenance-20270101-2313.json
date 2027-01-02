@@ -1,0 +1,25 @@
+{
+  "scope": "Source-only insertion diagnostic for the exact prior native checked CPU runtime; no compile, graph run, tensor-data reads, model load, GPU, driver or cache change.",
+  "base": "4597650afcbbd3dec3846f960cc8550d2d18d6b6",
+  "placement_head": "30f5a325ba63702b0ee305b9e6f9d287b7cc88d4",
+  "source_bound_llama_commit": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "retained_ggml_cpu_c_sha256": "71354fe983647d58241db24d5c21aac215d1538ebeabae38d24ea77cfddb82dc",
+  "candidate_lf_c_sha256": "53cf49b12bc8adb24ae1e97820d3cc2cf892d48bc9d63536a94971e67d1b6240",
+  "patch_sha256": "443f6e07c576d04e3fdf70a7a9cc927a8214cc4517966b917c014da96f9942a9",
+  "native_graph_struct_git_blob": "9a04f64b16ce656c4dee288e4f278636e59328da",
+  "native_graph_struct_raw_sha256": "6a721ce20af2f377aeda25f56b339a2c9c88ad1d6ceb04159b868a04b606cdd4",
+  "dry_check": "git -c core.autocrlf=false apply --check succeeded; actual isolated apply produced exact generated LF candidate bytes; first default Windows apply converted LF into CRLF, normalized identical but not accepted for exact-byte custody; corrected isolated only.",
+  "old_lines_removed": 0,
+  "new_trace_opt_in": "K80_GRAPH_PROVENANCE_38=1 on thread0 only",
+  "metadata_only": true,
+  "runtime_qualified": false,
+  "publish_allowed": false,
+  "outside_consumers_known": false,
+  "bounds": {
+    "local_span_max_index_delta": 64,
+    "label_table": 256,
+    "router_depth": 5,
+    "router_frontier": 16
+  },
+  "admission": "HOLD. Prior #6 native metadata trace proved potential host F32 all-six stage; actual runtime trace not run. User prioritizes separate Pantheon dual-die benchmark. Do not launch from this diagnostic handoff."
+}

@@ -1,0 +1,1747 @@
+{
+  "actual_overlay_headers": {
+    "BF16": {
+      "header": {
+        "data_start": 2880,
+        "file_size": 40960920384,
+        "header_read": 2880,
+        "metadata": {
+          "general.architecture": "qwen4exp",
+          "general.file_type": 32,
+          "general.license": "apache-2.0",
+          "general.name": "Qwen/Qwen4-35B-A3B",
+          "general.quantization_version": 2,
+          "general.sampling.temp": 1.0,
+          "general.sampling.top_k": 20,
+          "general.sampling.top_p": 0.949999988079071,
+          "general.size_label": "20B",
+          "general.type": "model",
+          "qwen4exp.attention.head_count": 16,
+          "qwen4exp.attention.head_count_kv": 2,
+          "qwen4exp.attention.indexer.head_count": 4,
+          "qwen4exp.attention.indexer.key_length": 128,
+          "qwen4exp.attention.indexer.top_k": 2048,
+          "qwen4exp.attention.key_length": 256,
+          "qwen4exp.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+          "qwen4exp.attention.value_length": 256,
+          "qwen4exp.block_count": 41,
+          "qwen4exp.context_length": 1048576,
+          "qwen4exp.embedding_length": 2048,
+          "qwen4exp.embedding_length_per_layer_input": 128,
+          "qwen4exp.expert_count": 256,
+          "qwen4exp.expert_feed_forward_length": 512,
+          "qwen4exp.expert_shared_feed_forward_length": 512,
+          "qwen4exp.expert_used_count": 8,
+          "qwen4exp.full_attention_interval": 4,
+          "qwen4exp.hyper_connection.count": 4,
+          "qwen4exp.hyper_connection.low_rank": 256,
+          "qwen4exp.nextn_predict_layers": 1,
+          "qwen4exp.ple.conv_kernel": 4,
+          "qwen4exp.ple.eos_token_id": 248044,
+          "qwen4exp.ple.heads_per_ngram": 8,
+          "qwen4exp.ple.image_token_id": 248056,
+          "qwen4exp.ple.ngram_size": 3,
+          "qwen4exp.rope.dimension_count": 64,
+          "qwen4exp.rope.freq_base": 10000000.0,
+          "qwen4exp.ssm.conv_kernel": 4,
+          "qwen4exp.ssm.group_count": 16,
+          "qwen4exp.ssm.inner_size": 4096,
+          "qwen4exp.ssm.state_size": 128,
+          "qwen4exp.ssm.time_step_rank": 32
+        },
+        "tensors": [
+          {
+            "dims": [
+              128,
+              160003584
+            ],
+            "dtype": "BF16",
+            "name": "per_layer_token_embd.weight",
+            "nbytes": 40960917504,
+            "offset": 0
+          }
+        ]
+      },
+      "validation": {
+        "base_tensor_count": 912,
+        "baseline_packed_tensor_bytes": 52667420160,
+        "data_start": 2880,
+        "dims": [
+          128,
+          160003584
+        ],
+        "dtype": "BF16",
+        "effective_packed_tensor_bytes": 71867850240,
+        "effective_runtime_override": "NOT RUN",
+        "effective_tensor_count": 912,
+        "embedded_ple_bytes": 21760487424,
+        "external_ple_bytes": 40960917504,
+        "extra_file_bytes": 40960920384,
+        "hash_metadata_validation": "exact match",
+        "payload_identity": "NOT VERIFIED",
+        "status": "HEADER_COMPATIBLE_NOT_ADMITTED",
+        "total_retained_file_bytes": 93639347776
+      }
+    },
+    "Q8_0": {
+      "header": {
+        "data_start": 256,
+        "file_size": 21760487680,
+        "header_read": 232,
+        "metadata": {
+          "general.architecture": "qwen4exp",
+          "general.name": "Qwen4-35B-A3B",
+          "general.organization": "Xylolabs"
+        },
+        "tensors": [
+          {
+            "dims": [
+              128,
+              160003584
+            ],
+            "dtype": "Q8_0",
+            "name": "per_layer_token_embd.weight",
+            "nbytes": 21760487424,
+            "offset": 0
+          }
+        ]
+      },
+      "validation": {
+        "base_tensor_count": 912,
+        "baseline_packed_tensor_bytes": 52667420160,
+        "data_start": 256,
+        "dims": [
+          128,
+          160003584
+        ],
+        "dtype": "Q8_0",
+        "effective_packed_tensor_bytes": 52667420160,
+        "effective_runtime_override": "NOT RUN",
+        "effective_tensor_count": 912,
+        "embedded_ple_bytes": 21760487424,
+        "external_ple_bytes": 21760487424,
+        "extra_file_bytes": 21760487680,
+        "hash_metadata_validation": "external table has no PLE hash metadata; backbone authoritative",
+        "payload_identity": "NOT VERIFIED",
+        "status": "HEADER_COMPATIBLE_NOT_ADMITTED",
+        "total_retained_file_bytes": 74438915072
+      }
+    }
+  },
+  "cpu_tests_passed": 34,
+  "llama_revision": "74e7f44650e264c311e777cd894e24f9847dc050",
+  "matching_ple_metadata": {
+    "qwen4exp.embedding_length_per_layer_input": 128,
+    "qwen4exp.ple.conv_kernel": 4,
+    "qwen4exp.ple.eos_token_id": 248044,
+    "qwen4exp.ple.head_offsets": [
+      0,
+      10000019,
+      20000098,
+      30000201,
+      40000322,
+      50000461,
+      60000602,
+      70000771,
+      80000960,
+      90001183,
+      100001412,
+      110001659,
+      120001912,
+      130002173,
+      140002444,
+      150002747
+    ],
+    "qwen4exp.ple.head_vocab_sizes": [
+      10000019,
+      10000079,
+      10000103,
+      10000121,
+      10000139,
+      10000141,
+      10000169,
+      10000189,
+      10000223,
+      10000229,
+      10000247,
+      10000253,
+      10000261,
+      10000271,
+      10000303,
+      10000339
+    ],
+    "qwen4exp.ple.heads_per_ngram": 8,
+    "qwen4exp.ple.image_token_id": 248056,
+    "qwen4exp.ple.layer_multipliers": [
+      23703573157769,
+      20109073645365,
+      8052911324071
+    ],
+    "qwen4exp.ple.layers": [
+      1
+    ],
+    "qwen4exp.ple.ngram_size": 3
+  },
+  "official_checkpoint_selected_headers": [
+    {
+      "file": "model-00001-of-00033.safetensors",
+      "file_size": 3840087952,
+      "header_bytes": 1936,
+      "lfs_sha256": "8c92922add67a7155277f19a690a2c55714d8076cacfee9d773be4a81c1d8980",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_1.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_10.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_11.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_2.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_3.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_4.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_5.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_6.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_7.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_8.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_9.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00002-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "d2a8ff40a2b7c3b35748dea244a2ccd6e39a8cb7a9fffa27d5bf7e1afd40fefb",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_12.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_13.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_14.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_15.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_16.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_17.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_18.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_19.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_20.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_21.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_22.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_23.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00003-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "cfd22a6460b68b546f030d45ec2b3aadb8533ec7bf892ec7465f5fb17eaebe71",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_24.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_25.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_26.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_27.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_28.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_29.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_30.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_31.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_32.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_33.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_34.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_35.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00004-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "04315039a4bf4e8db8015ea58252997982064e70ff1c05de0f8b012d99e3b1be",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_36.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_37.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_38.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_39.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_40.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_41.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_42.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_43.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_44.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_45.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_46.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_47.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00005-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "41d12065433d708ff932f6afab0023fdf7a11cb739ed48cafd683614f583a044",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_48.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_49.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_50.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_51.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_52.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_53.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_54.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_55.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_56.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_57.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_58.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_59.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00006-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "d1ed925b6c04a25805199b398ddc6b36c13a65fe533a1d5760b98c3e6918fdce",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_60.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_61.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_62.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_63.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_64.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_65.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_66.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_67.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_68.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_69.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_70.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_71.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00007-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "0bd48269eebf069e28e7ae44f1b63313e10a69c2bcfa1319d2240d3a2d892751",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_72.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_73.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_74.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_75.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_76.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_77.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_78.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_79.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_80.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_81.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_82.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_83.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00008-of-00033.safetensors",
+      "file_size": 3840087968,
+      "header_bytes": 1952,
+      "lfs_sha256": "c1db7c60efe11de5d13915f2fb76cbaff5377fc10ec1888aaf800c36cb893779",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_84.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_85.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_86.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_87.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_88.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_89.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_90.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_91.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_92.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_93.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_94.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_95.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00009-of-00033.safetensors",
+      "file_size": 3840087976,
+      "header_bytes": 1960,
+      "lfs_sha256": "e46d2f21ee3bacce976e531a09bc08b37609e9ed4c4929cf9b973592b9efe640",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_100.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_101.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_102.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_103.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_104.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_105.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_106.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_107.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_96.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_97.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_98.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_99.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00010-of-00033.safetensors",
+      "file_size": 3840087976,
+      "header_bytes": 1960,
+      "lfs_sha256": "5351b09ce9de1f430a3c50b90a1b6b6c17eef3b3299d8468ffc378b0908a5017",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_108.weight": {
+          "data_offsets": [
+            0,
+            320007168
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_109.weight": {
+          "data_offsets": [
+            320007168,
+            640014336
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_110.weight": {
+          "data_offsets": [
+            640014336,
+            960021504
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_111.weight": {
+          "data_offsets": [
+            960021504,
+            1280028672
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_112.weight": {
+          "data_offsets": [
+            1280028672,
+            1600035840
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_113.weight": {
+          "data_offsets": [
+            1600035840,
+            1920043008
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_114.weight": {
+          "data_offsets": [
+            1920043008,
+            2240050176
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_115.weight": {
+          "data_offsets": [
+            2240050176,
+            2560057344
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_116.weight": {
+          "data_offsets": [
+            2560057344,
+            2880064512
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_117.weight": {
+          "data_offsets": [
+            2880064512,
+            3200071680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_118.weight": {
+          "data_offsets": [
+            3200071680,
+            3520078848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_119.weight": {
+          "data_offsets": [
+            3520078848,
+            3840086016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00011-of-00033.safetensors",
+      "file_size": 3657863056,
+      "header_bytes": 2544,
+      "lfs_sha256": "fffcdb3f48d07ba205a2c268e33de09fdbe8e6f84134a84f61c2f24bba984e81",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_120.weight": {
+          "data_offsets": [
+            1077952512,
+            1397959680
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_121.weight": {
+          "data_offsets": [
+            1397959680,
+            1717966848
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_122.weight": {
+          "data_offsets": [
+            1717966848,
+            2037974016
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_123.weight": {
+          "data_offsets": [
+            2037974016,
+            2357981184
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_124.weight": {
+          "data_offsets": [
+            2357981184,
+            2677988352
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_125.weight": {
+          "data_offsets": [
+            2677988352,
+            2997995520
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_126.weight": {
+          "data_offsets": [
+            2997995520,
+            3318002688
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_127.weight": {
+          "data_offsets": [
+            3318002688,
+            3638009856
+          ],
+          "dtype": "BF16",
+          "shape": [
+            1250028,
+            128
+          ]
+        }
+      }
+    },
+    {
+      "file": "model-00033-of-00033.safetensors",
+      "file_size": 1775812056,
+      "header_bytes": 81472,
+      "lfs_sha256": "2d1211f241b8887c6b9cd19a67b52e0ddb8d5d23dc33d9fbb9e6dd9e09c1de6e",
+      "selected": {
+        "model.language_model.layers.1.ple.ple_embedding.layer_multipliers": {
+          "data_offsets": [
+            0,
+            24
+          ],
+          "dtype": "I64",
+          "shape": [
+            3
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_heads_offsets": {
+          "data_offsets": [
+            24,
+            152
+          ],
+          "dtype": "I64",
+          "shape": [
+            16
+          ]
+        },
+        "model.language_model.layers.1.ple.ple_embedding.ngram_heads_vocab_sizes": {
+          "data_offsets": [
+            152,
+            280
+          ],
+          "dtype": "I64",
+          "shape": [
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "official_revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+  "publisher_files": {
+    "Qwen4-35B-A3B-Q6_K-00001-of-00002.gguf": [
+      44930605216,
+      "0f9d87097e052fbd29dc2756db5345b82895f3bcde662067e8d3389c6342a4cc"
+    ],
+    "Qwen4-35B-A3B-Q6_K-00002-of-00002.gguf": [
+      7747822176,
+      "9cd4fe0c4e7ed9f24ad10280330bc5ecf92098410c72ec6f98cb519013ca140b"
+    ],
+    "ple-Qwen4-35B-A3B-BF16.gguf": [
+      40960920384,
+      "c1bbc30da49c81f30d1c266d63031d73c900b11f23b8d982e24d82d1835cecfe"
+    ],
+    "ple-Qwen4-35B-A3B-Q8_0.gguf": [
+      21760487680,
+      "65d1eb9e0d854d03dd00a21d7322f9c03fdf8becd44c9944a45f8097ca21e829"
+    ]
+  },
+  "scope": "exact pinned public metadata only, no full file/payload hash or runtime execution",
+  "source_git_blob_sha1": {
+    "arg.cpp": "7b9db4263b73dc455332ac2ba998d6eeec630aab",
+    "llama-model-loader.cpp": "ca75d5830c3c51d3a2145ea0ace9770abb5e698a",
+    "qwen4exp.py": "409fe405c4c070f4c2f96c093e291ef4230f9aae"
+  },
+  "xylo_revision": "32a098ccfab6b92702735d15dc71ecc591d2ff68"
+}

@@ -1,0 +1,64 @@
+{
+  "base": "12234965607058677a8adf71e90bd97397defbd1",
+  "placement_head": "85f9d4673e40215a82b31a7d720731e1a470576f",
+  "llama_commit": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "pins": {
+    "src/llama-context.cpp": {
+      "git_blob": "e97f7509d7731fa14c14b05b871b239098d7985a",
+      "raw_sha256": "36431fdafe6e5335bb76751ee2a50da3c8cd694efa3d474c5692ec87ab99e447"
+    },
+    "ggml/include/ggml.h": {
+      "git_blob": "9a824d401094a91ae1ba8139482dea456e9541c2",
+      "raw_sha256": "737189668e25339b71ae31d81be1c02c10ea59ee17905ed5bccf9fba7599706d"
+    },
+    "ggml/include/ggml-backend.h": {
+      "git_blob": "2c8434b8c11fda9a40ded4aa4891edf715981b31",
+      "raw_sha256": "2d6221f630df2f313db93f3f9daf1144dcd63bb9b83d188db24d0796bd5c22c2"
+    },
+    "build-k80-llama/ggml/src/ggml-base.lib": {
+      "raw_sha256": "76aa72e4603936bdff418641d1ee21ff203fdc1aaddd44bba6a81edaeefcbf98"
+    },
+    "build-k80-llama/bin/ggml-base.dll": {
+      "raw_sha256": "2f675a75bc2e32b5722c7f260e591446eaccdc3a8d934890ecacabd7c7c3374e"
+    }
+  },
+  "patch_sha256": "d4f1e3567f98e305f78c283d0e3db6b5e854c29699b320f06b88221d6b82f79b",
+  "candidate_context_sha256": "f95df762a0ea029eec0f407eb66d40bb24a26234014b2025b734ee0d07dc5a3e",
+  "header_sha256": "7533c67e6a877b6ee984281f4aca9b348a295d0646a8fdcdddb2151aa7dfbf90",
+  "native_exe_sha256": "e32b3bd1d8737a59728d62f075210df083e1a022cda8e412eed6b7c455ee1d53",
+  "native_stdout_sha256": "5e2596e977ecb965ca410ba54af9b2cd78bfc9e2fc9207362cfeadce6aade85d",
+  "syntax_stdout_sha256": "5248cebdd5fdc1df1329b0dbff77b99e3dda062f5b4c19aae1e664c2e7761fbd",
+  "native_checks": {
+    "passed": 25,
+    "total": 25,
+    "exit": 0,
+    "ordinary_graph": {
+      "nodes": 20,
+      "labels": 26,
+      "edges": 43,
+      "ids_consumers": 3,
+      "view_edges": 8
+    },
+    "extra_graph": {
+      "nodes": 21,
+      "labels": 26,
+      "edges": 44,
+      "external_intermediate": 1,
+      "intermediate_outputs": 1
+    },
+    "controlled_rewrite": {
+      "changed_edges": 2,
+      "provisional_shared": 1,
+      "changed_metadata": 1,
+      "anchor_weight_refs": 3
+    }
+  },
+  "patched_actual_context_syntax_exit": 0,
+  "apply_check": "exact LF byte-identical",
+  "runtime_linked": false,
+  "model_run": false,
+  "physical_gpu": false,
+  "scheduler_copy_slot_known": false,
+  "model_custody_known": false,
+  "publish_allowed": false
+}

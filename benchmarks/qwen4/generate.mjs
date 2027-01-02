@@ -1,0 +1,2 @@
+import {campaignMatrix, makeFixture, syntheticPlan, transferEstimate} from '../../architectures/qwen4/reference.mjs';
+console.log(JSON.stringify({scope:'synthetic',rows:campaignMatrix(),example:syntheticPlan(makeFixture(6,'Q8','BF16',2048)),transfer:transferEstimate({tokens:1,hidden:2048,streams:4,activationBytes:4,boundaries:5,pleHeads:16,pleWidth:128,pleDtype:'BF16',stagedBoundaries:5})},null,2));

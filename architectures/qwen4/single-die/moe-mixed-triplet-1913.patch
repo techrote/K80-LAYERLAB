@@ -1,0 +1,141 @@
+--- a/ggml-cpu.c
++++ b/ggml-cpu.c
+@@ -1704,6 +1704,46 @@
+ // Exact single resident Q8_0 expert, chosen only by measured decode routing.
+ // Existing generic CPU path remains authoritative for all other choices.
+ struct k80_hot_work { float got[2048]; float maxerr[64]; int bad[64],crop[64]; bool ok; double oracle_start; };
++struct k80_mixed_work{float got[8*2048];float maxerr[64];int bad[64],crop[64];bool ok;double oracle_start;};
++static bool k80_mixed_try(const struct ggml_compute_params*params,struct ggml_tensor*dst,const char*packed,char*scratch){
++ const char *mod=getenv("K80_MIXED_PTX");const struct ggml_tensor*w=dst->src[0],*x=dst->src[1],*ids=dst->src[2];
++ if(!mod||!*mod||params->use_ref||!w||!x||!ids||!packed||params->nth<1||params->nth>64)return false;
++ int bank=-1;
++ if(!strcmp(w->name,"blk.38.ffn_gate_exps.weight"))bank=0;
++ else if(!strcmp(w->name,"blk.38.ffn_up_exps.weight"))bank=1;
++ else if(!strcmp(w->name,"blk.38.ffn_down_exps.weight"))bank=2;
++ if(bank<0)return false;
++ int width=bank==2?512:2048,rows=bank==2?2048:512,wr=bank==2?544:1680,xr=bank==2?544:2336,one=wr*rows;
++ if(w->type!=(bank==2?GGML_TYPE_Q8_0:GGML_TYPE_Q6_K)||w->ne[0]!=width||w->ne[1]!=rows||w->ne[2]!=256||w->ne[3]!=1||w->nb[1]!=wr||w->nb[2]!=one||
++ ids->type!=GGML_TYPE_I32||ids->ne[0]!=8||ids->ne[1]!=1||x->ne[0]!=width||(x->ne[1]!=1&&x->ne[1]!=8)||(bank==2&&x->ne[1]!=8)||x->ne[2]!=1||x->ne[3]!=1||
++ (x->type!=GGML_TYPE_F32&&x->type!=GGML_TYPE_BF16)||dst->ne[0]!=rows||dst->ne[1]!=8||dst->ne[2]!=1||dst->ne[3]!=1||
++ (dst->type!=GGML_TYPE_F32&&dst->type!=GGML_TYPE_BF16)||!ggml_is_contiguous(w)||!ggml_is_contiguous(dst)){
++   if(params->ith==0)fprintf(stderr,"K80_MIXED shape refusal bank=%d xrows=%lld\n",bank,(long long)x->ne[1]);return false;}
++ int32_t selected[8];for(int e=0;e<8;e++){memcpy(&selected[e],(const char*)ids->data+e*ids->nb[0],4);if(selected[e]<0||selected[e]>=256)return false;for(int j=0;j<e;j++)if(selected[e]==selected[j])return false;}
++ int ith=params->ith,nth=params->nth;struct k80_mixed_work*work=NULL;
++ if(ith==0){work=(struct k80_mixed_work*)calloc(1,sizeof(*work));if(work){work->ok=k80_mixed_gpu(params->threadpool,mod,bank,w->data,packed,(int)x->ne[1],work->got,selected);work->oracle_start=k80_ms();}memcpy(scratch+8,&work,sizeof(work));}
++ ggml_barrier(params->threadpool);memcpy(&work,scratch+8,sizeof(work));
++ if(work&&work->ok){
++   float maxerr=0;int bad=0,crop=0;
++   for(int n=8*rows*ith/nth;n<8*rows*(ith+1)/nth;n++){
++       int e=n/rows,j=n%rows;float ref=0;const char*wp=(const char*)w->data+(size_t)selected[e]*one+j*wr;const char*xp=packed+(e%x->ne[1])*xr;
++       if(bank==2)ggml_vec_dot_q8_0_q8_0(width,&ref,0,wp,0,xp,0,1);
++       else ggml_vec_dot_q6_K_q8_K(width,&ref,0,wp,0,xp,0,1);
++       float err=fabsf(ref-work->got[n]);if(err>maxerr)maxerr=err;
++       if(!isfinite(ref)||!isfinite(work->got[n])||err>1e-3f+1e-4f*fabsf(ref))bad++;
++       if(dst->type==GGML_TYPE_BF16&&GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(ref))!=GGML_BF16_TO_FP32(GGML_FP32_TO_BF16(work->got[n])))crop++;
++   }
++   work->maxerr[ith]=maxerr;work->bad[ith]=bad;work->crop[ith]=crop;
++ }
++ ggml_barrier(params->threadpool);
++ if(ith==0){bool ok=work&&work->ok;if(ok){float maxerr=0;int bad=0,crop=0;for(int j=0;j<nth;j++){if(work->maxerr[j]>maxerr)maxerr=work->maxerr[j];bad+=work->bad[j];crop+=work->crop[j];}
++   fprintf(stderr,"K80_MIXED oracle bank=%d elements=%d max_abs=%g mismatch=%d bf16_crop_diff=%d oracle_ms=%.3f threads=%d\n",bank,8*rows,(double)maxerr,bad,crop,k80_ms()-work->oracle_start,nth);
++   ok=!bad&&!crop;if(ok){if(dst->type==GGML_TYPE_F32)memcpy(dst->data,work->got,8*rows*sizeof(float));else for(int j=0;j<8*rows;j++)((ggml_bf16_t*)dst->data)[j]=GGML_FP32_TO_BF16(work->got[j]);}
++   else k80_mixed_revoke();
++ }free(work);scratch[24]=(char)ok;}
++ ggml_barrier(params->threadpool);bool ok=scratch[24]!=0;ggml_barrier(params->threadpool);return ok;
++}
++
+ struct k80_group_work { float got[8*2048]; float maxerr[64]; int bad[64],crop[64]; bool ok; double oracle_start; };
+ static bool k80_group_try(const struct ggml_compute_params* params,struct ggml_tensor*dst,const char*packed,char*scratch){
+     const char* mod=getenv("K80_GROUP_PTX");
+@@ -1989,6 +2029,7 @@
+     ggml_barrier(params->threadpool);
+ 
+ #if defined(_WIN32)
++    if(src1->type!=vec_dot_type&&k80_mixed_try(params,dst,(const char*)params->wdata,atomic_current_chunk[0]))return;
+     if(src1->type!=vec_dot_type&&k80_group_try(params,dst,(const char*)params->wdata,atomic_current_chunk[0]))return;
+ #endif
+     for (int cur_a = 0; cur_a < n_as; ++cur_a) {
+@@ -3130,6 +3171,7 @@
+ 
+ #if defined(_WIN32)
+     k80_release_owner(threadpool);
++    k80_mixed_release_owner(threadpool);
+ #endif
+ 
+     const size_t workers_size = sizeof(struct ggml_compute_state) * n_threads;
+--- a/k80-single.h
++++ b/k80-single.h
+@@ -191,6 +191,73 @@
+     return ok;
+ #undef K80_CALL
+ }
++// Separate experimental three-bank resident context; existing single/group paths untouched.
++static struct {
++ const void *owner; HMODULE lib; void *ctx,*mod,*q6,*q8;
++ k80ptr dw[3],dx,dout; unsigned char *snapshot[3]; char *path;
++ k80_destroy destroy; k80_pop pop; int ordinal; char bus[32],gpu[128];
++} k80_mix;
++static void k80_mix_drop(void){
++ if(k80_mix.ctx&&k80_mix.destroy)k80_mix.destroy(k80_mix.ctx);
++ if(k80_mix.lib)FreeLibrary(k80_mix.lib);
++ for(int i=0;i<3;i++)free(k80_mix.snapshot[i]);
++ free(k80_mix.path);memset(&k80_mix,0,sizeof(k80_mix));
++}
++static void k80_mixed_release_owner(const void *owner){AcquireSRWLockExclusive(&k80_lock);if(k80_mix.owner==owner)k80_mix_drop();ReleaseSRWLockExclusive(&k80_lock);}
++static bool k80_mixed_gpu(const void *owner,const char *ptx,int bank,const void *w,const void *x,int xrows,float *out,const int32_t *ids){
++ if(bank<0||bank>2||!owner||!w||!x||!out||!ids||(xrows!=1&&xrows!=8)||(bank==2&&xrows!=8))return false;
++ for(int e=0;e<8;e++){if(ids[e]<0||ids[e]>=256)return false;for(int j=0;j<e;j++)if(ids[e]==ids[j])return false;}
++ const unsigned nb=bank==2?16:8,rows=bank==2?2048:512;
++ const size_t one=bank==2?1114112:860160,rb=bank==2?544:2336,xb=rb*8+32,wb=one*256,ob=rows*8*sizeof(float);
++ unsigned char packed[18720];for(int e=0;e<8;e++)memcpy(packed+e*rb,(const char*)x+(e%xrows)*rb,rb);memcpy(packed+8*rb,ids,32);
++ int rc=0,n=0,dev=-1,major=0,minor=0; bool ok=false,pushed=false,cold=false,uploaded=false;
++ const char *stage="entry";void *popped=NULL;
++ double start=k80_ms(),t=start,context_ms=0,alloc_ms=0,weight_ms=0,activation_ms=0,launch_ms=0,sync_ms=0,output_ms=0;
++ AcquireSRWLockExclusive(&k80_lock);
++ if(k80_mix.ctx&&(k80_mix.owner!=owner||strcmp(k80_mix.path,ptx)))k80_mix_drop();
++ if(!k80_mix.lib)k80_mix.lib=LoadLibraryW(L"nvcuda.dll");
++ if(!k80_mix.lib){stage="nvcuda.dll";rc=-1;goto done;}
++#define MIX_SYM(var,typ,api) typ var=(typ)GetProcAddress(k80_mix.lib,api);if(!var){stage=api;rc=-1;goto done;}
++ MIX_SYM(init,k80_init,"cuInit");MIX_SYM(count,k80_count,"cuDeviceGetCount");MIX_SYM(get,k80_get,"cuDeviceGet");
++ MIX_SYM(cap,k80_cap,"cuDeviceComputeCapability");MIX_SYM(name,k80_name,"cuDeviceGetName");MIX_SYM(pci,k80_name,"cuDeviceGetPCIBusId");
++ MIX_SYM(create,k80_create,"cuCtxCreate_v2");MIX_SYM(destroy,k80_destroy,"cuCtxDestroy_v2");
++ MIX_SYM(push,k80_push,"cuCtxPushCurrent_v2");MIX_SYM(pop,k80_pop,"cuCtxPopCurrent_v2");
++ MIX_SYM(load,k80_load,"cuModuleLoad");MIX_SYM(fn,k80_fn,"cuModuleGetFunction");
++ MIX_SYM(alloc,k80_alloc,"cuMemAlloc_v2");MIX_SYM(h2d,k80_h2d,"cuMemcpyHtoD_v2");MIX_SYM(d2h,k80_d2h,"cuMemcpyDtoH_v2");
++ MIX_SYM(launch,k80_launch,"cuLaunchKernel");MIX_SYM(sync,k80_sync,"cuCtxSynchronize");
++#undef MIX_SYM
++#define MIX_CALL(call) do{stage=#call;rc=(call);if(rc)goto done;}while(0)
++ if(!k80_mix.ctx){
++    k80_mix.destroy=destroy;k80_mix.pop=pop;
++    MIX_CALL(init(0));MIX_CALL(count(&n));
++    for(int i=0;i<n;i++){int d;if(get(&d,i)||cap(&major,&minor,d)||name(k80_mix.gpu,sizeof(k80_mix.gpu),d)||pci(k80_mix.bus,sizeof(k80_mix.bus),d))continue;
++      if(major==3&&minor==7&&strstr(k80_mix.gpu,"K80")&&!_stricmp(k80_mix.bus,"0000:0B:00.0")){dev=d;k80_mix.ordinal=i;break;}}
++    if(dev<0){stage="selected_pci_unavailable";rc=-1;goto done;}
++    MIX_CALL(create(&k80_mix.ctx,0,dev));pushed=true;
++    MIX_CALL(load(&k80_mix.mod,ptx));MIX_CALL(fn(&k80_mix.q6,k80_mix.mod,"q6q8_group4_warp4"));MIX_CALL(fn(&k80_mix.q8,k80_mix.mod,"q8q8_group4_warp4"));
++    k80_mix.path=(char*)malloc(strlen(ptx)+1);if(!k80_mix.path){stage="host path";rc=-1;goto done;}
++    strcpy(k80_mix.path,ptx);k80_mix.owner=owner;
++    MIX_CALL(alloc(&k80_mix.dx,18720));MIX_CALL(alloc(&k80_mix.dout,65536));
++ }else{MIX_CALL(push(k80_mix.ctx));pushed=true;}
++ context_ms=k80_ms()-t;t=k80_ms();
++ cold=!k80_mix.snapshot[bank];
++ if(cold){k80_mix.snapshot[bank]=(unsigned char*)malloc(wb);if(!k80_mix.snapshot[bank]){stage="host snapshot";rc=-1;goto done;}MIX_CALL(alloc(&k80_mix.dw[bank],wb));}
++ alloc_ms=k80_ms()-t;t=k80_ms();
++ if(cold){MIX_CALL(h2d(k80_mix.dw[bank],w,wb));memcpy(k80_mix.snapshot[bank],w,wb);uploaded=true;}
++ else for(int e=0;e<8;e++){size_t off=(size_t)ids[e]*one;const char *p=(const char*)w+off;if(memcmp(k80_mix.snapshot[bank]+off,p,one)){
++     MIX_CALL(h2d(k80_mix.dw[bank]+off,p,one));memcpy(k80_mix.snapshot[bank]+off,p,one);uploaded=true;}}
++ weight_ms=k80_ms()-t;t=k80_ms();MIX_CALL(h2d(k80_mix.dx,packed,xb));activation_ms=k80_ms()-t;t=k80_ms();
++ {unsigned shared=bank==2?((17u*nb+1u)&~1u)*2u+4u*nb:2336u;void *args[]={&k80_mix.dw[bank],&k80_mix.dx,&k80_mix.dout,(void*)&nb,(void*)&rows};MIX_CALL(launch(bank==2?k80_mix.q8:k80_mix.q6,(rows+3)/4,8,1,128,1,1,shared,NULL,args,NULL));}
++ launch_ms=k80_ms()-t;t=k80_ms();MIX_CALL(sync());sync_ms=k80_ms()-t;t=k80_ms();MIX_CALL(d2h(out,k80_mix.dout,ob));output_ms=k80_ms()-t;ok=true;
++done:
++ if(pushed){int prc=k80_mix.pop(&popped);if(prc||popped!=k80_mix.ctx){ok=false;stage="context_pop";rc=prc?prc:-1;}}
++ if(ok)fprintf(stderr,"K80_MIXED executed bank=%d xrows=%d pci=%s weights=%zu activation=%zu output=%zu cold=%d upload=%d context_ms=%.3f alloc_ms=%.3f weight_validate_copy_ms=%.3f activation_copy_ms=%.3f launch_ms=%.3f sync_ms=%.3f output_copy_ms=%.3f total_ms=%.3f\n",bank,xrows,k80_mix.bus,wb,xb,ob,cold,uploaded,context_ms,alloc_ms,weight_ms,activation_ms,launch_ms,sync_ms,output_ms,k80_ms()-start);
++ else{fprintf(stderr,"K80_MIXED failure bank=%d stage=%s rc=%d; CPU fallback\n",bank,stage,rc);k80_mix_drop();}
++ ReleaseSRWLockExclusive(&k80_lock);return ok;
++#undef MIX_CALL
++}
++static void k80_mixed_revoke(void){AcquireSRWLockExclusive(&k80_lock);k80_mix_drop();ReleaseSRWLockExclusive(&k80_lock);}
++
+ #ifndef K80_STANDALONE_FIXTURE
+ 
+ // QKV0 experiment: exact 26.7 MB Q8_0 fused QKV/gate operator, one slot only.

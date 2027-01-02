@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "plan_id": "fixture-6-Q8-BF16-2048",
+  "topology_id": "fictional-6-devices",
+  "scope": "synthetic",
+  "model": {
+    "id": "fictional-qwen4-like",
+    "revision": null,
+    "shard_sha256": [],
+    "decoder_layers": 40
+  },
+  "runtime_id": null,
+  "context_tokens": 2048,
+  "cache_dtype": "F16 illustrative",
+  "mode": "cpu_ple_gpu_layers",
+  "admission": "FIT_ESTIMATE",
+  "reason": "Synthetic exact arithmetic, not runtime fit",
+  "devices": [
+    {
+      "id": "gpu0",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "memory": {
+        "weights_bytes": 1010000000,
+        "kv_bytes": 0,
+        "recurrent_bytes": 2228224,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 400000000
+      }
+    },
+    {
+      "id": "gpu1",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 1,
+          "end": 4
+        }
+      ],
+      "memory": {
+        "weights_bytes": 3030000000,
+        "kv_bytes": 6291456,
+        "recurrent_bytes": 4653056,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 0
+      }
+    },
+    {
+      "id": "gpu2",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 4,
+          "end": 13
+        }
+      ],
+      "memory": {
+        "weights_bytes": 9090000000,
+        "kv_bytes": 12582912,
+        "recurrent_bytes": 15597568,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 0
+      }
+    },
+    {
+      "id": "gpu3",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 13,
+          "end": 22
+        }
+      ],
+      "memory": {
+        "weights_bytes": 9090000000,
+        "kv_bytes": 12582912,
+        "recurrent_bytes": 15597568,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 0
+      }
+    },
+    {
+      "id": "gpu4",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 22,
+          "end": 31
+        }
+      ],
+      "memory": {
+        "weights_bytes": 9090000000,
+        "kv_bytes": 12582912,
+        "recurrent_bytes": 15597568,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 0
+      }
+    },
+    {
+      "id": "gpu5",
+      "budget_bytes": 10737418240,
+      "layers": [
+        {
+          "start": 31,
+          "end": 40
+        }
+      ],
+      "memory": {
+        "weights_bytes": 9090000000,
+        "kv_bytes": 18874368,
+        "recurrent_bytes": 13369344,
+        "workspace_bytes": 536870912,
+        "reserve_bytes": 536870912,
+        "other_bytes": 400000000
+      }
+    }
+  ],
+  "host": {
+    "budget_bytes": 103079215104,
+    "layers": [],
+    "tensors": [
+      {
+        "name": "per_layer_token_embd.weight",
+        "bytes": 40960000000,
+        "dtype": "BF16"
+      }
+    ],
+    "workspace_bytes": 2147483648,
+    "reserve_bytes": 8589934592,
+    "other_bytes": 1073741824
+  }
+}

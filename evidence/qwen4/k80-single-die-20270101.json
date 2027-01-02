@@ -1,0 +1,360 @@
+{
+  "scope": "Actual one-die K80 + CPU Qwen4 native greedy decode, one single-token real graph matmul only; no acceleration claim",
+  "source_commit": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "model": {
+    "filename": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "size": 35763094048,
+    "tensor": {
+      "name": "blk.0.hc_attn_down_inject.weight",
+      "shape": [
+        8192,
+        260
+      ],
+      "quant": 8,
+      "offset": 12969103360,
+      "storage_span_bytes": 2263040
+    },
+    "tensor_payload_sha256": "012a678791f53988d830c839e138e798129ea5620c776e4e2c481cf4630fa171"
+  },
+  "source_and_artifact_sha256": {
+    "ggml/src/ggml-cpu/ggml-cpu.c": "642bfcf63185d04bccbe98d993740b11dfa704ed9db2a9a22997752bd53e9bf5",
+    "ggml/src/ggml-cpu/k80-single.cu": "c53c99cb012dfd876c4ce3bf8667606b5c47291442d078c0aab36e02f43d2021",
+    "ggml/src/ggml-cpu/k80-single.h": "7ca02fc2197bd1aa11dbe65f5ca28d9805072244763cd3f211cbb6797f8603d2",
+    "ggml/src/ggml-cpu/k80-single.ptx": "4eb754d4a9980c3097f71d60a458f090cd6653b0f36ae0c7e1e2b667b3e3b444",
+    "run-single/llama-completion.exe": "76418fed419f8776fad46bb6e87c46866a755e1f0e22aaaada3216458308145c",
+    "run-single/llama-completion-impl.dll": "96ecda91eed07c0f9a15866f0b3d73d8fd2a29909959c00c7e9dafc66ec1e854",
+    "run-single/llama.dll": "bbdb54a2e26a584bb22dee5093cdc4d4c5861186eba3169b5dfa3ba4d10f21b3",
+    "run-single/ggml.dll": "41349311cb3ba3b3c267cd0f777e055052391d0a26c0d47609f4047590056d76",
+    "run-single/ggml-cpu.dll": "40678253130a39911623d2767f6b68de70d1dc687f878aef831735968a4d7941",
+    "run-single/ggml-base.dll": "2f675a75bc2e32b5722c7f260e591446eaccdc3a8d934890ecacabd7c7c3374e",
+    "run-single/run_trial.py": "e4bea2e3a2161cbea62ba40afde69a193c6a19b477e496335cbb2ce1395295c9"
+  },
+  "command": [
+    "-m",
+    "Z:\\Qwen4-35B-A3B\\Qwen4-35B-A3B-Q4_K_M.gguf",
+    "-ngl",
+    "0",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "-c",
+    "128",
+    "-n",
+    "4",
+    "--temp",
+    "0",
+    "-s",
+    "42",
+    "-no-cnv",
+    "--no-display-prompt",
+    "--color",
+    "off",
+    "--no-warmup",
+    "-p",
+    "The capital of France is"
+  ],
+  "result": {
+    "output": " Paris. The capital\n\n",
+    "matched_stdout_sha256": "c29967937e65399b097449d99bbc3c685503e31033091185f904c39f21dbc966",
+    "gpu_successful_calls": 3,
+    "scalar_cpu_comparisons": 780,
+    "max_abs_error": 7.62939e-05,
+    "failed_comparisons": 0,
+    "selected_cuda_ordinal": 0,
+    "selected_pci": "0000:0B:00.0",
+    "temperature_monitor_samples": 12,
+    "peak": {
+      "1": {
+        "pci": "00000000:0B:00.0",
+        "name": "Tesla K80",
+        "max_temperature_c": 33,
+        "max_power_w": 56.59
+      },
+      "2": {
+        "pci": "00000000:0C:00.0",
+        "name": "Tesla K80",
+        "max_temperature_c": 36,
+        "max_power_w": 31.31
+      }
+    }
+  },
+  "cpu": {
+    "exit": 0,
+    "elapsed_s": 8.016000000000076,
+    "stderr_sha256": "9919a99aca68b0199ad8c9c9428e2a74777d69eebd42ab078a934321377cac4b",
+    "selected_log": [
+      "0.03.749.873 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy ",
+      "0.03.749.874 I generate: n_ctx = 256, n_batch = 2048, n_predict = 4, n_keep = 0",
+      "0.05.807.299 I common_perf_print:    sampling time =       0.36 ms",
+      "0.05.807.302 I common_perf_print:    samplers time =       0.04 ms /     9 tokens",
+      "0.05.807.303 I common_perf_print:        load time =    1445.63 ms",
+      "0.05.807.305 I common_perf_print: prompt eval time =    1445.45 ms /     5 tokens (  289.09 ms per token,     3.46 tokens per second)",
+      "0.05.807.308 I common_perf_print:        eval time =     611.37 ms /     3 runs   (  203.79 ms per token,     4.91 tokens per second)",
+      "0.05.807.309 I common_perf_print:       total time =    2057.53 ms /     8 tokens",
+      "0.05.807.311 I common_perf_print: unaccounted time =       0.36 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)",
+      "0.05.807.312 I common_perf_print:    graphs reused =          2",
+      "0.05.807.313 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)"
+    ]
+  },
+  "gpu": {
+    "exit": 0,
+    "elapsed_s": 13.25,
+    "stderr_sha256": "beb416e344ac1b2339b48740fbea12dacd958e81cd8cb3e2992475a5296bee8b",
+    "selected_log": [
+      "0.08.691.724 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy ",
+      "0.08.691.726 I generate: n_ctx = 256, n_batch = 2048, n_predict = 4, n_keep = 0",
+      "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040",
+      "K80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=7.62939e-05 mismatch=0 bf16_crop_diff=0",
+      "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040",
+      "K80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=4.57764e-05 mismatch=0 bf16_crop_diff=0",
+      "K80_SINGLE executed CUDA ordinal=0 pci=0000:0B:00.0 name=Tesla K80 weights=2263040 activation=8704 output=1040",
+      "K80_SINGLE operator=blk.0.hc_attn_down_inject.weight activation=0 result=0 elements=260 max_abs=6.10352e-05 mismatch=0 bf16_crop_diff=0",
+      "0.11.389.268 I common_perf_print:    sampling time =       0.37 ms",
+      "0.11.389.271 I common_perf_print:    samplers time =       0.04 ms /     9 tokens",
+      "0.11.389.272 I common_perf_print:        load time =    1477.47 ms",
+      "0.11.389.275 I common_perf_print: prompt eval time =    1477.20 ms /     5 tokens (  295.44 ms per token,     3.38 tokens per second)",
+      "0.11.389.277 I common_perf_print:        eval time =    1219.69 ms /     3 runs   (  406.56 ms per token,     2.46 tokens per second)",
+      "0.11.389.278 I common_perf_print:       total time =    2697.70 ms /     8 tokens",
+      "0.11.389.281 I common_perf_print: unaccounted time =       0.44 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)",
+      "0.11.389.281 I common_perf_print:    graphs reused =          2",
+      "0.11.389.282 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)"
+    ],
+    "telemetry": [
+      {
+        "elapsed": 0.016000000000076398,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.86"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.27"
+          ]
+        ]
+      },
+      {
+        "elapsed": 1.1100000000001273,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.62"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 2.2350000000001273,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "26.86"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 3.3600000000001273,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "26.62"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 4.469000000000051,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.86"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 5.579000000000178,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.62"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 6.688000000000102,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "26.62"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 7.782000000000153,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "26.86"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 8.891000000000076,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.62"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.28"
+          ]
+        ]
+      },
+      {
+        "elapsed": 9.985000000000127,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "32",
+            "26.86"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.03"
+          ]
+        ]
+      },
+      {
+        "elapsed": 11.063000000000102,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "55.94"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.31"
+          ]
+        ]
+      },
+      {
+        "elapsed": 12.157000000000153,
+        "gpu": [
+          [
+            "1",
+            "00000000:0B:00.0",
+            "Tesla K80",
+            "33",
+            "56.59"
+          ],
+          [
+            "2",
+            "00000000:0C:00.0",
+            "Tesla K80",
+            "36",
+            "31.31"
+          ]
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "One specific HC matmul, only single-token decode (not prefill), actual F32 activation/output path; BF16 branch compiled but not exercised.",
+    "GPU data are used after finite/tolerance compare with independent host AVX2 dot; full-vocabulary logits not captured. Greedy output text exact, three real in-graph offloads.",
+    "Fresh CUDA context/module and transfer of 2.26MB weight each token; no residency/caching, numerical witness duplicates CPU dot. No speed improvement expected.",
+    "CPU fallback is logged on device failure/row mismatch; success here has no fallback. Not general graph/backend registration or multi-die runtime."
+  ]
+}

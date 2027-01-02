@@ -1,0 +1,354 @@
+{
+  "Q6_K": {
+    "2048": {
+      "1": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 2652,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 2649,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 6553,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 6549,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    },
+    "200000": {
+      "1": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 5376000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 6144000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 5376000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 6144000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    },
+    "262144": {
+      "1": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 7046430720,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu1"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 7046430720,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 8053063680,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    }
+  },
+  "Q8_0": {
+    "2048": {
+      "1": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 1810,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 1808,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 4821,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 4819,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10195,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10194,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 55050240,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 62914560,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    },
+    "200000": {
+      "1": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 9207,
+          "kv": 5376000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 9022,
+          "kv": 6144000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 5376000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 6144000000,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    },
+    "262144": {
+      "1": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "2": {
+        "old": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu0"
+        }
+      },
+      "4": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 8752,
+          "kv": 7046430720,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "NO_FIT",
+          "hot": 0,
+          "kv": null,
+          "reason": "mandatory stage gpu1"
+        }
+      },
+      "6": {
+        "old": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 7046430720,
+          "reason": "caller inventory and unpadded state estimate only"
+        },
+        "corrected": {
+          "status": "FIT_ESTIMATE",
+          "hot": 10240,
+          "kv": 8053063680,
+          "reason": "caller inventory and unpadded state estimate only"
+        }
+      }
+    }
+  }
+}

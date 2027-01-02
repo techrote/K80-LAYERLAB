@@ -1,0 +1,10 @@
+{
+  "scope": "modelled",
+  "activationLogicalBytes": 163840,
+  "activationLegPayloadBytes": 327680,
+  "pleStorageUpperBytes": 4096,
+  "pleGatherFp32Bytes": 8192,
+  "pleIndexBytes": 64,
+  "observedWireBytes": null,
+  "copyCount": null
+}
