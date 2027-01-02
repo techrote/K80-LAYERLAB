@@ -1,0 +1,310 @@
+{
+  "base": "d0cc8fc43a483a8853ff7667abbb80805ad4bb21",
+  "upstream": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "observer_patch_blob": "0cdc15351e640a2201a9b3eac08155608229f524",
+  "observer_patch_sha256": "d4f1e3567f98e305f78c283d0e3db6b5e854c29699b320f06b88221d6b82f79b",
+  "native_build": {
+    "start_utc": "2027-01-02T03:36:45Z",
+    "finish_utc": "2027-01-02T03:39:09Z",
+    "actions": 79,
+    "configure_exit": 0,
+    "build_exit": 0,
+    "compiler": "MSVC 19.44 x64",
+    "gpu_backend": false
+  },
+  "existing_model": {
+    "name": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "bytes": 35763094048,
+    "modified_utc": "2027-01-01T10:29:25Z",
+    "new_payload_hash": false
+  },
+  "off_exit": 0,
+  "on_exit": 0,
+  "metadata_only_observer": true,
+  "analysis": {
+    "matched_output": [
+      {
+        "step": "0",
+        "tokens": "5",
+        "position": "0",
+        "next_id": "11751",
+        "vocab": "248320",
+        "finite": "248320",
+        "logits_fnv64": "8b550c084c5c5be0"
+      },
+      {
+        "step": "1",
+        "tokens": "1",
+        "position": "5",
+        "next_id": "13",
+        "vocab": "248320",
+        "finite": "248320",
+        "logits_fnv64": "55db6852a352a408"
+      },
+      {
+        "step": "2",
+        "tokens": "1",
+        "position": "6",
+        "next_id": "561",
+        "vocab": "248320",
+        "finite": "248320",
+        "logits_fnv64": "2459187f3a1bd756"
+      }
+    ],
+    "fresh_singleton_position": 5,
+    "original": {
+      "seq": "1",
+      "graph_nodes": "5419",
+      "first": "5221",
+      "last": "5240",
+      "gate": "5221",
+      "up": "5222",
+      "down": "5224",
+      "out": "5240",
+      "labels": "26",
+      "edges": "45",
+      "external_intermediate": "0",
+      "intermediate_outputs": "0",
+      "phase_unverified": "1",
+      "publish_allowed": "0"
+    },
+    "post": {
+      "seq": "1",
+      "paired": "1",
+      "reason": "paired_metadata_only",
+      "n_copies": "1",
+      "changed": "0",
+      "new_edges": "0",
+      "changed_metadata": "0",
+      "authoritative_copy_slot_unknown": "1",
+      "publish_allowed": "0"
+    },
+    "all_span_activations": "F32",
+    "span_ops": {
+      "29": 3,
+      "98": 1,
+      "6": 1,
+      "36": 8,
+      "2": 7
+    },
+    "router_label": {
+      "label": "22",
+      "node": "5213",
+      "op": "36",
+      "type": "26",
+      "flags": "16",
+      "view_offs": "0",
+      "ne": "8,1,1,1",
+      "nb": "4,1024,1024,1024",
+      "arbitrary_params_redacted": "1",
+      "ref0": "-2",
+      "ref1": "-1",
+      "ref2": "-1",
+      "ref3": "-1",
+      "ref4": "-1",
+      "ref5": "-1",
+      "ref6": "-1",
+      "ref7": "-1",
+      "ref8": "-1",
+      "ref9": "-1",
+      "ref10": "-2"
+    },
+    "router_consumers": [
+      {
+        "label": "22",
+        "node": "5214",
+        "slot": "1"
+      },
+      {
+        "label": "22",
+        "node": "5221",
+        "slot": "2"
+      },
+      {
+        "label": "22",
+        "node": "5222",
+        "slot": "2"
+      },
+      {
+        "label": "22",
+        "node": "5224",
+        "slot": "2"
+      }
+    ],
+    "weight_references": [
+      {
+        "label": "20",
+        "consumer": "5221",
+        "post_original": "20",
+        "post_graph_node": "-1",
+        "post_other": "-1",
+        "present": "1",
+        "host_buffer": "1",
+        "op": "0",
+        "type": "14",
+        "flags": "0",
+        "view_offs": "0",
+        "ne": "2048,512,256,1",
+        "nb": "210,1680,860160,220200960",
+        "arbitrary_params_redacted": "1"
+      },
+      {
+        "label": "23",
+        "consumer": "5222",
+        "post_original": "23",
+        "post_graph_node": "-1",
+        "post_other": "-1",
+        "present": "1",
+        "host_buffer": "1",
+        "op": "0",
+        "type": "14",
+        "flags": "0",
+        "view_offs": "0",
+        "ne": "2048,512,256,1",
+        "nb": "210,1680,860160,220200960",
+        "arbitrary_params_redacted": "1"
+      },
+      {
+        "label": "24",
+        "consumer": "5224",
+        "post_original": "24",
+        "post_graph_node": "-1",
+        "post_other": "-1",
+        "present": "1",
+        "host_buffer": "1",
+        "op": "0",
+        "type": "8",
+        "flags": "0",
+        "view_offs": "0",
+        "ne": "512,2048,256,1",
+        "nb": "34,544,1114112,285212672",
+        "arbitrary_params_redacted": "1"
+      }
+    ],
+    "final_output_consumers": [
+      {
+        "label": "19",
+        "node": "5248",
+        "slot": "0"
+      }
+    ],
+    "scheduler_copy_slot": "UNKNOWN",
+    "model_owner": "UNKNOWN",
+    "publish_allowed": false
+  },
+  "parser_negative_controls": {
+    "post_unpaired": {
+      "exit": 1,
+      "rejected": true
+    },
+    "consumer_missing": {
+      "exit": 1,
+      "rejected": true
+    },
+    "changed_fingerprint": {
+      "exit": 1,
+      "rejected": true
+    },
+    "phase_wrong": {
+      "exit": 1,
+      "rejected": true
+    }
+  },
+  "hashes": {
+    "cpu-witness.cpp": {
+      "sha256": "b63eba90540000686c28342ca254d7fc68004bec3b7ff08aa0d729a19e699edf",
+      "bytes": 2726
+    },
+    "analyze.py": {
+      "sha256": "df70c4eaebbad9b6f040e414bcfd7d42649297ac6a4b5ede45236643cd5175c1",
+      "bytes": 4083
+    },
+    "native-filtered.log": {
+      "sha256": "5a430c7a8afe692986e2abd53ee397bcb680261fb2148e9677c3833e8169394d",
+      "bytes": 10939
+    },
+    "trace-off.out": {
+      "sha256": "06c2fad5d1dbefc70a1999704f14b92e164b8d6905d948770720747694560fd2",
+      "bytes": 292
+    },
+    "trace-on.out": {
+      "sha256": "06c2fad5d1dbefc70a1999704f14b92e164b8d6905d948770720747694560fd2",
+      "bytes": 292
+    },
+    "trace-off.err": {
+      "sha256": "b6ab5960bde6ff9cf3ba8227c50c0baf24b6bd9b58dbefa2465353349e75af65",
+      "bytes": 333273
+    },
+    "trace-on.err": {
+      "sha256": "6e8979d897bb69e6477518f30263c7d0ce379592d26a853f4e3d15bb90dcd2c4",
+      "bytes": 342967
+    },
+    "build.cmd": {
+      "sha256": "cb4867437c2bac3061f0520a26780446611c90400575bcc21d192f6b24168d0d",
+      "bytes": 1089
+    },
+    "compile-witness.cmd": {
+      "sha256": "ed2b1e15dbddf021e352529f7cc7869e07c29a32974a9afd4faa71dba8962faa",
+      "bytes": 605
+    },
+    "run-witness.cmd": {
+      "sha256": "1962e5739d1a77cda245a8884672af4bbe81677cc44971cc57d9c3c1b2e199c2",
+      "bytes": 555
+    },
+    "build-out.log": {
+      "sha256": "d425069a7252c777cea573441eb4731e2515550b124111ccbcfc2cd5d4a4e5d9",
+      "bytes": 17542
+    },
+    "build-err.log": {
+      "sha256": "561a75a0b1ff67462d4d4422c66d6f97270694ee4d28835c9689cc580f3a9855",
+      "bytes": 25
+    },
+    "configure.exit": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "build.exit": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "trace-off.exit": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "trace-on.exit": {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    "src/src/llama-context.cpp": {
+      "sha256": "f95df762a0ea029eec0f407eb66d40bb24a26234014b2025b734ee0d07dc5a3e",
+      "bytes": 236138
+    },
+    "src/src/k80-full-graph38.hpp": {
+      "sha256": "7533c67e6a877b6ee984281f4aca9b348a295d0646a8fdcdddb2151aa7dfbf90",
+      "bytes": 12941
+    },
+    "build/bin/llama.dll": {
+      "sha256": "6bc96bd8a7b6dd4d70c520e300cff76b1174f891573b50ed35f3da7e123a88f1",
+      "bytes": 3919872
+    },
+    "build/bin/ggml.dll": {
+      "sha256": "6d4fe749ce34c9bb1964e0992726cf08da933cd217d38544c90ce02a14911a35",
+      "bytes": 60416
+    },
+    "build/bin/ggml-base.dll": {
+      "sha256": "95d2737889408824f3a6659c7fcb0b10c40b4461f9c32c5bb9e36fffa932100b",
+      "bytes": 731136
+    },
+    "build/bin/ggml-cpu.dll": {
+      "sha256": "f69abc30fc65f9d0bf58b6af7760833a3990d37eac6550f0fa3ec0c0e734f18a",
+      "bytes": 806400
+    },
+    "build/bin/cpu-witness.exe": {
+      "sha256": "133075e6a51e5639862021504200a02d633b5f56ab11abdd871e69c18d948c9c",
+      "bytes": 16384
+    }
+  },
+  "physical_k80": false,
+  "performance_claim": false,
+  "publish_allowed": false
+}
