@@ -1,0 +1,119 @@
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -2697,11 +2697,19 @@
+     return sched->is_alloc && ggml_gallocr_can_reuse(sched->galloc);
+ }
+ 
++#include "k80-sched-slot38.hpp"
++
+ bool ggml_backend_sched_alloc_graph(ggml_backend_sched_t sched, struct ggml_cgraph * graph) {
+     GGML_ASSERT(sched);
+     ggml_backend_sched_fit_graph(sched, graph);
+     GGML_ASSERT(!sched->is_alloc);
+ 
++    k80_slot38::Snapshot slot38;
++    const char * slot_env = getenv("K80_SCHED_SLOT_38");
++    if (slot_env && !strcmp(slot_env, "1")) {
++        try { k80_slot38::capture(slot38, graph); }
++        catch (...) { slot38.valid = false; fprintf(stderr, "K80_SLOT38 refusal=capture_exception immutable_owner=UNKNOWN publish_allowed=0\n"); }
++    }
+     sched->cur_copy = sched->next_copy;
+     sched->next_copy = (sched->next_copy + 1) % sched->n_copies;
+ 
+@@ -2712,7 +2720,10 @@
+     }
+ 
+     sched->is_alloc = true;
+-
++    if (slot38.valid) {
++        try { k80_slot38::observe(slot38, sched, graph); }
++        catch (...) { fprintf(stderr, "K80_SLOT38 refusal=observe_exception immutable_owner=UNKNOWN publish_allowed=0\n"); }
++    }
+     return true;
+ }
+ 
+--- /dev/null
++++ b/ggml/src/k80-sched-slot38.hpp
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: MIT
++// Diagnostic-only scheduler correlation. Include inside ggml-backend.cpp after
++// private scheduler definitions. No mutation, no tensor values, no owner claim.
++#pragma once
++namespace k80_slot38 {
++constexpr int max_nodes=32768,max_span=65,max_labels=256,max_edges=4096,max_inputs=16384;
++constexpr int view_slot=GGML_MAX_SRC;
++using T=ggml_tensor;
++struct Edge { int node,slot,label; ggml_backend_buffer_t before_buffer; };
++struct Snapshot {
++    const ggml_cgraph* owner=nullptr;
++    std::vector<T*> nodes,labels;
++    std::unordered_map<T*,int> label_ids;
++    std::vector<Edge> edges;
++    int first=-1,last=-1;
++    bool valid=false;
++};
++static T* ref(T* t,int slot){return slot==view_slot?t->view_src:t->src[slot];}
++static ggml_backend_buffer_t buf(T* t){return t?(t->view_src?t->view_src->buffer:t->buffer):nullptr;}
++static bool add_label(Snapshot& s,T* t){
++    if(!t||s.label_ids.count(t))return true;
++    if(s.labels.size()>=max_labels)return false;
++    s.label_ids.emplace(t,int(s.labels.size()));s.labels.push_back(t);return true;
++}
++static bool top8(T* t,int width){
++    T* ids=t?t->src[2]:nullptr;
++    return t&&t->op==GGML_OP_MUL_MAT_ID&&t->ne[0]==width&&t->ne[1]==8&&t->ne[2]==1&&t->ne[3]==1&&ids&&ids->type==GGML_TYPE_I32&&ids->ne[0]==8&&ids->ne[1]==1&&ids->ne[2]==1&&ids->ne[3]==1;
++}
++static bool capture(Snapshot& s,ggml_cgraph* g){
++    if(!g||g->n_nodes<=0||g->n_nodes>max_nodes)return false;
++    int a[4]={-1,-1,-1,-1}; const char* names[]={"ffn_moe_gate-38","ffn_moe_up-38","ffn_moe_down-38","ffn_moe_out-38"};
++    s.owner=g;s.nodes.assign(g->nodes,g->nodes+g->n_nodes);
++    std::unordered_set<T*> unique;
++    for(int i=0;i<g->n_nodes;++i){T* t=s.nodes[i];if(!t||!unique.insert(t).second)return false;for(int j=0;j<4;++j)if(!strncmp(t->name,names[j],GGML_MAX_NAME)){if(a[j]>=0)return false;a[j]=i;}}
++    for(int j:a)if(j<0)return false;
++    s.first=std::min(a[0],a[1]);s.last=a[3];T* out=s.nodes[a[3]];
++    if(!top8(s.nodes[a[0]],512)||!top8(s.nodes[a[1]],512)||!top8(s.nodes[a[2]],2048)||out->ne[0]!=2048||out->ne[1]!=1||out->ne[2]!=1||out->ne[3]!=1||a[2]<=a[0]||a[2]<=a[1]||a[3]<a[2]||s.last-s.first+1>max_span)return false;
++    for(int i=s.first;i<=s.last;++i)if(!add_label(s,s.nodes[i]))return false;
++    const auto span=s.labels.size();
++    for(size_t i=0;i<span;++i)for(int j=0;j<=view_slot;++j)if(!add_label(s,ref(s.labels[i],j)))return false;
++    for(int i=0;i<g->n_nodes;++i)for(int j=0;j<=view_slot;++j){T* t=ref(s.nodes[i],j);auto it=s.label_ids.find(t);if(it==s.label_ids.end())continue;if(s.edges.size()>=max_edges)return false;s.edges.push_back({i,j,it->second,buf(t)});}
++    s.valid=true;return true;
++}
++// Do not call tensor_copy/hash_id/get_tensor_backend: those insert missing keys.
++static bool lookup(const ggml_backend_sched_t sched,const T* t,size_t& k){
++    if(!t)return false;k=ggml_hash_find(&sched->hash_set,t);
++    return k<sched->hash_set.size&&ggml_bitset_get(sched->hash_set.used,k)&&sched->hash_set.keys[k]==t;
++}
++struct Copy {int split,input,backend,requires,split_local;T* src;T* dst;};
++struct Result {int node,slot,label,consumer_split,backend,source_backend,copy_split=-1,copy_input=-1,copy_required=-1,copy_split_local=-1,host=-1,usage=-1,buffer_same=-1;const char* kind="UNKNOWN";};
++static void observe(const Snapshot& s,ggml_backend_sched_t sched,ggml_cgraph* g){
++    if(!s.valid||s.owner!=g||!sched->is_alloc||g->n_nodes!=int(s.nodes.size())||sched->n_splits<1||sched->n_splits>max_nodes||sched->n_copies<1||sched->n_copies>GGML_SCHED_MAX_COPIES||sched->cur_copy<0||sched->cur_copy>=sched->n_copies){fprintf(stderr,"K80_SLOT38 refusal=invalid_transaction immutable_owner=UNKNOWN publish_allowed=0\n");return;}
++    for(int i=0;i<g->n_nodes;++i)if(g->nodes[i]!=s.nodes[i]){fprintf(stderr,"K80_SLOT38 refusal=graph_identity_changed immutable_owner=UNKNOWN publish_allowed=0\n");return;}
++    std::vector<int> splits(g->n_nodes,-1);std::vector<Copy> copies;
++    for(int i=0;i<sched->n_splits;++i){const auto& sp=sched->splits[i];
++        if(sp.backend_id<0||sp.backend_id>=sched->n_backends||sp.i_start<0||sp.i_end<sp.i_start||sp.i_end>g->n_nodes||sp.graph.n_nodes!=sp.i_end-sp.i_start||sp.n_inputs<0||sp.n_inputs>sp.inputs_capacity||sp.n_inputs>max_inputs-int(copies.size())){fprintf(stderr,"K80_SLOT38 refusal=split_bounds immutable_owner=UNKNOWN publish_allowed=0\n");return;}
++        for(int k=sp.i_start;k<sp.i_end;++k){if(splits[k]!=-1||sp.graph.nodes[k-sp.i_start]!=g->nodes[k]){fprintf(stderr,"K80_SLOT38 refusal=split_membership_changed immutable_owner=UNKNOWN publish_allowed=0\n");return;}splits[k]=i;}
++        for(int j=0;j<sp.n_inputs;++j){const auto& in=sp.inputs[j];size_t id=0;if(!lookup(sched,in.tensor,id)){fprintf(stderr,"K80_SLOT38 refusal=unknown_split_original immutable_owner=UNKNOWN publish_allowed=0\n");return;}
++            // n_copies==1 must use the stored split-local destination, not the
++            // global table which may have been overwritten by a later split.
++            T* dst=sched->n_copies==1?in.copy:tensor_id_copy(id,sp.backend_id,sched->cur_copy);
++            if(!dst){fprintf(stderr,"K80_SLOT38 refusal=missing_current_copy immutable_owner=UNKNOWN publish_allowed=0\n");return;}
++            copies.push_back({i,j,sp.backend_id,int(in.is_split_copy?in.requires_copy:sched->hv_tensor_requires_copy[id]),int(in.is_split_copy),in.tensor,dst});
++        }
++    }
++    std::vector<Result> results; int unknown=0,direct=0,mapped=0;
++    for(const Edge& e:s.edges){T* original=s.labels[e.label];T* actual=ref(s.nodes[e.node],e.slot);const int cs=splits[e.node];
++        Result v{};v.node=e.node;v.slot=e.slot;v.label=e.label;v.consumer_split=cs;v.backend=cs>=0?sched->splits[cs].backend_id:-1;v.source_backend=-1;
++        size_t id=0;if(lookup(sched,original,id))v.source_backend=sched->hv_tensor_backend_ids[id];
++        if(actual){auto b=buf(actual);if(b){v.host=int(ggml_backend_buffer_is_host(b));v.usage=int(ggml_backend_buffer_get_usage(b));}v.buffer_same=int(b&&e.before_buffer&&b==e.before_buffer);}
++        const Copy* match=nullptr;int hits=0;
++        if(cs>=0&&actual&&e.slot!=view_slot){for(const auto& c:copies){if(c.src==original&&c.dst==actual&&c.backend==v.backend&&c.split<=cs&&(!c.split_local||c.split==cs)){match=&c;++hits;}}}
++        if(hits==1){v.kind="CURRENT_SLOT_COPY";v.copy_split=match->split;v.copy_input=match->input;v.copy_required=match->requires;v.copy_split_local=match->split_local;++mapped;}
++        else if(hits==0&&cs>=0&&actual==original){v.kind="DIRECT_REFERENCE";++direct;}
++        else {++unknown;}
++        results.push_back(v);
++    }
++    fprintf(stderr,"K80_SLOT38 allocation graph_nodes=%zu first=%d last=%d labels=%zu edges=%zu splits=%d inputs=%zu current_slot=%d next_slot=%d n_copies=%d direct=%d mapped=%d unknown=%d immutable_owner=UNKNOWN publish_allowed=0\n",s.nodes.size(),s.first,s.last,s.labels.size(),s.edges.size(),sched->n_splits,copies.size(),sched->cur_copy,sched->next_copy,sched->n_copies,direct,mapped,unknown);
++    for(const auto& v:results)fprintf(stderr,"K80_SLOT38 edge node=%d slot=%d label=%d consumer_split=%d consumer_backend=%d source_backend=%d kind=%s copy_split=%d copy_input=%d copy_required=%d copy_split_local=%d host=%d usage=%d same_buffer_at_allocation=%d immutable_owner=UNKNOWN\n",v.node,v.slot,v.label,v.consumer_split,v.backend,v.source_backend,v.kind,v.copy_split,v.copy_input,v.copy_required,v.copy_split_local,v.host,v.usage,v.buffer_same);
++    fprintf(stderr,"K80_SLOT38 end rows=%zu allocation_only=1 no_values_read=1 immutable_owner=UNKNOWN publish_allowed=0\n",results.size());
++}
++} // namespace k80_slot38
