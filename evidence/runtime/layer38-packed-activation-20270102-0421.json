@@ -1,0 +1,144 @@
+{
+  "base": "d098c3a045ff224310a45b5e93442557e77975b9",
+  "companion_graph_head": "3229def04af1a79eb8b4f4a3c34db8d9a191fdf0",
+  "upstream": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "source_pins": {
+    "ggml/src/ggml-cpu/ggml-cpu.c": {
+      "git_blob": "b9f67bab7ce7972b7e0c39c869c32179e5ff9a73",
+      "sha256": "20ea4038bc80ff3b698d6edb15fa925b1360a75b79fcbd0f875762fe0503f5b5",
+      "bytes": 142027
+    },
+    "ggml/src/ggml-cpu/arch/x86/quants.c": {
+      "git_blob": "72a75191f21e4dbc6c9ccdf1f4b471193621930e",
+      "sha256": "f9ea484711512d9e04d30424593c532a9653af2168e54cdbd67bd1d568876cb6",
+      "bytes": 203125
+    },
+    "ggml/src/ggml-quants.c": {
+      "git_blob": "e19c41c7ae3c53f50f6dac3e235421773ec7c98c",
+      "sha256": "dcaf2b907467d7a156b6bd4404cfff2a81a7ad1b59ce00cead1aaa7673a6715d",
+      "bytes": 238282
+    },
+    "ggml/src/ggml-common.h": {
+      "git_blob": "e50f025d46053b7a33de23c5ba566c8a0357f334",
+      "sha256": "3b434c853ae2eebaa437f0ca094fc78f863060b51b9684b41259579b90318674",
+      "bytes": 136266
+    },
+    "ggml/include/ggml-cpu.h": {
+      "git_blob": "dc6453c6eaa16667f720f987659ad42d03a403a2",
+      "sha256": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e",
+      "bytes": 7753
+    }
+  },
+  "old_dense_blob": "5cea7de24347b2ad8ef806b3be971e461d797373",
+  "native_flags": "MSVC 19.44 /arch:AVX2 GGML_FMA GGML_F16C, GGML_CPU_REPACK OFF; fixture /fp:strict",
+  "native_libraries": {
+    "ggml-cpu.dll": {
+      "sha256": "f69abc30fc65f9d0bf58b6af7760833a3990d37eac6550f0fa3ec0c0e734f18a",
+      "bytes": 806400
+    },
+    "ggml-base.dll": {
+      "sha256": "95d2737889408824f3a6659c7fcb0b10c40b4461f9c32c5bb9e36fffa932100b",
+      "bytes": 731136
+    },
+    "ggml.dll": {
+      "sha256": "6d4fe749ce34c9bb1964e0992726cf08da933cd217d38544c90ce02a14911a35",
+      "bytes": 60416
+    }
+  },
+  "candidate_files": {
+    "layer38_packed_activation.cu": {
+      "sha256": "2b2281493610557eeab2613eb0f659b957c2f9d761f9c1c463ad1e794abf27a0",
+      "bytes": 7126
+    },
+    "layer38_packed_activation_contract.hpp": {
+      "sha256": "8b001cff80205ff1e14349d8fd162a32c468e04779e836739c1f310dd8abf10d",
+      "bytes": 747
+    },
+    "test_layer38_packed_activation.cpp": {
+      "sha256": "cb6b8310fbbd9946132c71e2b1f8f3bbef0d59f56641b47e443b5ce60dd3dbaf",
+      "bytes": 7777
+    },
+    "compile_layer38_packed_activation.py": {
+      "sha256": "4d98743a0bb926b5150f7b0d48e9752d44b04d581ce9be8b8e95f64bd6f78000",
+      "bytes": 5331
+    },
+    "test.exe": {
+      "sha256": "8fd3d24de31a49dd383a529020a5a1022565b831ebcbd39246e8473364751b4e",
+      "bytes": 32768
+    },
+    "native-cpu.log": {
+      "sha256": "a912cfeb94bb06d55ac63c480925d83bf5dbfc0eabf990c02f4ac926a1f3a612",
+      "bytes": 479
+    }
+  },
+  "native_exit": 0,
+  "native_projection_tolerance": "2e-6 + 2e-5*abs(native)",
+  "projection": {
+    "gate": {
+      "rows": 4096,
+      "old_outside": 4066,
+      "old_max_abs": 0.000943738967,
+      "candidate_max_abs": 3.35276127e-08,
+      "candidate_outside": 0
+    },
+    "up": {
+      "rows": 4096,
+      "old_outside": 4057,
+      "old_max_abs": 0.00114136934,
+      "candidate_max_abs": 6.51925802e-08,
+      "candidate_outside": 0
+    },
+    "down": {
+      "rows": 16384,
+      "old_outside": 15293,
+      "old_max_abs": 4.97084111e-05,
+      "candidate_max_abs": 1.86264515e-09,
+      "candidate_outside": 0
+    }
+  },
+  "chain": {
+    "scratch_max": 2.79396772e-09,
+    "pack_routes_different": 0.0,
+    "pack_bytes_different": 0.0,
+    "chain_down_max": 1.86264515e-09,
+    "chain_down_outside": 0.0,
+    "join_max": 4.65661287e-10
+  },
+  "native_fixture_checks": 862367,
+  "native_full_ggml_graph": false,
+  "actual_model_data": false,
+  "physical_gpu": false,
+  "offline_compiler": {
+    "scope": "offline NVRTC/PTX/ptxas/SASS compile only; no CUDA driver or GPU launch",
+    "nvrtc": "11.4",
+    "disassembly_mode": "no-dataflow (documented BRK fallback; instruction disassembly only)",
+    "tool_sha256": {
+      "nvrtc64_112_0.dll": "43c323524fec22f4a41135fc85699152edc31d9725ea0b444821acdf5c496631",
+      "nvrtc-builtins64_114.dll": "b6f328deb83e29a1094d50bbdfb570432addacf1c9f2a3828b6dfb1a2bca70f6",
+      "ptxas.exe": "5642c3fa4cd655deb27288c9ce416fdfd8aff894f6e45073762e1ac124ca7b9f",
+      "nvdisasm.exe": "22424c29c14080a9a19977714e38bbffbc2aad953bcc367e929d6e7a7c59a3e2"
+    },
+    "source_sha256": "2b2281493610557eeab2613eb0f659b957c2f9d761f9c1c463ad1e794abf27a0",
+    "artifacts": {
+      "layer38-packed-activation.ptx": "efa8dd1d69865e79342e2893750d95b11ca9da0e730fa10d18447fdf1e5a63bd",
+      "layer38-packed-activation.cubin": "d6a53784c99cfd5a30cb1ca163a8e30b494d7983c5a157fef388cd241175cc9a",
+      "layer38-packed-activation.sass": "da188ee0bbe6b0dcd184bfb40590008cc0b0814d72262881c2a5e56c03959e73"
+    },
+    "nvrtc_log": "layer38_packed_activation.cu(14): warning: variable \"layer38::gwidth\" was declared but never referenced\n\nlayer38_packed_activation.cu(14): warning: variable \"layer38::dwidth\" was declared but never referenced\n\n",
+    "wrong_target_exit": 6,
+    "wrong_target_log": "layer38_packed_activation.cu(9): catastrophic error: #error directive: \"packed activation kernel is a compute_37 candidate only\"\n\n1 catastrophic error detected in the compilation of \"layer38_packed_activation.cu\".\nCompilation terminated.\n",
+    "ptxas_log": "ptxas layer38-packed-activation.ptx, line 714; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 720; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 725; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 730; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 736; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 916; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 921; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 926; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 931; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 936; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 1909; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 1915; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 1921; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 1927; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas layer38-packed-activation.ptx, line 1933; warning : Instruction 'shfl' without '.sync' is deprecated since PTX ISA version 6.0 and will be discontinued in a future PTX ISA version\nptxas info    : 28 bytes gmem\nptxas info    : Compiling entry function 'layer38_q8_down' for 'sm_37'\nptxas info    : Function properties for layer38_q8_down\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 27 registers, 548 bytes smem, 376 bytes cmem[0], 12 bytes cmem[2]\nptxas info    : Compiling entry function 'layer38_q8k_gate_up' for 'sm_37'\nptxas info    : Function properties for layer38_q8k_gate_up\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 72 registers, 2340 bytes smem, 376 bytes cmem[0], 40 bytes cmem[2]\n",
+    "sass_counts": {
+      "SHFL": 64,
+      "BAR": 5,
+      "LDG": 0,
+      "LDS": 77,
+      "STS": 18,
+      "FFMA": 37,
+      "DP4A": 0
+    },
+    "reserved_shared": "static shared input reuse; not actual occupancy"
+  },
+  "immutable_owner": "UNKNOWN",
+  "publish_allowed": false
+}

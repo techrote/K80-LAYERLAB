@@ -1,0 +1,178 @@
+{
+  "scope": "Offline compiler and CPU reference only; no GPU/driver/model execution, no performance, no integration/default promotion.",
+  "base_pr7": "2b73203bfb61040b7ac82e7cab6658843dbb6d29",
+  "actual_pr5": "29461bcb004bfd10a3079d51205533f3ce57dd88",
+  "metadata_evidence_blob": "90c57b8f090a271964880be516a3780548193e30",
+  "actual_shape": {
+    "layers": 40,
+    "experts": 256,
+    "top_k": 8,
+    "gate_up": [
+      2048,
+      512,
+      256
+    ],
+    "down": [
+      512,
+      2048,
+      256
+    ]
+  },
+  "tuple_metadata": [
+    {
+      "gate": 12,
+      "up": 12,
+      "down": 14,
+      "layers": [
+        0,
+        1,
+        2
+      ],
+      "bytes_per_expert": [
+        589824,
+        589824,
+        860160
+      ]
+    },
+    {
+      "gate": 12,
+      "up": 12,
+      "down": 13,
+      "layers": [
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "bytes_per_expert": [
+        589824,
+        589824,
+        720896
+      ]
+    },
+    {
+      "gate": 23,
+      "up": 23,
+      "down": 13,
+      "layers": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "bytes_per_expert": [
+        557056,
+        557056,
+        720896
+      ]
+    },
+    {
+      "gate": 13,
+      "up": 13,
+      "down": 14,
+      "layers": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "bytes_per_expert": [
+        720896,
+        720896,
+        860160
+      ]
+    },
+    {
+      "gate": 14,
+      "up": 14,
+      "down": 8,
+      "layers": [
+        37,
+        38,
+        39
+      ],
+      "bytes_per_expert": [
+        860160,
+        860160,
+        1114112
+      ]
+    }
+  ],
+  "upstream_quant_source": {
+    "commit": "74e7f44650e264c311e777cd894e24f9847dc050",
+    "ggml/src/ggml-quants.c": "40ffe1e6bfda4797708607684c0de332aec3e06e",
+    "ggml/src/ggml-common.h": "1dbbe326d0fc6a5ce8a86d237cb94901340443af"
+  },
+  "source_sha256": {
+    "mixed_expert_group_warp4.cu": "56149ec9f085a9721a368ea8b574c0d35bd1e1a3fcba0080a33022ed2a67360d",
+    "mixed_expert_group_contract.hpp": "ed970fa9357911c360d461f6b016aa2a4c2954ec4fcfeea2db6cc6309c6385a7",
+    "test_mixed_expert_group.cpp": "38aa3da085da2e7563654729af220a8132062a7c2e13bb77d58d27f31b899057",
+    "compile_mixed_expert_group.py": "7f0d4d402a380cd60da5447b8b5d6bc028ccba96bd7f776bc4de81bb8fad2ae1"
+  },
+  "cpu": {
+    "exit": 0,
+    "checks": 122349,
+    "full_output_values": 36864,
+    "max_abs": 8.62802e-08,
+    "log_sha256": "a635019bc6e2d3b55f12b267318edfa86c82febde7156eb9a205a274d122a0e5",
+    "scope": "independently encoded synthetic blocks, dequant FP32 host warp arithmetic + independent dense double dot/SwiGLU, all five actual tuples 2 slots and actual IQ4_XS top8 shape; no model bytes or device."
+  },
+  "compile": {
+    "nvrtc": "11.4",
+    "tool_sha256": {
+      "nvrtc64_112_0.dll": "43c323524fec22f4a41135fc85699152edc31d9725ea0b444821acdf5c496631",
+      "nvrtc-builtins64_114.dll": "b6f328deb83e29a1094d50bbdfb570432addacf1c9f2a3828b6dfb1a2bca70f6",
+      "ptxas.exe": "5642c3fa4cd655deb27288c9ce416fdfd8aff894f6e45073762e1ac124ca7b9f",
+      "nvdisasm.exe": "22424c29c14080a9a19977714e38bbffbc2aad953bcc367e929d6e7a7c59a3e2"
+    },
+    "artifacts_sha256": {
+      "mixed-expert-group-warp4.ptx": "1c136cc80bf03b86766905db2574f1f51f18d5d9d8e9d7a7a9f0c5a9778d2252",
+      "mixed-expert-group-warp4.cubin": "3b859d6edce525fff5cb02833fef61cc35d17c51f657b72fd9184c7a9530643c",
+      "mixed-expert-group-warp4.sass": "ae923a6eb15860de3c66262220b26a0000f5a0d27906751a34b75da2ee3f038a"
+    },
+    "wrong_target_exit": 6,
+    "ptxas_info": [
+      "ptxas info    : 0 bytes gmem, 64 bytes cmem[3]",
+      "ptxas info    : Compiling entry function 'mixed_expert_down' for 'sm_37'",
+      "ptxas info    : Function properties for mixed_expert_down",
+      "    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+      "ptxas info    : Used 30 registers, 2052 bytes smem, 388 bytes cmem[0], 20 bytes cmem[2]",
+      "ptxas info    : Compiling entry function 'mixed_expert_gate_up' for 'sm_37'",
+      "ptxas info    : Function properties for mixed_expert_gate_up",
+      "    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+      "ptxas info    : Used 32 registers, 8192 bytes smem, 388 bytes cmem[0], 44 bytes cmem[2]"
+    ],
+    "sass_counts": {
+      "SHFL": 69,
+      "BAR": 3,
+      "LDG": 0,
+      "LDS": 4,
+      "STS": 17,
+      "FFMA": 34,
+      "DP4A": 0
+    },
+    "scope": "offline only; no launch and no measured speed."
+  }
+}

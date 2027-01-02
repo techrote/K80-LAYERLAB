@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "runtime-host-20261204-ubsan",
+  "stage": "operator",
+  "scope": "host_cpu",
+  "status": "PASS",
+  "reason": "Standalone deterministic synthetic C++ fixture only; not llama.cpp, model inference, CUDA, or owner hardware. Three CTest tests passed. max_seconds records CTest's reported per-test timeout, not an elapsed duration. Binary hash recorded in transcript; binary not checked in.",
+  "source_commit": "6d87f8e7c922053318e53a8d16224f8bdacb4e2f",
+  "build_id": "sha256:84032a5349f830023a4d6a055dfdf0d3c173c6c18e4b39bdc6c4c685caad2934",
+  "model_id": null,
+  "topology_id": null,
+  "plan_id": null,
+  "limits": {
+    "max_seconds": 10000000,
+    "repetitions": 1,
+    "max_generated_tokens": 0
+  },
+  "metrics": [
+    {
+      "name": "quant_checks",
+      "unit": "count",
+      "value": 939,
+      "kind": "observed",
+      "sample_count": 1
+    },
+    {
+      "name": "graph_checks",
+      "unit": "count",
+      "value": 44,
+      "kind": "observed",
+      "sample_count": 1
+    },
+    {
+      "name": "negative_checks",
+      "unit": "count",
+      "value": 11,
+      "kind": "observed",
+      "sample_count": 1
+    },
+    {
+      "name": "ctest_passed",
+      "unit": "count",
+      "value": 3,
+      "kind": "observed",
+      "sample_count": 1
+    },
+    {
+      "name": "ctest_failed",
+      "unit": "count",
+      "value": 0,
+      "kind": "observed",
+      "sample_count": 1
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "host-qualification.txt",
+      "sha256": "f7ff82fc3f9d122982c1fe0ce3a84de75fa37f19702a91b7ed3572c16170223d"
+    },
+    {
+      "name": "layerlab-reference (ubsan; external binary)",
+      "sha256": "84032a5349f830023a4d6a055dfdf0d3c173c6c18e4b39bdc6c4c685caad2934"
+    }
+  ]
+}
