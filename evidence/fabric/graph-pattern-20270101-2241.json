@@ -1,0 +1,105 @@
+{
+  "scope": "Actual no-alloc native GGML metadata graph construction and local strict metadata matcher. No actual model graph/load, tensor data, value execution or GPU. CPU authoritative fallback.",
+  "repository_head": "454998e36cbb6007e103a09099fdaaf25ff7e830",
+  "llama_source_commit": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "source_identities": {
+    "src/models/qwen4exp.cpp": {
+      "git_blob": "84717464354d07f60cc9ad7c28c3412a7d079a5e",
+      "raw_win_sha256": "37fbfd576a6e038b7547f6fa2992744206a8229a77806ce068c60e09f34ba013"
+    },
+    "src/llama-graph.cpp": {
+      "git_blob": "164a40803869ac58d0afe19456b2ab0ff30d6a20",
+      "raw_win_sha256": "0b80e45076e3a94561bf69f8b4557d32a181eae2529405c82cccfc422b94dcb7"
+    },
+    "ggml/src/ggml.c": {
+      "git_blob": "9ff564a2c5e14c463d139f6b855a6cb6aebe2f6d",
+      "raw_win_sha256": "1c1fe539de48fc402f09d9e4d97b97bbce8073b1c0197c29a6a068acd16510ec"
+    },
+    "ggml/include/ggml.h": {
+      "git_blob": "9a824d401094a91ae1ba8139482dea456e9541c2",
+      "raw_win_sha256": "737189668e25339b71ae31d81be1c02c10ea59ee17905ed5bccf9fba7599706d"
+    },
+    "src/llama-arch.cpp": {
+      "git_blob": "ec970be6d659cf991c02c78799ecd60e7ed65687",
+      "raw_win_sha256": "226c6fff7d2fe9c38ab570adda944b80f5bd1376c2e937291a5993637f1eb6d4"
+    }
+  },
+  "native_ggml_base_dll_sha256": "2f675a75bc2e32b5722c7f260e591446eaccdc3a8d934890ecacabd7c7c3374e",
+  "native_ggml_base_importlib_sha256": "76aa72e4603936bdff418641d1ee21ff203fdc1aaddd44bba6a81edaeefcbf98",
+  "previous_actual_layer38": {
+    "trial-cpu": {
+      "receipt_sha256": "1f641f95fb48b1ec611f26ad297ebce30da6d379f9b66875809412ee2d7836da",
+      "layer38_rows": 31,
+      "executed_reported_nodes": 12,
+      "quant_types": [
+        14,
+        14,
+        8
+      ],
+      "route_count": 8
+    },
+    "trial-gpu": {
+      "receipt_sha256": "7183a119f967dade385a40202ec25aad97490939846af6d17ccae286937be004",
+      "layer38_rows": 31,
+      "executed_reported_nodes": 12,
+      "quant_types": [
+        14,
+        14,
+        8
+      ],
+      "route_count": 8
+    }
+  },
+  "ordered_route_groups_match": true,
+  "prior_graph_stage_types_recorded": false,
+  "native_result": {
+    "checks": [
+      "no tensor data or native model/backend",
+      "exact constructed BF16 chain metadata only",
+      "host F32 dots retain F32 GLU despite restored BF16 compute context",
+      "equal-shaped different router IDs refused",
+      "malformed bank expert stride refused",
+      "wrong route count refused",
+      "mistaken dense top-k stride refused",
+      "gate/up reversal refused",
+      "same-shape unrelated router weight refused",
+      "weights from wrong route provenance refused",
+      "reordered/duplicated addition refused",
+      "wrong weighted view offset refused",
+      "shared expert addition is outside routed fusion",
+      "unhandled extra weight scale refused",
+      "restored original metadata can be matched again; still no execution admission"
+    ],
+    "passed": 15,
+    "total": 15,
+    "graph_nodes": 33,
+    "context_metadata_bytes": 38896,
+    "allocated_tensor_data": false,
+    "topk_strides": [
+      4,
+      1024
+    ],
+    "weighted_view_row_stride": 32768,
+    "bf16_stage_types": [
+      "bf16",
+      "bf16",
+      "bf16",
+      "bf16",
+      "bf16",
+      "bf16"
+    ],
+    "host_type_decision_mirror": [
+      "f32",
+      "f32",
+      "f32",
+      "f32",
+      "f32",
+      "f32"
+    ],
+    "metadata_candidate_result": "metadata-match-only",
+    "host_candidate_result": "unsupported-stage-type",
+    "native_log_sha256": "a01ea20dc88a175226784d8f36a0c74d6f414566e25ed5371d4f264091edff3d",
+    "witness_exe_sha256": "470a9e296c1073fe756de9705b5052a02ac81f20e67ef57f8ccfa491c74c794c"
+  },
+  "admission": "HOLD actual graph replacement; retain current CPU and per-op independent oracle/selected bytes. Existing #6 native backing mutability remains unresolved."
+}

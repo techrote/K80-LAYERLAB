@@ -1,0 +1,259 @@
+{
+  "base": "85f9d4673e40215a82b31a7d720731e1a470576f",
+  "companion_head": "3229def04af1a79eb8b4f4a3c34db8d9a191fdf0",
+  "source": "2dfe4b4aae1dbb0a23d72d780fe470e8ea7968ee",
+  "original_backend_blob": "2e7e0ed7fa1693d53bedcc05b08843181b8454ee",
+  "original_backend": {
+    "sha256": "acd831f8039c0afd238fef2a07ac48fac86693336a208a75632a0c34c616fe08",
+    "bytes": 130124
+  },
+  "candidate_hashes": {
+    "ggml-backend.cpp": {
+      "sha256": "035364cba9456829bcdefa73cdb48e6a858c1a269e5453e35a1756fc49b7c06f",
+      "bytes": 130711
+    },
+    "k80-sched-slot38.hpp": {
+      "sha256": "db1e93f54a6b08832d0ed7ea30e93778cd4d2183a58f9f49bf65b2c66ee319d2",
+      "bytes": 7601
+    },
+    "scheduler-slot38-0341.patch": {
+      "sha256": "de48b3168a970d0a8a744900e73bbe93397b8c50bb1574991552d10a5451ebd4",
+      "bytes": 8915
+    },
+    "ggml-backend.cpp.obj": {
+      "sha256": "2cac3312e16d696fac2f30e46303c0c5620654ae0145b6f4d09a76ef803da913",
+      "bytes": 1171966
+    },
+    "run/ggml-base.dll": {
+      "sha256": "62a77f40c94a1d54da53eb25c8d46ea18a4aaa419e065704621c87ac20687996",
+      "bytes": 743424
+    },
+    "build.cmd": {
+      "sha256": "036d35a932da46203579a7859290d69de6bb863965ee5a13d7504165dc6707ef",
+      "bytes": 1193
+    },
+    "analyze.py": {
+      "sha256": "2a354b5fd93f7f90e69d98474f133c04e37ed913690c10a02a919165b348953b",
+      "bytes": 3914
+    },
+    "native-filtered.log": {
+      "sha256": "cb5e35a967ba8a20d5ba37146b4d6481900d03885a2a3aba2477a0a42fd70628",
+      "bytes": 21754
+    },
+    "trace.out": {
+      "sha256": "06c2fad5d1dbefc70a1999704f14b92e164b8d6905d948770720747694560fd2",
+      "bytes": 292
+    },
+    "trace.err": {
+      "sha256": "f903aca07942bdd8e8f67e2d555ef003ca9b0dbc3d7ea4917b348e13dd183a79",
+      "bytes": 354503
+    }
+  },
+  "reused_objects": {
+    "ggml-alloc.c.obj": {
+      "sha256": "e4954bf70ba81d8fac856cbb0b98d847c5764abf51ec09617efe97421afa2492",
+      "bytes": 63168
+    },
+    "ggml-backend-meta.cpp.obj": {
+      "sha256": "73004c29f8b201e18329d8cba4bbe80b24fbd66631bc224c16dca2a30c5cc5e8",
+      "bytes": 1417639
+    },
+    "ggml-opt.cpp.obj": {
+      "sha256": "01482a67c42f94fefe1193b7fa405a3f143e19e2000a62baf776615e20c7a912",
+      "bytes": 276304
+    },
+    "ggml-quants.c.obj": {
+      "sha256": "35f54b469d98d8f359074ac8a96eeade1ab67cc3e59a74b5ed59918158850a3a",
+      "bytes": 453813
+    },
+    "ggml-threading.cpp.obj": {
+      "sha256": "79992a5f146fa4466f5240a840e3cb90f7aba54ec84783d72f9d5860dc126184",
+      "bytes": 3413
+    },
+    "ggml.c.obj": {
+      "sha256": "665093de5bde3a41393d412b25dabf97ea136a4d9c8a4c8175a7f6c0dc871c0f",
+      "bytes": 555356
+    },
+    "ggml.cpp.obj": {
+      "sha256": "ed84cdfd80c98f67c8057f4105b54703774d7d075b49986a6b17f6612827d207",
+      "bytes": 4679
+    },
+    "gguf.cpp.obj": {
+      "sha256": "7ec85f6c7d36842e02525bcb1fe2f5908114a6be3595d06bab2d4a2f156bf72e",
+      "bytes": 1584874
+    }
+  },
+  "reused_runtime": {
+    "llama.dll": {
+      "sha256": "6bc96bd8a7b6dd4d70c520e300cff76b1174f891573b50ed35f3da7e123a88f1",
+      "bytes": 3919872
+    },
+    "ggml.dll": {
+      "sha256": "6d4fe749ce34c9bb1964e0992726cf08da933cd217d38544c90ce02a14911a35",
+      "bytes": 60416
+    },
+    "ggml-cpu.dll": {
+      "sha256": "f69abc30fc65f9d0bf58b6af7760833a3990d37eac6550f0fa3ec0c0e734f18a",
+      "bytes": 806400
+    },
+    "cpu-witness.exe": {
+      "sha256": "133075e6a51e5639862021504200a02d633b5f56ab11abdd871e69c18d948c9c",
+      "bytes": 16384
+    }
+  },
+  "compile_link_exit": 0,
+  "independent_apply_byte_identical": true,
+  "native_exit": 0,
+  "matched_previous_output_sha256": "06c2fad5d1dbefc70a1999704f14b92e164b8d6905d948770720747694560fd2",
+  "actual": {
+    "allocation": {
+      "graph_nodes": "5419",
+      "first": "5221",
+      "last": "5240",
+      "labels": "26",
+      "edges": "45",
+      "splits": "1",
+      "inputs": "0",
+      "current_slot": "0",
+      "next_slot": "0",
+      "n_copies": "1",
+      "direct": "45",
+      "mapped": "0",
+      "unknown": "0",
+      "immutable_owner": "UNKNOWN",
+      "publish_allowed": "0"
+    },
+    "post": {
+      "seq": "1",
+      "paired": "1",
+      "reason": "paired_metadata_only",
+      "n_copies": "1",
+      "changed": "0",
+      "new_edges": "0",
+      "changed_metadata": "0",
+      "authoritative_copy_slot_unknown": "1",
+      "publish_allowed": "0"
+    },
+    "same_snapshot_edge_keys": 45,
+    "weight_edges": [
+      {
+        "node": "5221",
+        "slot": "0",
+        "label": "20",
+        "consumer_split": "0",
+        "consumer_backend": "0",
+        "source_backend": "0",
+        "kind": "DIRECT_REFERENCE",
+        "copy_split": "-1",
+        "copy_input": "-1",
+        "copy_required": "-1",
+        "copy_split_local": "-1",
+        "host": "1",
+        "usage": "1",
+        "same_buffer_at_allocation": "1",
+        "immutable_owner": "UNKNOWN"
+      },
+      {
+        "node": "5222",
+        "slot": "0",
+        "label": "23",
+        "consumer_split": "0",
+        "consumer_backend": "0",
+        "source_backend": "0",
+        "kind": "DIRECT_REFERENCE",
+        "copy_split": "-1",
+        "copy_input": "-1",
+        "copy_required": "-1",
+        "copy_split_local": "-1",
+        "host": "1",
+        "usage": "1",
+        "same_buffer_at_allocation": "1",
+        "immutable_owner": "UNKNOWN"
+      },
+      {
+        "node": "5224",
+        "slot": "0",
+        "label": "24",
+        "consumer_split": "0",
+        "consumer_backend": "0",
+        "source_backend": "0",
+        "kind": "DIRECT_REFERENCE",
+        "copy_split": "-1",
+        "copy_input": "-1",
+        "copy_required": "-1",
+        "copy_split_local": "-1",
+        "host": "1",
+        "usage": "1",
+        "same_buffer_at_allocation": "1",
+        "immutable_owner": "UNKNOWN"
+      }
+    ],
+    "compute_buffer_edges": 42,
+    "router_consumers": [
+      [
+        5214,
+        1,
+        22
+      ],
+      [
+        5221,
+        2,
+        22
+      ],
+      [
+        5222,
+        2,
+        22
+      ],
+      [
+        5224,
+        2,
+        22
+      ]
+    ],
+    "final_consumer": [
+      [
+        5248,
+        0,
+        19
+      ]
+    ],
+    "matched_previous_output": [
+      "step=0 tokens=5 position=0 next_id=11751 vocab=248320 finite=248320 logits_fnv64=8b550c084c5c5be0",
+      "step=1 tokens=1 position=5 next_id=13 vocab=248320 finite=248320 logits_fnv64=55db6852a352a408",
+      "step=2 tokens=1 position=6 next_id=561 vocab=248320 finite=248320 logits_fnv64=2459187f3a1bd756"
+    ],
+    "actual_copy_mapping_exercised": false,
+    "allocation_slot": 0,
+    "authoritative_copy_destination": null,
+    "immutable_owner": "UNKNOWN",
+    "publish_allowed": false
+  },
+  "parser_negative_controls": {
+    "owner_falsely_asserted": {
+      "exit": 1,
+      "rejected": true
+    },
+    "invented_copy": {
+      "exit": 1,
+      "rejected": true
+    },
+    "wrong_slot": {
+      "exit": 1,
+      "rejected": true
+    },
+    "missing_edge": {
+      "exit": 1,
+      "rejected": true
+    },
+    "phase_order": {
+      "exit": 1,
+      "rejected": true
+    }
+  },
+  "model_changed": false,
+  "gpu": false,
+  "performance_claim": false,
+  "immutable_owner": "UNKNOWN",
+  "publish_allowed": false
+}

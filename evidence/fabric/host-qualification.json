@@ -1,0 +1,146 @@
+{
+  "exact_source_commit": "e9494eed537823f9c3fb7dbf0d6dbb37923464e5",
+  "tests": [
+    "topology 1 native",
+    "topology 1 x1",
+    "topology 1 shared",
+    "topology 1 mixed",
+    "topology 2 native",
+    "topology 2 x1",
+    "topology 2 shared",
+    "topology 2 mixed",
+    "topology 4 native",
+    "topology 4 x1",
+    "topology 4 shared",
+    "topology 4 mixed",
+    "topology 6 native",
+    "topology 6 x1",
+    "topology 6 shared",
+    "topology 6 mixed",
+    "ordinal not board mapping",
+    "cycle refused",
+    "duplicate refused",
+    "peer inconsistency refused",
+    "missing link refused",
+    "staged two legs",
+    "directional verified peer",
+    "unknown throughput",
+    "valid plan equal-layer",
+    "valid plan byte-balanced",
+    "valid plan compute-aware",
+    "valid plan link-aware",
+    "aggregate fit is not partition fit",
+    "host exhaustion",
+    "unknown memory blocks",
+    "tampered plan",
+    "missing metadata",
+    "exhaustive small optimum",
+    "six groups board transitions",
+    "scheduler dependencies and resources",
+    "simulation bound",
+    "trace staged exact",
+    "partial trace inconclusive",
+    "weight copy falsifies",
+    "proxy does not prove resident",
+    "synthetic launch refused",
+    "SHA-256 known vector",
+    "context changes plan identity",
+    "individual tensor limit",
+    "concurrency cache cap",
+    "empty unbound trace inconclusive",
+    "no decoded tokens inconclusive",
+    "trace identity refusal",
+    "positive zero-copy synthetic witness",
+    "matched three-way model comparison",
+    "independent exhaustive equal-layer",
+    "independent exhaustive byte-balanced",
+    "independent exhaustive compute-aware",
+    "independent exhaustive link-aware",
+    "separate stage windows",
+    "load bytes match GPU weights"
+  ],
+  "execution_scope": "V8 CPU host; exact retrieved function bodies evaluated after replacing ESM export declaration with return; no Node module loader/CLI execution",
+  "elapsed_ms": 1131,
+  "topology_schema_rows": 16,
+  "placement_schema_rows": 64,
+  "validator_scope": "Implemented schema keyword subset used by v1; not a general JSON Schema implementation",
+  "fit": 16,
+  "plan_id": "fabric-v1-daef0ec0100749e8658222c88ac1416b752a539ba716030bcbbea7152ad42bfd",
+  "source_and_artifact_hashes": {
+    "fabric/lab.mjs": {
+      "git_blob": "2a669df39e91d1e0dced05f98afaa81735eab903",
+      "sha256": "298b51c4b60814b75cb7c3c5b94479ca490102226831bc1c7a958ae2aadab7aa"
+    },
+    "fabric/cli.mjs": {
+      "git_blob": "bc43cf0737c70b4f8bed315da3199f4846611c69",
+      "sha256": "d10cb83aab42bb464e17c9ae4c775bb2d9bb75b831ca748af62be374ed435d87"
+    },
+    "fabric/fixtures/placement-6-shared.json": {
+      "git_blob": "8e409641590cb7f84776f10ada1e3d20893c478e",
+      "sha256": "a8ed800d80212bd5aa03889894cdcb894a6f28f568fa354a7f127d7ad2cfb160"
+    },
+    "fabric/fixtures/6-shared.json": {
+      "git_blob": "b5ac49abfefba021da73c88775549ff50305734e",
+      "sha256": "cb577afeb3cd3491bdb010a7e9f5b574d74fcab298217bb6929582475ea07bee"
+    },
+    "fabric/fixtures/model-40.json": {
+      "git_blob": "39a2e5dcd08c05a2dcf9cb99bd5f7112441fb0d0",
+      "sha256": "cbb7047f66aef955d2b6d279efca8bc4ee9693aefdd1b04ef9bb05ecbf5f30e1"
+    },
+    "benchmarks/pcie/copy.cu": {
+      "git_blob": "cd0d733ac2ef7213d852137001565cc92f8f3091",
+      "sha256": "5b835f4cd49d05fbbd39c94392315eef38a557f08cbbf5c4bf7e4ab9be9101a4"
+    },
+    "evidence/fabric/synthetic-matrix-v2.json": {
+      "git_blob": "90b9fb7eacdc117f308be77bfa362d82121cea7a",
+      "sha256": "1d6e2068a5b9e521948d0e09a34c5c7d5b1040a864f54edef85e5727eb0d7b92"
+    },
+    "evidence/fabric/matched-modelled-comparison.json": {
+      "git_blob": "8fbb6052d438a7399680d3fbd190d0bd2eeaaa37",
+      "sha256": "60b76a10b0ac5a50116611a633e72606e0ee3df9dc24862397006e5e62cc9dea"
+    }
+  },
+  "six_rows": [
+    {
+      "topology": "fictional-6-native",
+      "load_us": 15436874.615384616,
+      "decode_single": 35.50410919097601,
+      "decode_concurrent": 38.70141423526471
+    },
+    {
+      "topology": "fictional-6-x1",
+      "load_us": 122994566.92307693,
+      "decode_single": 35.3656426590175,
+      "decode_concurrent": 38.47562674483597
+    },
+    {
+      "topology": "fictional-6-shared",
+      "load_us": 122994566.92307693,
+      "decode_single": 35.3656426590175,
+      "decode_concurrent": 38.47562674483597
+    },
+    {
+      "topology": "fictional-6-mixed",
+      "load_us": 146462743.41663414,
+      "decode_single": 35.34940699386279,
+      "decode_concurrent": 38.449209822535984
+    }
+  ],
+  "command": "Retrieve source by exact commit using authenticated GitHub connector; evaluate function bodies in V8; runTests(), extraTests(), moreTests(), validate 16/64 generated schema rows.",
+  "exit_code": 0,
+  "dirty_state": "exact retrieved commit; no local Git checkout",
+  "toolchain": {
+    "runtime": "V8 tool isolate (version not exposed)",
+    "local_node": "v22.16.0 (not used for this run)",
+    "local_python": "3.13.5",
+    "local_gcc": "14.2.0",
+    "nvcc": "unavailable"
+  },
+  "limitations": [
+    "Actual runtime/backend trace absent",
+    "Observed topology and authenticated GGUF tensor metadata unavailable",
+    "No CUDA compilation or device access",
+    "Node CLI replay not run",
+    "Validator covers schema keywords present in shared contracts, not a general external schema validator"
+  ]
+}

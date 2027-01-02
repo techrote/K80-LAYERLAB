@@ -1,0 +1,16 @@
+{
+  "scope": "host_cpu C++14 refusal only",
+  "status": "PASS",
+  "source_commit": "e9494eed537823f9c3fb7dbf0d6dbb37923464e5",
+  "source_git_blob": "cd0d733ac2ef7213d852137001565cc92f8f3091",
+  "source_sha256": "5b835f4cd49d05fbbd39c94392315eef38a557f08cbbf5c4bf7e4ab9be9101a4",
+  "shim_sha256": "fee9f96cb807a5354321487ad172f92a9d56a898565fe460d3b67f2c9bea35d7",
+  "local_test_binary_sha256": "293e1bbe5253c92de9fe4d4b8c6444489fb1cb010fa5753fe99b9c948893f087",
+  "toolchain": "g++ (Debian 14.2.0-19) 14.2.0; Python 3.13.5",
+  "command": "g++ -x c++ -std=c++14 -Wall -Wextra -Werror -pedantic -pthread -I mock copy.cu -o refusal-only; 13 subprocess argument refusal cases",
+  "compile_exit": 0,
+  "test_exit": 0,
+  "refusal_cases": 13,
+  "actual_cuda_calls": 0,
+  "reason": "Exact source bytes compiled against abort-on-call CUDA mock declarations. No genuine CUDA headers/library, no nvcc, no native sm_37 code, no hardware access and no transfer integrity/timing witness."
+}

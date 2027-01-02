@@ -1,0 +1,43 @@
+{
+  "source_commit": "aa567f9173146fb564a72d5b8314d116c61f6f80",
+  "source_receipt_git_blob": "15839b7f874f8d758c70fcd01058dec43809a124",
+  "retained_measured_values": {
+    "per_token_selected_weight_validation_bytes": 22675456,
+    "per_token_activation_h2d_bytes": 6752,
+    "per_token_output_d2h_bytes": 98304,
+    "total_oracle_values": 1523712
+  },
+  "native_source_sha256": {
+    "src/llama-model.cpp": "10de0c96d24f62a450850b9c7e8eb5e57339d4679dc83085b2e61184dd5364dd",
+    "src/llama-model-loader.cpp": "445f5141d0ebacd596b475b0ded0ae7ba50c23bd7e3a37762266baf038ce953e",
+    "src/llama-context.h": "354565259a8106b14233bab372a4ec19b1f71a2fe0fe9b3e6b4943b6f62a12fc",
+    "src/llama-context.cpp": "36431fdafe6e5335bb76751ee2a50da3c8cd694efa3d474c5692ec87ab99e447",
+    "src/llama-mmap.cpp": "653822af8fc9c18b4319d53bcc6e8c149599b379d54478d3d8b85b38eed432f5",
+    "ggml/include/ggml.h": "737189668e25339b71ae31d81be1c02c10ea59ee17905ed5bccf9fba7599706d",
+    "ggml/src/ggml-backend.cpp": "b6708a0c29be40c619eb72b708978ce2c2a202498073186e305c23156b50dddd",
+    "run-moe-reduction-2013/k80-single.h": "deab8d44242385d178a1def9eb1d619eb4951946ffafefa721516f3c4451f7dd",
+    "run-moe-reduction-2013/ggml-cpu.c": "71354fe983647d58241db24d5c21aac215d1538ebeabae38d24ea77cfddb82dc"
+  },
+  "linked_ggml_base_sha256": "2f675a75bc2e32b5722c7f260e591446eaccdc3a8d934890ecacabd7c7c3374e",
+  "linked_import_lib_sha256": "76aa72e4603936bdff418641d1ee21ff203fdc1aaddd44bba6a81edaeefcbf98",
+  "toolchain": "MSVC 14.44.35230.0 x64",
+  "witness_source_sha256": "8d837c25ac22b389dbb293db3224379b64a75014db9ffda93fd9903c43daa5b5",
+  "native_log_sha256": "7b0895c0a5643525db075de79608113c47d1a4660255ad606e9a4e87954c27fd",
+  "actual_native_checks": [
+    "PASS ordinary weight usage tag",
+    "PASS ordinary CPU synthetic weights exact",
+    "PASS private sealed owner and independent CPU dot agree",
+    "PASS native view aliases same CPU storage",
+    "PASS ordinary view write visible to parent despite weights tag",
+    "PASS identity and weight tag unchanged through write",
+    "PASS private copy remains separate; live authoritative CPU result changed",
+    "PASS live-source mismatch refused even with sealed copy",
+    "PASS new owner rejects old ticket",
+    "PASS fresh exact source and independent dot accepted",
+    "PASS wrong result rejected",
+    "PASS equal replacement bytes do not preserve lease",
+    "PASS retirement revokes publish; ticket keeps private bytes alive",
+    "PASS non-owning CPU buffer release leaves synthetic owner storage intact"
+  ],
+  "scope": "Synthetic 64-byte host buffer only, ordinary native CPU tensor APIs, private reference owner and exact comparison; no GPU/model/prefill; no admission change"
+}

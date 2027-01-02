@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.18)
+project(k80_fabric_copy LANGUAGES CXX CUDA)
+find_package(Threads REQUIRED)
+add_executable(k80_copy copy.cu)
+set_target_properties(k80_copy PROPERTIES CUDA_ARCHITECTURES "37-real" CUDA_STANDARD 14 CUDA_STANDARD_REQUIRED YES CXX_STANDARD 14 CXX_STANDARD_REQUIRED YES)
+target_link_libraries(k80_copy PRIVATE Threads::Threads)

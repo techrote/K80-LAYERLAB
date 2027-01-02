@@ -1,0 +1,231 @@
+{
+  "architecture_evidence_head": "91e7dce007106e230ae1aeeecaca854b77b3dedd",
+  "base": "c097c76067b1d73c495f441645ec17b365c9dca2",
+  "host_tests": {
+    "fail": 0,
+    "pass": 12,
+    "sha256": "84dc22b4eedefa3f487a25e1899054361ce405862924ef1ee6624e11704bec9f"
+  },
+  "new_execution": "CPU-only Python 3.12.16; no model or GPU accessed",
+  "prior_observed_graph": {
+    "source_git_blob": "3e1ef866cfa0fbfb2a0c8d7bb64a840b3d8b5e1d",
+    "summary": {
+      "calls": 6,
+      "cold": {
+        "count": 2,
+        "max_ms": 227.612,
+        "min_ms": 45.805
+      },
+      "input_sha256": "92e9cd7bdf2b40222616c83cb3bca270764b7a31b202fe99c67a99c00596b0f4",
+      "logged_payload": {
+        "activation_h2d": 52224,
+        "result_d2h": 6240,
+        "weight_h2d": 6789120
+      },
+      "matched_scalar_rows": 1560,
+      "not_measured": [
+        "PCIe wire bytes",
+        "end-to-end model tokens/s",
+        "full-model residency",
+        "power"
+      ],
+      "operator": "blk.0.hc_attn_down_inject.weight",
+      "scope": "already-published GGML graph fixture; observed host helper clocks, not tokens",
+      "warm_mutation_upload": {
+        "count": 1,
+        "max_ms": 7.108,
+        "min_ms": 7.108
+      },
+      "warm_no_upload": {
+        "count": 3,
+        "max_ms": 1.213,
+        "min_ms": 1.096
+      }
+    }
+  },
+  "prior_observed_model": {
+    "source_git_blob": "09268732a52db3a204374b47c2ec4532120b715d",
+    "summary": {
+      "activation_payload_bytes": 26112,
+      "graph_calls": 3,
+      "input_sha256": "5faad64710883b322337fe68768396372f04b0309190cbd478401cd236975d06",
+      "matched_scalar_rows": 780,
+      "max_abs_error": 7.62939e-05,
+      "not_measured": [
+        "warm full-model speed",
+        "PQEP50",
+        "PCIe wire bytes",
+        "full-device residency"
+      ],
+      "operator": "blk.0.hc_attn_down_inject.weight",
+      "packed_weight_buffer_bytes_per_call": 2263040,
+      "prior_cpu_decode_tps": 4.91,
+      "prior_gpu_decode_tps": 2.46,
+      "result_payload_bytes": 3120,
+      "scope": "prior actual Q4_K_M one-die cold model comparison; not new execution or PQEP50",
+      "weight_upload_flag": "not logged in earlier per-call receipt; no counted transfer"
+    }
+  },
+  "synthetic": {
+    "prospective_multi_slot": {
+      "assumptions": [
+        "immutable weights per tensor identity; no mutation uploads modelled",
+        "one serialized graph call at a time; no compute/copy overlap assumed",
+        "caller declares usable memory and other allocations; backend allocator unmeasured",
+        "one packed activation and F32 result per listed graph call; token groups are caller-declared fragments, not the whole model",
+        "host validation floor counts warm reads of source bytes only; snapshot comparison may read additional bytes",
+        "PCIe wire count, prefill batching, PLE/cache transfers and end-to-end timings unknown",
+        "prospective multi-slot policy not implemented by native runtime"
+      ],
+      "coverage": "selected-projections-only; not full graph or token throughput",
+      "declared_decode_tokens": [
+        {
+          "calls": 3,
+          "planned_d2h": 3120,
+          "planned_h2d": 26112,
+          "token": 0
+        },
+        {
+          "calls": 3,
+          "planned_d2h": 3120,
+          "planned_h2d": 26112,
+          "token": 1
+        }
+      ],
+      "device": {
+        "headroom_bytes": 1469596144,
+        "max_individual_allocation_ok": true,
+        "nominal_bytes": 12884901888,
+        "other_resident_bytes": 9663676416,
+        "packed_io_bytes": 9744,
+        "required_bytes": 10341563920,
+        "reserve_bytes": 536870912,
+        "resident_weight_bytes": 6789120,
+        "usable_bytes": 11811160064,
+        "workspace_bytes": 134217728
+      },
+      "host": {
+        "budget_bytes": 103079215104,
+        "cpu_model_bytes": 21474836480,
+        "other_bytes": 4294967296,
+        "packed_io_bytes": 9744,
+        "ple_bytes": 12884901888,
+        "projection_snapshot_bytes": 6789120,
+        "required_bytes": 38661504528
+      },
+      "input_sha256": "a92b7d274f5225d463131e4bc88007237c534ac39db7fd8c72f9f3a736a1c80e",
+      "other_operators_unqualified": [
+        "blk.1.hc_attn_down_inject.weight",
+        "blk.2.hc_attn_down_inject.weight"
+      ],
+      "policy": "prospective-multi-slot",
+      "prior_native_operator": "blk.0.hc_attn_down_inject.weight",
+      "runtime_argv": null,
+      "scope": "synthetic",
+      "selected_operator_count": 3,
+      "status": "FIT_ESTIMATE",
+      "traffic_model": {
+        "decode": {
+          "calls": 6,
+          "packed_activation_h2d": 52224,
+          "planned_d2h": 6240,
+          "planned_h2d": 52224,
+          "result_d2h": 6240,
+          "warm_host_weight_validation_floor_bytes": 13578240,
+          "weight_upload_bytes": 0,
+          "weight_uploads": 0
+        },
+        "prefill": {
+          "calls": 3,
+          "packed_activation_h2d": 26112,
+          "planned_d2h": 3120,
+          "planned_h2d": 6815232,
+          "result_d2h": 3120,
+          "warm_host_weight_validation_floor_bytes": 0,
+          "weight_upload_bytes": 6789120,
+          "weight_uploads": 3
+        }
+      }
+    },
+    "single_slot": {
+      "assumptions": [
+        "immutable weights per tensor identity; no mutation uploads modelled",
+        "one serialized graph call at a time; no compute/copy overlap assumed",
+        "caller declares usable memory and other allocations; backend allocator unmeasured",
+        "one packed activation and F32 result per listed graph call; token groups are caller-declared fragments, not the whole model",
+        "host validation floor counts warm reads of source bytes only; snapshot comparison may read additional bytes",
+        "PCIe wire count, prefill batching, PLE/cache transfers and end-to-end timings unknown",
+        "prospective multi-slot policy not implemented by native runtime"
+      ],
+      "coverage": "selected-projections-only; not full graph or token throughput",
+      "declared_decode_tokens": [
+        {
+          "calls": 3,
+          "planned_d2h": 3120,
+          "planned_h2d": 6815232,
+          "token": 0
+        },
+        {
+          "calls": 3,
+          "planned_d2h": 3120,
+          "planned_h2d": 6815232,
+          "token": 1
+        }
+      ],
+      "device": {
+        "headroom_bytes": 1474122224,
+        "max_individual_allocation_ok": true,
+        "nominal_bytes": 12884901888,
+        "other_resident_bytes": 9663676416,
+        "packed_io_bytes": 9744,
+        "required_bytes": 10337037840,
+        "reserve_bytes": 536870912,
+        "resident_weight_bytes": 2263040,
+        "usable_bytes": 11811160064,
+        "workspace_bytes": 134217728
+      },
+      "host": {
+        "budget_bytes": 103079215104,
+        "cpu_model_bytes": 21474836480,
+        "other_bytes": 4294967296,
+        "packed_io_bytes": 9744,
+        "ple_bytes": 12884901888,
+        "projection_snapshot_bytes": 2263040,
+        "required_bytes": 38656978448
+      },
+      "input_sha256": "a92b7d274f5225d463131e4bc88007237c534ac39db7fd8c72f9f3a736a1c80e",
+      "other_operators_unqualified": [
+        "blk.1.hc_attn_down_inject.weight",
+        "blk.2.hc_attn_down_inject.weight"
+      ],
+      "policy": "single-slot",
+      "prior_native_operator": "blk.0.hc_attn_down_inject.weight",
+      "runtime_argv": null,
+      "scope": "synthetic",
+      "selected_operator_count": 3,
+      "status": "FIT_ESTIMATE",
+      "traffic_model": {
+        "decode": {
+          "calls": 6,
+          "packed_activation_h2d": 52224,
+          "planned_d2h": 6240,
+          "planned_h2d": 13630464,
+          "result_d2h": 6240,
+          "warm_host_weight_validation_floor_bytes": 0,
+          "weight_upload_bytes": 13578240,
+          "weight_uploads": 6
+        },
+        "prefill": {
+          "calls": 3,
+          "packed_activation_h2d": 26112,
+          "planned_d2h": 3120,
+          "planned_h2d": 6815232,
+          "result_d2h": 3120,
+          "warm_host_weight_validation_floor_bytes": 0,
+          "weight_upload_bytes": 6789120,
+          "weight_uploads": 3
+        }
+      }
+    }
+  }
+}

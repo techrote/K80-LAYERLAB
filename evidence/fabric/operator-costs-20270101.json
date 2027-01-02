@@ -1,0 +1,603 @@
+{
+  "schema": 1,
+  "source_pins": {
+    "hc": {
+      "ref": "b4ad2517d58d6eca7bc44a3d66ecc14e1ad2ea44",
+      "blob": "1cafed1a986942e3da6555f043ea1de2a623beaf"
+    },
+    "qkv": {
+      "ref": "a38a69b69e0b7cbdf725b809c424c4a9d4396222",
+      "blob": "8a9c34e1efaaf0e415e51fe742d892e2d20ce3a4"
+    },
+    "packed_candidate": {
+      "ref": "905ade9a35f5252553335ac390bebec4850be2c0",
+      "blob": "1d1fd64285d53b50d5e95b06f6b6ed2aa80fab12"
+    }
+  },
+  "scope": "observed phase accounting; no new hardware timing",
+  "hc": {
+    "payload_bytes": {
+      "weights": 2263040,
+      "activation": 8704,
+      "result": 1040
+    },
+    "runs": {
+      "cpu": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 202.05,
+          "tokens_per_second": 4.95
+        },
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "weight_upload_payload_bytes": 0,
+        "activation_h2d_payload_bytes": 0,
+        "result_d2h_payload_bytes": 0,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      },
+      "gpu-cold": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 243.81,
+          "tokens_per_second": 4.1
+        },
+        "calls": 11,
+        "warm_hits": 0,
+        "row_checks": 2860,
+        "weight_upload_payload_bytes": 24893440,
+        "activation_h2d_payload_bytes": 95744,
+        "result_d2h_payload_bytes": 11440,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      },
+      "gpu-warm": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 183.32,
+          "tokens_per_second": 5.46
+        },
+        "calls": 11,
+        "warm_hits": 10,
+        "row_checks": 2860,
+        "weight_upload_payload_bytes": 2263040,
+        "activation_h2d_payload_bytes": 95744,
+        "result_d2h_payload_bytes": 11440,
+        "warm_weight_source_validation_read_floor_bytes": 22630400
+      },
+      "cpu-repeat": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 186.96,
+          "tokens_per_second": 5.35
+        },
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "weight_upload_payload_bytes": 0,
+        "activation_h2d_payload_bytes": 0,
+        "result_d2h_payload_bytes": 0,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      },
+      "long-cpu": {
+        "decode": {
+          "runs": 31,
+          "ms_per_token": 173.51,
+          "tokens_per_second": 5.76
+        },
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "weight_upload_payload_bytes": 0,
+        "activation_h2d_payload_bytes": 0,
+        "result_d2h_payload_bytes": 0,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      },
+      "long-gpu-warm": {
+        "decode": {
+          "runs": 31,
+          "ms_per_token": 157.9,
+          "tokens_per_second": 6.33
+        },
+        "calls": 31,
+        "warm_hits": 30,
+        "row_checks": 8060,
+        "weight_upload_payload_bytes": 2263040,
+        "activation_h2d_payload_bytes": 269824,
+        "result_d2h_payload_bytes": 32240,
+        "warm_weight_source_validation_read_floor_bytes": 67891200
+      },
+      "reverse-gpu-warm": {
+        "decode": {
+          "runs": 31,
+          "ms_per_token": 160.24,
+          "tokens_per_second": 6.24
+        },
+        "calls": 31,
+        "warm_hits": 30,
+        "row_checks": 8060,
+        "weight_upload_payload_bytes": 2263040,
+        "activation_h2d_payload_bytes": 269824,
+        "result_d2h_payload_bytes": 32240,
+        "warm_weight_source_validation_read_floor_bytes": 67891200
+      },
+      "reverse-cpu": {
+        "decode": {
+          "runs": 31,
+          "ms_per_token": 175.58,
+          "tokens_per_second": 5.7
+        },
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "weight_upload_payload_bytes": 0,
+        "activation_h2d_payload_bytes": 0,
+        "result_d2h_payload_bytes": 0,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      }
+    },
+    "cold_or_upload": {
+      "context_ms": {
+        "n": 14,
+        "min": 33.149,
+        "mean": 78.518357,
+        "max": 204.265
+      },
+      "alloc_ms": {
+        "n": 14,
+        "min": 0.443,
+        "mean": 0.4635,
+        "max": 0.483
+      },
+      "weight_validate_copy_ms": {
+        "n": 14,
+        "min": 3.739,
+        "mean": 3.864714,
+        "max": 4.127
+      },
+      "activation_copy_ms": {
+        "n": 14,
+        "min": 2.328,
+        "mean": 2.570286,
+        "max": 2.727
+      },
+      "launch_ms": {
+        "n": 14,
+        "min": 0.01,
+        "mean": 0.018429,
+        "max": 0.041
+      },
+      "sync_ms": {
+        "n": 14,
+        "min": 0.652,
+        "mean": 0.669929,
+        "max": 0.693
+      },
+      "output_copy_ms": {
+        "n": 14,
+        "min": 0.023,
+        "mean": 0.024929,
+        "max": 0.029
+      },
+      "total_ms": {
+        "n": 14,
+        "min": 40.73,
+        "mean": 86.131929,
+        "max": 211.918
+      },
+      "oracle_ms": {
+        "n": 14,
+        "min": 0.185,
+        "mean": 0.198143,
+        "max": 0.217
+      },
+      "helper_plus_oracle_ms": {
+        "n": 14,
+        "min": 40.919,
+        "mean": 86.330071,
+        "max": 212.11
+      },
+      "note": "Weight phase includes validation + upload on cold/upload rows; on warm no-upload rows this is host snapshot validation (not PCIe). Sync is host elapsed wait/device execution, not isolated kernel time."
+    },
+    "warm_no_upload": {
+      "context_ms": {
+        "n": 70,
+        "min": 0.015,
+        "mean": 0.016571,
+        "max": 0.021
+      },
+      "alloc_ms": {
+        "n": 70,
+        "min": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "weight_validate_copy_ms": {
+        "n": 70,
+        "min": 0.361,
+        "mean": 0.371143,
+        "max": 0.462
+      },
+      "activation_copy_ms": {
+        "n": 70,
+        "min": 0.028,
+        "mean": 0.030029,
+        "max": 0.038
+      },
+      "launch_ms": {
+        "n": 70,
+        "min": 0.013,
+        "mean": 0.0138,
+        "max": 0.016
+      },
+      "sync_ms": {
+        "n": 70,
+        "min": 0.659,
+        "mean": 0.676014,
+        "max": 0.693
+      },
+      "output_copy_ms": {
+        "n": 70,
+        "min": 0.02,
+        "mean": 0.021571,
+        "max": 0.028
+      },
+      "total_ms": {
+        "n": 70,
+        "min": 1.105,
+        "mean": 1.129929,
+        "max": 1.224
+      },
+      "oracle_ms": {
+        "n": 70,
+        "min": 0.169,
+        "mean": 0.181957,
+        "max": 0.281
+      },
+      "helper_plus_oracle_ms": {
+        "n": 70,
+        "min": 1.277,
+        "mean": 1.311886,
+        "max": 1.403
+      },
+      "note": "Weight phase includes validation + upload on cold/upload rows; on warm no-upload rows this is host snapshot validation (not PCIe). Sync is host elapsed wait/device execution, not isolated kernel time."
+    },
+    "matched_decode": {
+      "short_cold": {
+        "cpu": {
+          "runs": 11,
+          "ms_per_token": 202.05,
+          "tokens_per_second": 4.95
+        },
+        "gpu": {
+          "runs": 11,
+          "ms_per_token": 243.81,
+          "tokens_per_second": 4.1
+        },
+        "relative_tps_pct": -17.172
+      },
+      "short_warm": {
+        "cpu": {
+          "runs": 11,
+          "ms_per_token": 186.96,
+          "tokens_per_second": 5.35
+        },
+        "gpu": {
+          "runs": 11,
+          "ms_per_token": 183.32,
+          "tokens_per_second": 5.46
+        },
+        "relative_tps_pct": 2.056
+      },
+      "long_forward": {
+        "cpu": {
+          "runs": 31,
+          "ms_per_token": 173.51,
+          "tokens_per_second": 5.76
+        },
+        "gpu": {
+          "runs": 31,
+          "ms_per_token": 157.9,
+          "tokens_per_second": 6.33
+        },
+        "relative_tps_pct": 9.896
+      },
+      "long_reverse": {
+        "cpu": {
+          "runs": 31,
+          "ms_per_token": 175.58,
+          "tokens_per_second": 5.7
+        },
+        "gpu": {
+          "runs": 31,
+          "ms_per_token": 160.24,
+          "tokens_per_second": 6.24
+        },
+        "relative_tps_pct": 9.474
+      }
+    },
+    "long_mean_tps": {
+      "cpu": 5.73,
+      "gpu": 6.285,
+      "observed_delta_pct": 9.686,
+      "causal_attribution": false
+    },
+    "operator_break_even": {
+      "cpu_direct_ms": null,
+      "status": "needs matched direct CPU HC profiling; helper plus oracle is a measured lower bound on checked operator elapsed, not a causal speedup"
+    }
+  },
+  "qkv": {
+    "payload_bytes": {
+      "weights": 26738688,
+      "activation": 2176,
+      "result": 49152
+    },
+    "runs": {
+      "cpu": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 199.12,
+          "tokens_per_second": 5.02
+        },
+        "calls": 0,
+        "warm_hits": 0,
+        "row_checks": 0,
+        "weight_upload_payload_bytes": 0,
+        "activation_h2d_payload_bytes": 0,
+        "result_d2h_payload_bytes": 0,
+        "warm_weight_source_validation_read_floor_bytes": 0
+      },
+      "gpu-warm": {
+        "decode": {
+          "runs": 11,
+          "ms_per_token": 222.44,
+          "tokens_per_second": 4.5
+        },
+        "calls": 11,
+        "warm_hits": 10,
+        "row_checks": 135168,
+        "weight_upload_payload_bytes": 26738688,
+        "activation_h2d_payload_bytes": 23936,
+        "result_d2h_payload_bytes": 540672,
+        "warm_weight_source_validation_read_floor_bytes": 267386880
+      }
+    },
+    "cold_or_upload": {
+      "context_ms": {
+        "n": 1,
+        "min": 187.263,
+        "mean": 187.263,
+        "max": 187.263
+      },
+      "alloc_ms": {
+        "n": 1,
+        "min": 0.522,
+        "mean": 0.522,
+        "max": 0.522
+      },
+      "weight_validate_copy_ms": {
+        "n": 1,
+        "min": 80.706,
+        "mean": 80.706,
+        "max": 80.706
+      },
+      "activation_copy_ms": {
+        "n": 1,
+        "min": 0.017,
+        "mean": 0.017,
+        "max": 0.017
+      },
+      "launch_ms": {
+        "n": 1,
+        "min": 0.047,
+        "mean": 0.047,
+        "max": 0.047
+      },
+      "sync_ms": {
+        "n": 1,
+        "min": 7.433,
+        "mean": 7.433,
+        "max": 7.433
+      },
+      "output_copy_ms": {
+        "n": 1,
+        "min": 0.148,
+        "mean": 0.148,
+        "max": 0.148
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 276.14,
+        "mean": 276.14,
+        "max": 276.14
+      },
+      "oracle_ms": {
+        "n": 1,
+        "min": 0.483,
+        "mean": 0.483,
+        "max": 0.483
+      },
+      "helper_plus_oracle_ms": {
+        "n": 1,
+        "min": 276.623,
+        "mean": 276.623,
+        "max": 276.623
+      },
+      "note": "Weight phase includes validation + upload on cold/upload rows; on warm no-upload rows this is host snapshot validation (not PCIe). Sync is host elapsed wait/device execution, not isolated kernel time."
+    },
+    "warm_no_upload": {
+      "context_ms": {
+        "n": 10,
+        "min": 0.016,
+        "mean": 0.0165,
+        "max": 0.018
+      },
+      "alloc_ms": {
+        "n": 10,
+        "min": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "weight_validate_copy_ms": {
+        "n": 10,
+        "min": 4.351,
+        "mean": 4.4176,
+        "max": 4.65
+      },
+      "activation_copy_ms": {
+        "n": 10,
+        "min": 0.029,
+        "mean": 0.0306,
+        "max": 0.037
+      },
+      "launch_ms": {
+        "n": 10,
+        "min": 0.013,
+        "mean": 0.014,
+        "max": 0.015
+      },
+      "sync_ms": {
+        "n": 10,
+        "min": 7.424,
+        "mean": 7.4278,
+        "max": 7.436
+      },
+      "output_copy_ms": {
+        "n": 10,
+        "min": 0.142,
+        "mean": 0.1447,
+        "max": 0.148
+      },
+      "total_ms": {
+        "n": 10,
+        "min": 11.981,
+        "mean": 12.0519,
+        "max": 12.289
+      },
+      "oracle_ms": {
+        "n": 10,
+        "min": 0.497,
+        "mean": 0.5188,
+        "max": 0.53
+      },
+      "helper_plus_oracle_ms": {
+        "n": 10,
+        "min": 12.502,
+        "mean": 12.5707,
+        "max": 12.819
+      },
+      "note": "Weight phase includes validation + upload on cold/upload rows; on warm no-upload rows this is host snapshot validation (not PCIe). Sync is host elapsed wait/device execution, not isolated kernel time."
+    },
+    "matched_decode": {
+      "cpu": {
+        "runs": 11,
+        "ms_per_token": 199.12,
+        "tokens_per_second": 5.02
+      },
+      "gpu": {
+        "runs": 11,
+        "ms_per_token": 222.44,
+        "tokens_per_second": 4.5
+      },
+      "relative_tps_pct": -10.359
+    },
+    "direct_operator": {
+      "cpu_ms": {
+        "n": 11,
+        "min": 0.739,
+        "mean": 0.765636,
+        "max": 0.817
+      },
+      "gpu_warm_checked_ms": {
+        "n": 10,
+        "min": 12.619,
+        "mean": 12.7043,
+        "max": 12.913
+      },
+      "gpu_cold_checked_ms": {
+        "n": 1,
+        "min": 276.749,
+        "mean": 276.749,
+        "max": 276.749
+      },
+      "enclosing_profile_residual_ms": {
+        "n": 10,
+        "min": 0.094,
+        "mean": 0.1336,
+        "max": 0.201
+      },
+      "snapshot_plus_oracle_ms": {
+        "n": 10,
+        "min": 4.873,
+        "mean": 4.9364,
+        "max": 5.18
+      },
+      "kernel_only_zero_sync_floor_ms": {
+        "n": 10,
+        "min": 5.195,
+        "mean": 5.2765,
+        "max": 5.484
+      },
+      "optimistic_cpu_max_sync_budget_ms": {
+        "n": 10,
+        "min": -4.667,
+        "mean": -4.4595,
+        "max": -4.378
+      },
+      "strict_cpu_min_sync_budget_ms": {
+        "n": 10,
+        "min": -4.745,
+        "mean": -4.5375,
+        "max": -4.456
+      },
+      "joint_snapshot_and_sync_headroom_ms": {
+        "n": 10,
+        "min": -0.118,
+        "mean": -0.0419,
+        "max": 0.002
+      },
+      "kernel_only_can_break_even": false,
+      "note": "Subtractions are counterfactual arithmetic on sequential measured enclosing profiles, not forecasts or approvals to omit validation. Zero sync is deliberately optimistic; it removes the whole host sync wait, not merely kernel instructions. Joint headroom is a maximum combined budget for a new legal snapshot + sync path with other measured phase/residual costs held fixed."
+    }
+  },
+  "packed_candidate": {
+    "status": "compile/CPU only, timing unmeasured",
+    "checks": 12615,
+    "layouts": {
+      "name": "q8q8_group4_warp4",
+      "args": [
+        "device_w_u64",
+        "device_x_u64",
+        "device_out_u64",
+        "block_count_u32",
+        "row_count_u32"
+      ],
+      "qkv0": {
+        "nb": 64,
+        "rows": 12288,
+        "grid_x": 3072,
+        "block_x": 128,
+        "shared_bytes": 2432,
+        "weight_bytes": 26738688,
+        "activation_bytes": 2176,
+        "output_bytes": 49152
+      },
+      "hc": {
+        "nb": 256,
+        "rows": 260,
+        "grid_x": 65,
+        "block_x": 128,
+        "shared_bytes": 9728,
+        "weight_bytes": 2263040,
+        "activation_bytes": 8704,
+        "output_bytes": 1040
+      }
+    }
+  },
+  "ranked_next_steps": [
+    "HC retained checked path: preserve current warm positive matched sequence and measure direct CPU HC; only then compare packed candidate on same exact ABI.",
+    "QKV: mandatory host snapshot/custody cost and oracle exceed direct CPU alone; kernel-only improvement cannot break even with measured current path. Preserve checks, co-design valid snapshot/custody and device phase; repeat matched profiling after each independently qualified change.",
+    "Packed Q8 candidate: compile/host arithmetic evidence and ABI match only; no launch, performance or occupancy inference."
+  ],
+  "limits": "Payload lengths are not measured wire traffic; host snapshot read floor is not total memory traffic; no result generalizes to full-model residency, arbitrary workload or multi-die."
+}

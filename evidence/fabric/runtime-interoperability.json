@@ -1,0 +1,28 @@
+{
+  "scope": "host_cpu synthetic v1 interface",
+  "status": "PASS",
+  "source_commit": "e9494eed537823f9c3fb7dbf0d6dbb37923464e5",
+  "runtime_donor_commit": "a1dc7a7cf9de50fee7896330b54476b843a43bd0",
+  "runtime_donor_path": "runtime/placement.py",
+  "runtime_donor_git_blob": "23df9856a7425b7d2ac6b58276339d8d028fb57e",
+  "runtime_donor_sha256": "5684b2c4b94c98f8ce73c761900e1c398ea5db4e463c96083930a8d77a6fb132",
+  "topology_git_blob": "b5ac49abfefba021da73c88775549ff50305734e",
+  "topology_sha256": "cb577afeb3cd3491bdb010a7e9f5b574d74fcab298217bb6929582475ea07bee",
+  "plan_git_blob": "8e409641590cb7f84776f10ada1e3d20893c478e",
+  "plan_sha256": "a8ed800d80212bd5aa03889894cdcb894a6f28f568fa354a7f127d7ad2cfb160",
+  "proposal_output_sha256": "f245a9998650f63301d458c17092a429ed48391f95056e9b9028c1585cb3f700",
+  "toolchain": "Python 3.13.5",
+  "command": "python3 placement.py topology.json plan.json; local Python validate/propose and overlap/device/host overflow assertions",
+  "exit_code": 0,
+  "assertions": 5,
+  "ordered_aliases": [
+    "gpu0",
+    "gpu1",
+    "gpu2",
+    "gpu3",
+    "gpu4",
+    "gpu5"
+  ],
+  "proposal_disposition": "BLOCKED",
+  "reason": "Exact binary flags, alias-to-backend mapping, actual output/embedding and PLE tensor assignments and operator gates missing. Reconstructed local input files each matched exact Git blob identity; no runtime inference or launch."
+}

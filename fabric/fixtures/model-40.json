@@ -1,0 +1,637 @@
+{
+  "model": {
+    "id": "fictional-variable-layer-40",
+    "revision": "fictional-v1",
+    "shard_sha256": [],
+    "decoder_layers": 40
+  },
+  "scope": "synthetic",
+  "runtime_id": null,
+  "context_tokens": 1024,
+  "cache_dtype": "f16",
+  "tensor_source": "synthetic",
+  "layers": [
+    {
+      "tensors": [
+        {
+          "name": "layer.0.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.0.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.1.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.1.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.2.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.2.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.3.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.3.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.4.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.4.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.5.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.5.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.6.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.6.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.7.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.7.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.8.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.8.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.9.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.9.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.10.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.10.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.11.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.11.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.12.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.12.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.13.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.13.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.14.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.14.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.15.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.15.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.16.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.16.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.17.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.17.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.18.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.18.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.19.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.19.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.20.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.20.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.21.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.21.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.22.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.22.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.23.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.23.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.24.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.24.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.25.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.25.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.26.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.26.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.27.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.27.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.28.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.28.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.29.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.29.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.30.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.30.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.31.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.31.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.32.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.32.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.33.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.33.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.34.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.34.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.35.dense",
+          "bytes": 220000000
+        },
+        {
+          "name": "layer.35.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 600
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.36.dense",
+          "bytes": 250000000
+        },
+        {
+          "name": "layer.36.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 650
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.37.dense",
+          "bytes": 280000000
+        },
+        {
+          "name": "layer.37.experts",
+          "bytes": 700000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 700
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.38.dense",
+          "bytes": 310000000
+        },
+        {
+          "name": "layer.38.experts",
+          "bytes": 750000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 750
+    },
+    {
+      "tensors": [
+        {
+          "name": "layer.39.dense",
+          "bytes": 340000000
+        },
+        {
+          "name": "layer.39.experts",
+          "bytes": 650000000
+        }
+      ],
+      "kv_bytes": 24000000,
+      "recurrent_bytes": 8000000,
+      "compute_us": 800
+    }
+  ],
+  "embedding": {
+    "name": "embedding",
+    "bytes": 300000000
+  },
+  "output": {
+    "name": "output",
+    "bytes": 500000000
+  },
+  "host_tensors": [
+    {
+      "name": "fictional-ple",
+      "bytes": 15360000000,
+      "dtype": "q5_1"
+    }
+  ],
+  "host_workspace_bytes": 1000000000,
+  "host_reserve_bytes": 8000000000,
+  "host_staging_bytes": 16777216,
+  "device_workspace_bytes": 500000000,
+  "device_reserve_bytes": 1000000000,
+  "device_other_bytes": 50000000,
+  "activation_bytes": 4096
+}

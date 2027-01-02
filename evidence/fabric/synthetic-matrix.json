@@ -1,0 +1,1745 @@
+{
+  "scope": "synthetic/modelled",
+  "model": {
+    "id": "fictional-variable-layer-40",
+    "revision": "fictional-v1",
+    "shard_sha256": [],
+    "decoder_layers": 40
+  },
+  "assumptions": {
+    "efficiency": 0.65,
+    "latency_us": 15,
+    "activation_bytes": 4096,
+    "limitations": "No graph observation; prefill/decode combined makespan for concurrent case"
+  },
+  "rows": [
+    {
+      "topology_id": "fictional-1-native",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-native",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-x1",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-shared",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-1-mixed",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-native",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-x1",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-shared",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-2-mixed",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-native",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-x1",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-shared",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "strategy": "equal-layer",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "strategy": "byte-balanced",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "strategy": "compute-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-4-mixed",
+      "strategy": "link-aware",
+      "admission": "NO_FIT",
+      "groups": [],
+      "single": null,
+      "concurrent": null
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.03076923106
+        ],
+        "aggregate_tokens_per_second": 35.50410919097601
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1782715.107692332,
+          1801730.8615384866,
+          1820746.615384641,
+          1839762.3692307957
+        ],
+        "aggregate_tokens_per_second": 17.393550675449024
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "aggregate_tokens_per_second": 35.50410919097601
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1851715.1076923322,
+          1871480.8615384868,
+          1891246.6153846413,
+          1911012.369230796
+        ],
+        "aggregate_tokens_per_second": 16.745051217476085
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "aggregate_tokens_per_second": 35.50410919097601
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1793865.107692332,
+          1812980.8615384866,
+          1832096.615384641,
+          1851212.3692307957
+        ],
+        "aggregate_tokens_per_second": 17.285969201521944
+      }
+    },
+    {
+      "topology_id": "fictional-6-native",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          225326.0307692311
+        ],
+        "aggregate_tokens_per_second": 35.50410919097601
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1793865.107692332,
+          1812980.8615384866,
+          1832096.615384641,
+          1851212.3692307957
+        ],
+        "aggregate_tokens_per_second": 17.285969201521944
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1792970.8615384893,
+          1812096.892307721,
+          1831222.9230769528,
+          1850348.9538461845
+        ],
+        "aggregate_tokens_per_second": 17.294035232372764
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1861970.8615384889,
+          1881846.8923077206,
+          1901722.9230769523,
+          1921598.953846184
+        ],
+        "aggregate_tokens_per_second": 16.652798408299645
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "aggregate_tokens_per_second": 17.18767750615233
+      }
+    },
+    {
+      "topology_id": "fictional-6-x1",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "aggregate_tokens_per_second": 17.18767750615233
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1792970.8615384893,
+          1812096.892307721,
+          1831222.9230769528,
+          1850348.9538461845
+        ],
+        "aggregate_tokens_per_second": 17.294035232372764
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1861970.8615384889,
+          1881846.8923077206,
+          1901722.9230769523,
+          1921598.953846184
+        ],
+        "aggregate_tokens_per_second": 16.652798408299645
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "aggregate_tokens_per_second": 17.18767750615233
+      }
+    },
+    {
+      "topology_id": "fictional-6-shared",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226208.24615384632
+        ],
+        "aggregate_tokens_per_second": 35.3656426590175
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1804120.8615384889,
+          1823346.8923077206,
+          1842572.9230769523,
+          1861798.953846184
+        ],
+        "aggregate_tokens_per_second": 17.18767750615233
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "strategy": "equal-layer",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 12
+            }
+          ],
+          "memory_bytes": 7592000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 12,
+              "end": 19
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 19,
+              "end": 26
+            }
+          ],
+          "memory_bytes": 8634000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 26,
+              "end": 33
+            }
+          ],
+          "memory_bytes": 8654000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 33,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 9174000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "aggregate_tokens_per_second": 35.34165432735551
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1794755.7643108268,
+          1813900.9875829865,
+          1833046.2108551462,
+          1852191.4341273059
+        ],
+        "aggregate_tokens_per_second": 17.276831870825163
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "strategy": "byte-balanced",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 6
+            }
+          ],
+          "memory_bytes": 7862000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 6,
+              "end": 13
+            }
+          ],
+          "memory_bytes": 8554000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 13,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 8724000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "aggregate_tokens_per_second": 35.34165432735551
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1863755.7643108268,
+          1883650.9875829865,
+          1903546.2108551462,
+          1923441.4341273059
+        ],
+        "aggregate_tokens_per_second": 16.63684655650505
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "strategy": "compute-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226361.7861772746
+        ],
+        "aggregate_tokens_per_second": 35.34165432735551
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1805905.7643108265,
+          1825150.9875829862,
+          1844396.210855146,
+          1863641.4341273056
+        ],
+        "aggregate_tokens_per_second": 17.170684990154644
+      }
+    },
+    {
+      "topology_id": "fictional-6-mixed",
+      "strategy": "link-aware",
+      "admission": "FIT_ESTIMATE",
+      "groups": [
+        {
+          "id": "gpu0",
+          "layers": [
+            {
+              "start": 0,
+              "end": 7
+            }
+          ],
+          "memory_bytes": 8794000000
+        },
+        {
+          "id": "gpu1",
+          "layers": [
+            {
+              "start": 7,
+              "end": 14
+            }
+          ],
+          "memory_bytes": 8664000000
+        },
+        {
+          "id": "gpu4",
+          "layers": [
+            {
+              "start": 14,
+              "end": 20
+            }
+          ],
+          "memory_bytes": 7682000000
+        },
+        {
+          "id": "gpu5",
+          "layers": [
+            {
+              "start": 20,
+              "end": 27
+            }
+          ],
+          "memory_bytes": 8594000000
+        },
+        {
+          "id": "gpu2",
+          "layers": [
+            {
+              "start": 27,
+              "end": 34
+            }
+          ],
+          "memory_bytes": 8614000000
+        },
+        {
+          "id": "gpu3",
+          "layers": [
+            {
+              "start": 34,
+              "end": 40
+            }
+          ],
+          "memory_bytes": 8182000000
+        }
+      ],
+      "single": {
+        "scope": "modelled",
+        "finish_us": [
+          226312.14156969945
+        ],
+        "aggregate_tokens_per_second": 35.34940699386279
+      },
+      "concurrent": {
+        "scope": "modelled",
+        "finish_us": [
+          1805328.6457477638,
+          1824567.6634439765,
+          1843806.6811401893,
+          1863045.698836402
+        ],
+        "aggregate_tokens_per_second": 17.176175560259292
+      }
+    }
+  ]
+}

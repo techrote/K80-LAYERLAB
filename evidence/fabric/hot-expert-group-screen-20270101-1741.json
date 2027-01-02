@@ -1,0 +1,1019 @@
+{
+  "source": {
+    "commit": "29461bcb",
+    "path": "evidence/qwen4/k80-hot-expert-native-20270101-1723.json",
+    "git_blob": "90c57b8f090a271964880be516a3780548193e30"
+  },
+  "scope": "saved actual singleton decode routes; no model/GPU execution; all maps hypothetical, complete mixed expert triplets, cold CPU fallback",
+  "total_triplet_bytes": 20732444672,
+  "one_die_budget": 10651435008,
+  "actual_q8_single_expert": {
+    "cpu_ms": {
+      "min": 0.08,
+      "median": 0.103,
+      "max": 0.151,
+      "count": 17
+    },
+    "checked_gpu_warm_ms": {
+      "min": 0.42,
+      "median": 0.435,
+      "max": 0.523,
+      "count": 16
+    },
+    "snapshot_ms": {
+      "min": 0.179,
+      "median": 0.182,
+      "max": 0.205,
+      "count": 16
+    },
+    "activation_bytes": 544,
+    "output_bytes": 8192,
+    "cold_weight_bytes": 1114112,
+    "caveat": "single selected Q8 down only; no complete mixed operator; timing not reusable as whole-FFN benchmark"
+  },
+  "maps": [
+    {
+      "name": "top-8",
+      "budget": 647888896,
+      "bytes": 647888896,
+      "unused": 0,
+      "full_layers": [],
+      "training": {
+        "hist": [
+          47,
+          149,
+          208,
+          290,
+          245,
+          186,
+          95,
+          19,
+          1
+        ],
+        "hits": 4056,
+        "eligible": {
+          "1": {
+            "groups": 1193,
+            "resident_choices": 4056
+          },
+          "2": {
+            "groups": 1044,
+            "resident_choices": 3907
+          },
+          "3": {
+            "groups": 836,
+            "resident_choices": 3491
+          },
+          "4": {
+            "groups": 546,
+            "resident_choices": 2621
+          },
+          "5": {
+            "groups": 301,
+            "resident_choices": 1641
+          },
+          "6": {
+            "groups": 115,
+            "resident_choices": 711
+          },
+          "7": {
+            "groups": 20,
+            "resident_choices": 141
+          },
+          "8": {
+            "groups": 1,
+            "resident_choices": 8
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          950,
+          228,
+          60,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hits": 354,
+        "eligible": {
+          "1": {
+            "groups": 290,
+            "resident_choices": 354
+          },
+          "2": {
+            "groups": 62,
+            "resident_choices": 126
+          },
+          "3": {
+            "groups": 2,
+            "resident_choices": 6
+          },
+          "4": {
+            "groups": 0,
+            "resident_choices": 0
+          },
+          "5": {
+            "groups": 0,
+            "resident_choices": 0
+          },
+          "6": {
+            "groups": 0,
+            "resident_choices": 0
+          },
+          "7": {
+            "groups": 0,
+            "resident_choices": 0
+          },
+          "8": {
+            "groups": 0,
+            "resident_choices": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "top-16",
+      "budget": 1295777792,
+      "bytes": 1295777792,
+      "unused": 0,
+      "full_layers": [],
+      "training": {
+        "hist": [
+          13,
+          43,
+          88,
+          153,
+          215,
+          254,
+          237,
+          182,
+          55
+        ],
+        "hits": 5944,
+        "eligible": {
+          "1": {
+            "groups": 1227,
+            "resident_choices": 5944
+          },
+          "2": {
+            "groups": 1184,
+            "resident_choices": 5901
+          },
+          "3": {
+            "groups": 1096,
+            "resident_choices": 5725
+          },
+          "4": {
+            "groups": 943,
+            "resident_choices": 5266
+          },
+          "5": {
+            "groups": 728,
+            "resident_choices": 4406
+          },
+          "6": {
+            "groups": 474,
+            "resident_choices": 3136
+          },
+          "7": {
+            "groups": 237,
+            "resident_choices": 1714
+          },
+          "8": {
+            "groups": 55,
+            "resident_choices": 440
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          582,
+          407,
+          183,
+          48,
+          14,
+          5,
+          1,
+          0,
+          0
+        ],
+        "hits": 1004,
+        "eligible": {
+          "1": {
+            "groups": 658,
+            "resident_choices": 1004
+          },
+          "2": {
+            "groups": 251,
+            "resident_choices": 597
+          },
+          "3": {
+            "groups": 68,
+            "resident_choices": 231
+          },
+          "4": {
+            "groups": 20,
+            "resident_choices": 87
+          },
+          "5": {
+            "groups": 6,
+            "resident_choices": 31
+          },
+          "6": {
+            "groups": 1,
+            "resident_choices": 6
+          },
+          "7": {
+            "groups": 0,
+            "resident_choices": 0
+          },
+          "8": {
+            "groups": 0,
+            "resident_choices": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "top-32",
+      "budget": 2591555584,
+      "bytes": 2591555584,
+      "unused": 0,
+      "full_layers": [],
+      "training": {
+        "hist": [
+          0,
+          9,
+          24,
+          35,
+          77,
+          162,
+          259,
+          322,
+          352
+        ],
+        "hits": 7904,
+        "eligible": {
+          "1": {
+            "groups": 1240,
+            "resident_choices": 7904
+          },
+          "2": {
+            "groups": 1231,
+            "resident_choices": 7895
+          },
+          "3": {
+            "groups": 1207,
+            "resident_choices": 7847
+          },
+          "4": {
+            "groups": 1172,
+            "resident_choices": 7742
+          },
+          "5": {
+            "groups": 1095,
+            "resident_choices": 7434
+          },
+          "6": {
+            "groups": 933,
+            "resident_choices": 6624
+          },
+          "7": {
+            "groups": 674,
+            "resident_choices": 5070
+          },
+          "8": {
+            "groups": 352,
+            "resident_choices": 2816
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          263,
+          373,
+          273,
+          181,
+          93,
+          47,
+          9,
+          1,
+          0
+        ],
+        "hits": 2130,
+        "eligible": {
+          "1": {
+            "groups": 977,
+            "resident_choices": 2130
+          },
+          "2": {
+            "groups": 604,
+            "resident_choices": 1757
+          },
+          "3": {
+            "groups": 331,
+            "resident_choices": 1211
+          },
+          "4": {
+            "groups": 150,
+            "resident_choices": 668
+          },
+          "5": {
+            "groups": 57,
+            "resident_choices": 296
+          },
+          "6": {
+            "groups": 10,
+            "resident_choices": 61
+          },
+          "7": {
+            "groups": 1,
+            "resident_choices": 7
+          },
+          "8": {
+            "groups": 0,
+            "resident_choices": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "top-64",
+      "budget": 4801716224,
+      "bytes": 4801716224,
+      "unused": 0,
+      "full_layers": [],
+      "training": {
+        "hist": [
+          0,
+          0,
+          0,
+          5,
+          9,
+          19,
+          62,
+          192,
+          953
+        ],
+        "hits": 9486,
+        "eligible": {
+          "1": {
+            "groups": 1240,
+            "resident_choices": 9486
+          },
+          "2": {
+            "groups": 1240,
+            "resident_choices": 9486
+          },
+          "3": {
+            "groups": 1240,
+            "resident_choices": 9486
+          },
+          "4": {
+            "groups": 1235,
+            "resident_choices": 9471
+          },
+          "5": {
+            "groups": 1226,
+            "resident_choices": 9435
+          },
+          "6": {
+            "groups": 1207,
+            "resident_choices": 9340
+          },
+          "7": {
+            "groups": 1145,
+            "resident_choices": 8968
+          },
+          "8": {
+            "groups": 953,
+            "resident_choices": 7624
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          99,
+          143,
+          227,
+          267,
+          218,
+          176,
+          79,
+          27,
+          4
+        ],
+        "hits": 3845,
+        "eligible": {
+          "1": {
+            "groups": 1141,
+            "resident_choices": 3845
+          },
+          "2": {
+            "groups": 998,
+            "resident_choices": 3702
+          },
+          "3": {
+            "groups": 771,
+            "resident_choices": 3248
+          },
+          "4": {
+            "groups": 504,
+            "resident_choices": 2447
+          },
+          "5": {
+            "groups": 286,
+            "resident_choices": 1575
+          },
+          "6": {
+            "groups": 110,
+            "resident_choices": 695
+          },
+          "7": {
+            "groups": 31,
+            "resident_choices": 221
+          },
+          "8": {
+            "groups": 4,
+            "resident_choices": 32
+          }
+        }
+      }
+    },
+    {
+      "name": "observed-all",
+      "budget": 5731745792,
+      "bytes": 5731745792,
+      "unused": 0,
+      "full_layers": [],
+      "training": {
+        "hist": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1240
+        ],
+        "hits": 9920,
+        "eligible": {
+          "1": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "2": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "3": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "4": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "5": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "6": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "7": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "8": {
+            "groups": 1240,
+            "resident_choices": 9920
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          90,
+          112,
+          164,
+          231,
+          227,
+          209,
+          139,
+          55,
+          13
+        ],
+        "hits": 4409,
+        "eligible": {
+          "1": {
+            "groups": 1150,
+            "resident_choices": 4409
+          },
+          "2": {
+            "groups": 1038,
+            "resident_choices": 4297
+          },
+          "3": {
+            "groups": 874,
+            "resident_choices": 3969
+          },
+          "4": {
+            "groups": 643,
+            "resident_choices": 3276
+          },
+          "5": {
+            "groups": 416,
+            "resident_choices": 2368
+          },
+          "6": {
+            "groups": 207,
+            "resident_choices": 1323
+          },
+          "7": {
+            "groups": 68,
+            "resident_choices": 489
+          },
+          "8": {
+            "groups": 13,
+            "resident_choices": 104
+          }
+        }
+      }
+    },
+    {
+      "name": "full-layer-only",
+      "budget": 2591555584,
+      "bytes": 2365587456,
+      "unused": 225968128,
+      "full_layers": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "training": {
+        "hist": [
+          1085,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          155
+        ],
+        "hits": 1240,
+        "eligible": {
+          "1": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "2": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "3": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "4": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "5": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "6": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "7": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "8": {
+            "groups": 155,
+            "resident_choices": 1240
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          1085,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          155
+        ],
+        "hits": 1240,
+        "eligible": {
+          "1": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "2": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "3": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "4": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "5": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "6": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "7": {
+            "groups": 155,
+            "resident_choices": 1240
+          },
+          "8": {
+            "groups": 155,
+            "resident_choices": 1240
+          }
+        }
+      }
+    },
+    {
+      "name": "full-layer-only",
+      "budget": 5731745792,
+      "bytes": 5284823040,
+      "unused": 446922752,
+      "full_layers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "training": {
+        "hist": [
+          899,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          341
+        ],
+        "hits": 2728,
+        "eligible": {
+          "1": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "2": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "3": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "4": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "5": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "6": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "7": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "8": {
+            "groups": 341,
+            "resident_choices": 2728
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          899,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          341
+        ],
+        "hits": 2728,
+        "eligible": {
+          "1": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "2": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "3": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "4": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "5": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "6": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "7": {
+            "groups": 341,
+            "resident_choices": 2728
+          },
+          "8": {
+            "groups": 341,
+            "resident_choices": 2728
+          }
+        }
+      }
+    },
+    {
+      "name": "full-layer-only",
+      "budget": 10651435008,
+      "bytes": 10636754944,
+      "unused": 14680064,
+      "full_layers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "training": {
+        "hist": [
+          558,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          682
+        ],
+        "hits": 5456,
+        "eligible": {
+          "1": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "2": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "3": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "4": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "5": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "6": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "7": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "8": {
+            "groups": 682,
+            "resident_choices": 5456
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          558,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          682
+        ],
+        "hits": 5456,
+        "eligible": {
+          "1": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "2": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "3": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "4": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "5": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "6": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "7": {
+            "groups": 682,
+            "resident_choices": 5456
+          },
+          "8": {
+            "groups": 682,
+            "resident_choices": 5456
+          }
+        }
+      }
+    },
+    {
+      "name": "observed-plus-full-layer-completion",
+      "budget": 10651435008,
+      "bytes": 10345611264,
+      "unused": 305823744,
+      "full_layers": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12,
+        13,
+        14,
+        18,
+        22,
+        23,
+        26,
+        29
+      ],
+      "training": {
+        "hist": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1240
+        ],
+        "hits": 9920,
+        "eligible": {
+          "1": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "2": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "3": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "4": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "5": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "6": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "7": {
+            "groups": 1240,
+            "resident_choices": 9920
+          },
+          "8": {
+            "groups": 1240,
+            "resident_choices": 9920
+          }
+        }
+      },
+      "holdout": {
+        "hist": [
+          81,
+          98,
+          128,
+          163,
+          136,
+          118,
+          58,
+          20,
+          438
+        ],
+        "hits": 5969,
+        "eligible": {
+          "1": {
+            "groups": 1159,
+            "resident_choices": 5969
+          },
+          "2": {
+            "groups": 1061,
+            "resident_choices": 5871
+          },
+          "3": {
+            "groups": 933,
+            "resident_choices": 5615
+          },
+          "4": {
+            "groups": 770,
+            "resident_choices": 5126
+          },
+          "5": {
+            "groups": 634,
+            "resident_choices": 4582
+          },
+          "6": {
+            "groups": 516,
+            "resident_choices": 3992
+          },
+          "7": {
+            "groups": 458,
+            "resident_choices": 3644
+          },
+          "8": {
+            "groups": 438,
+            "resident_choices": 3504
+          }
+        }
+      }
+    }
+  ]
+}
