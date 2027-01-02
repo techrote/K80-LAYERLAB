@@ -1,0 +1,314 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -1,4 +1,7 @@
+ #include "llama-context.h"
++#include "k80-full-graph38.hpp"
++#include <cstdlib>
++#include <memory>
+ 
+ #include "ggml.h"
+ #include "llama-arch.h"
+@@ -2415,7 +2418,26 @@
+             return nullptr;
+         }
+ 
++        // Fresh single-token original graph, before scheduler rewrites src.
++        // Opt-in diagnostic only; one call-local receipt, no value/data access.
++        std::unique_ptr<k80_graph38::Receipt> k80_original38;
++        const char * k80_original_env = std::getenv("K80_GRAPH_ORIGINAL_38");
++        if (ubatch.n_tokens == 1 && k80_original_env && !std::strcmp(k80_original_env, "1")) {
++            try {
++                k80_original38 = std::make_unique<k80_graph38::Receipt>();
++                const bool captured = k80_graph38::capture(*k80_original38, gf, k80_graph38::sequence());
++                k80_graph38::log_original(stderr, *k80_original38);
++                if (!captured) k80_original38.reset();
++            } catch (...) {
++                std::fprintf(stderr, "K80_FULL_GRAPH38 refusal=diagnostic_exception publish_allowed=0\n");
++                k80_original38.reset();
++            }
++        }
+         if (!ggml_backend_sched_alloc_graph(sched.get(), gf)) {
++            if (k80_original38) {
++                std::fprintf(stderr, "K80_FULL_GRAPH38 refusal=allocation_failed seq=%llu publish_allowed=0\n",
++                    (unsigned long long) k80_original38->id);
++            }
+             LLAMA_LOG_ERROR("%s: failed to allocate graph\n", __func__);
+             // a failed allocation can free the compute buffer, and a new one at the same address does not hold the MoE cache banks
+             if (moe_cache) {
+@@ -2423,6 +2445,23 @@
+             }
+             ret = GGML_STATUS_ALLOC_FAILED;
+             return nullptr;
++        }
++
++        if (k80_original38) {
++            try {
++                // The scheduler backend-lookup API inserts hash entries for
++                // unknown references. Do not call it here. Inspect only a
++                // current buffer's host/nonhost metadata if it exists.
++                auto host_buffer = [](const ggml_tensor * t) {
++                    return t->buffer ? (ggml_backend_buffer_is_host(t->buffer) ? 1 : 0) : -1;
++                };
++                const auto post = k80_graph38::compare_after(*k80_original38, gf, k80_original38->id,
++                    ggml_backend_sched_get_n_copies(sched.get()), host_buffer);
++                k80_graph38::log_post(stderr, *k80_original38, post);
++            } catch (...) {
++                std::fprintf(stderr, "K80_FULL_GRAPH38 refusal=post_diagnostic_exception seq=%llu publish_allowed=0\n",
++                    (unsigned long long) k80_original38->id);
++            }
+         }
+ 
+         gf_res_prev_active = res;
+--- /dev/null
++++ b/src/k80-full-graph38.hpp
+@@ -0,0 +1,250 @@
++// SPDX-License-Identifier: MIT
++// Opt-in, metadata-only original-graph correlation. No values, execution,
++// immutable ownership, scheduler-copy admission or performance result.
++#pragma once
++#include "ggml.h"
++#include <array>
++#include <atomic>
++#include <cstdint>
++#include <cstdio>
++#include <cstring>
++#include <limits>
++#include <unordered_map>
++#include <vector>
++
++namespace k80_graph38 {
++constexpr int max_nodes=32768, max_labels=256, max_edges=4096, max_span=65;
++constexpr int view_slot=GGML_MAX_SRC;
++using T=ggml_tensor;
++
++inline uint64_t sequence() {
++    static std::atomic<uint64_t> next{1};
++    uint64_t value=next.load(std::memory_order_relaxed);
++    while(value!=std::numeric_limits<uint64_t>::max()){
++        if(next.compare_exchange_weak(value,value+1,std::memory_order_relaxed))return value;
++    }
++    return 0;
++}
++struct Meta {
++    int op=0,type=0,flags=0;
++    std::array<int32_t,GGML_MAX_OP_PARAMS/sizeof(int32_t)> params{};
++    std::array<int64_t,4> ne{};
++    std::array<size_t,4> nb{};
++    size_t view_offs=0;
++};
++inline Meta metadata(const T* t){
++    Meta m{};
++    m.op=int(t->op);m.type=int(t->type);m.flags=t->flags;
++    m.view_offs=t->view_offs;
++    for(size_t i=0;i<m.params.size();++i)m.params[i]=t->op_params[i];
++    for(int i=0;i<4;++i){m.ne[i]=t->ne[i];m.nb[i]=t->nb[i];}
++    return m;
++}
++struct Record {
++    const T* identity=nullptr;
++    int node=-1;
++    Meta meta{};
++    std::array<const T*,GGML_MAX_SRC+1> refs{};
++};
++struct Edge { int label,node,slot; };
++struct Delta {
++    Edge original{};
++    int post_original=-1,post_graph_node=-1,post_other=-1,has_post=0,host_buffer=-1;
++    Meta post_meta{};
++};
++struct Receipt {
++    ggml_cgraph* owner=nullptr; // live call only; never serialized
++    uint64_t id=0;
++    int first=-1,last=-1;
++    std::array<int,4> anchors{{-1,-1,-1,-1}};
++    std::vector<const T*> nodes;
++    std::unordered_map<const T*,int> node_ord,label_ord;
++    std::vector<Record> labels;
++    std::vector<Edge> edges;
++    int external_intermediate=0,intermediate_outputs=0;
++    bool captured=false,finished=false;
++    const char* reason="not_started";
++};
++struct Post {
++    bool paired=false;
++    const char* reason="not_started";
++    std::vector<Delta> changed;
++    std::vector<Delta> anchor_weights;
++    std::vector<Edge> new_original_edges;
++    std::vector<int> changed_metadata_labels;
++    int n_copies=-1;
++};
++inline const T* ref(const T* t,int slot){return slot==view_slot?t->view_src:t->src[slot];}
++inline int find_label(const Receipt& r,const T* t){
++    if(!t)return -1;
++    const auto it=r.label_ord.find(t);
++    return it==r.label_ord.end()?-2:it->second;
++}
++inline bool add_label(Receipt& r,const T* t){
++    if(!t||r.label_ord.count(t))return true;
++    if(r.labels.size()>=max_labels)return false;
++    Record v{};
++    v.identity=t;v.meta=metadata(t);
++    auto it=r.node_ord.find(t);if(it!=r.node_ord.end())v.node=it->second;
++    for(int s=0;s<=view_slot;++s)v.refs[s]=ref(t,s);
++    r.label_ord.emplace(t,int(r.labels.size()));r.labels.push_back(v);
++    return true;
++}
++inline bool one_token_top8(const T* t,int width){
++    const T* ids=t?t->src[2]:nullptr;
++    return t&&t->op==GGML_OP_MUL_MAT_ID&&t->ne[0]==width&&t->ne[1]==8&&t->ne[2]==1&&t->ne[3]==1&&
++        ids&&ids->type==GGML_TYPE_I32&&ids->ne[0]==8&&ids->ne[1]==1&&ids->ne[2]==1&&ids->ne[3]==1;
++}
++inline bool capture(Receipt& r,ggml_cgraph* graph,uint64_t id){
++    if(r.owner||r.captured||!graph||!id){r.reason="invalid_or_reused_receipt";return false;}
++    r.owner=graph;r.id=id;
++    const int n=ggml_graph_n_nodes(graph);
++    if(n<=0||n>max_nodes){r.reason="graph_node_bound";return false;}
++    const char* names[]={"ffn_moe_gate-38","ffn_moe_up-38","ffn_moe_down-38","ffn_moe_out-38"};
++    r.nodes.reserve(n);r.node_ord.reserve(n);
++    for(int i=0;i<n;++i){
++        const T* t=ggml_graph_node(graph,i);
++        if(!t||!r.node_ord.emplace(t,i).second){r.reason="duplicate_or_null_graph_node";return false;}
++        r.nodes.push_back(t);
++        for(int a=0;a<4;++a)if(std::strncmp(t->name,names[a],GGML_MAX_NAME)==0){
++            if(r.anchors[a]>=0){r.reason="duplicate_anchor";return false;}r.anchors[a]=i;
++        }
++    }
++    for(int a:r.anchors)if(a<0){r.reason="missing_anchor";return false;}
++    const int g=r.anchors[0],u=r.anchors[1],d=r.anchors[2],o=r.anchors[3];
++    r.first=g<u?g:u;r.last=o;
++    const T* out=r.nodes[o];
++    if(!one_token_top8(r.nodes[g],512)||!one_token_top8(r.nodes[u],512)||!one_token_top8(r.nodes[d],2048)||
++       out->ne[0]!=2048||out->ne[1]!=1||out->ne[2]!=1||out->ne[3]!=1){r.reason="not_single_separate_top8";return false;}
++    if(d<=g||d<=u||o<d||o-r.first+1>max_span){r.reason="unexpected_span";return false;}
++    // All routed-span nodes plus their direct sources and views. External
++    // ancestry of those sources is not silently reconstructed.
++    for(int i=r.first;i<=r.last;++i)if(!add_label(r,r.nodes[i])){r.reason="label_bound";return false;}
++    const size_t span=r.labels.size();
++    for(size_t i=0;i<span;++i){
++        const auto refs=r.labels[i].refs;
++        for(auto* t:refs)if(!add_label(r,t)){r.reason="label_bound";return false;}
++    }
++    // Complete direct consumers throughout the original graph, not just
++    // the CPU partition or selected span. Each source slot and view
++    // reference is independent. An external consumer of the final output
++    // is expected; other intermediate edges and flags are explicit.
++    for(int i=0;i<n;++i)for(int s=0;s<=view_slot;++s){
++        const int source=find_label(r,ref(r.nodes[i],s));
++        if(source<0)continue;
++        if(r.edges.size()>=max_edges){r.reason="consumer_bound";return false;}
++        r.edges.push_back({source,i,s});
++        const int j=r.labels[source].node;
++        if(j>=r.first&&j<r.last&&(i<r.first||i>r.last))++r.external_intermediate;
++    }
++    for(int i=r.first;i<r.last;++i)
++        if(r.nodes[i]->flags&GGML_TENSOR_FLAG_OUTPUT)++r.intermediate_outputs;
++    r.captured=true;r.reason="captured";return true;
++}
++inline uint64_t edge_key(int node,int slot){return (uint64_t(node)<<8)|uint64_t(slot);}
++template<class BufferHost>
++inline Post compare_after(Receipt& r,ggml_cgraph* graph,uint64_t id,int n_copies,BufferHost buffer_host){
++    Post p{};p.n_copies=n_copies;
++    if(!r.captured||r.finished||r.owner!=graph||r.id!=id||!graph){if(r.captured)r.finished=true;p.reason="foreign_or_retired_receipt";return p;}
++    r.finished=true; // any outcome consumes this one diagnostic transaction
++    const int n=ggml_graph_n_nodes(graph);
++    if(n!=int(r.nodes.size())){p.reason="node_count_changed";return p;}
++    for(int i=0;i<n;++i)if(ggml_graph_node(graph,i)!=r.nodes[i]){p.reason="node_identity_changed";return p;}
++    // Re-read metadata only for verified live graph nodes, not borrowed
++    // original leaf pointers that could have lost their backing.
++    for(size_t i=0;i<r.labels.size();++i){
++        const auto& v=r.labels[i];if(v.node<0)continue;
++        const Meta now=metadata(r.nodes[v.node]),& before=v.meta;
++        if(now.op!=before.op||now.type!=before.type||now.flags!=before.flags||
++           now.params!=before.params||now.view_offs!=before.view_offs||
++           now.ne!=before.ne||now.nb!=before.nb)p.changed_metadata_labels.push_back(int(i));
++    }
++    std::unordered_map<const T*,int> other;
++    std::unordered_map<uint64_t,int> original;
++    original.reserve(r.edges.size());
++    const auto describe = [&](const Edge& e, Delta& v) {
++        const T* after=ref(r.nodes[e.node],e.slot);
++        v.original=e;v.post_original=find_label(r,after);
++        if(after){
++            v.has_post=1;v.post_meta=metadata(after);v.host_buffer=buffer_host(after);
++            const auto node=r.node_ord.find(after);if(node!=r.node_ord.end())v.post_graph_node=node->second;
++            if(v.post_original==-2){
++                if(!other.count(after)){
++                    if(other.size()>=max_labels)return false;
++                    other.emplace(after,int(other.size()));
++                }
++                v.post_other=other.at(after);
++            }
++        }
++        return true;
++    };
++    for(const Edge& e:r.edges){
++        original.emplace(edge_key(e.node,e.slot),e.label);
++        if(ref(r.nodes[e.node],e.slot)==r.labels[e.label].identity)continue;
++        Delta v{};if(!describe(e,v)){p.reason="post_label_bound";return p;}
++        p.changed.push_back(v);
++    }
++    // Even an unchanged expert-weight reference may have a placed buffer.
++    // Observe the actual post-allocation weight reference of each projection.
++    // This does not identify a scheduler copy slot or immutable resident bank.
++    for(int a=0;a<3;++a){
++        const int node=r.anchors[a];
++        const auto e=original.find(edge_key(node,0));
++        if(e==original.end()){p.reason="missing_original_weight_reference";return p;}
++        Delta v{};if(!describe({e->second,node,0},v)){p.reason="post_label_bound";return p;}
++        p.anchor_weights.push_back(v);
++    }
++    for(int i=0;i<n;++i)for(int s=0;s<=view_slot;++s){
++        const int label=find_label(r,ref(r.nodes[i],s));
++        if(label<0)continue;
++        const auto old=original.find(edge_key(i,s));
++        if(old!=original.end()&&old->second==label)continue;
++        if(p.new_original_edges.size()>=max_edges){p.reason="post_edge_bound";return p;}
++        p.new_original_edges.push_back({label,i,s});
++    }
++    p.paired=true;p.reason="paired_metadata_only";return p;
++}
++inline void print_meta(FILE* f,const Meta& m){
++    std::fprintf(f," op=%d type=%d flags=%d view_offs=%zu ne=%lld,%lld,%lld,%lld nb=%zu,%zu,%zu,%zu",
++        m.op,m.type,m.flags,m.view_offs,
++        (long long)m.ne[0],(long long)m.ne[1],(long long)m.ne[2],(long long)m.ne[3],
++        m.nb[0],m.nb[1],m.nb[2],m.nb[3]);
++    // Compare the complete parameter array internally, but never dump
++    // arbitrary custom-op words (which could encode a callback address).
++    if(m.op==GGML_OP_GLU||m.op==GGML_OP_MUL_MAT_ID||m.op==GGML_OP_ARGSORT)
++        std::fprintf(f," semantic_params0=%d semantic_params1=%d",m.params[0],m.params[1]);
++    else std::fprintf(f," arbitrary_params_redacted=1");
++}
++inline void log_original(FILE* f,const Receipt& r){
++    if(!r.captured){std::fprintf(f,"K80_FULL_GRAPH38 refusal=%s seq=%llu publish_allowed=0\n",r.reason,(unsigned long long)r.id);return;}
++    std::fprintf(f,"K80_FULL_GRAPH38 original seq=%llu graph_nodes=%zu first=%d last=%d gate=%d up=%d down=%d out=%d labels=%zu edges=%zu external_intermediate=%d intermediate_outputs=%d phase_unverified=1 publish_allowed=0\n",
++        (unsigned long long)r.id,r.nodes.size(),r.first,r.last,r.anchors[0],r.anchors[1],r.anchors[2],r.anchors[3],r.labels.size(),r.edges.size(),r.external_intermediate,r.intermediate_outputs);
++    for(size_t i=0;i<r.labels.size();++i){
++        const auto& v=r.labels[i];std::fprintf(f,"K80_FULL_GRAPH38 tensor label=%zu node=%d",i,v.node);print_meta(f,v.meta);
++        for(int s=0;s<=view_slot;++s)std::fprintf(f," ref%d=%d",s,find_label(r,v.refs[s]));
++        std::fputc('\n',f);
++    }
++    for(const auto& e:r.edges)std::fprintf(f,"K80_FULL_GRAPH38 consumer label=%d node=%d slot=%d\n",e.label,e.node,e.slot);
++    std::fprintf(f,"K80_FULL_GRAPH38 original_end seq=%llu complete_direct_consumers=1 bounded_source_ancestry=1 publish_allowed=0\n",(unsigned long long)r.id);
++}
++inline void log_post(FILE* f,const Receipt& r,const Post& p){
++    std::fprintf(f,"K80_FULL_GRAPH38 post seq=%llu paired=%d reason=%s n_copies=%d changed=%zu new_edges=%zu changed_metadata=%zu authoritative_copy_slot_unknown=1 publish_allowed=0\n",
++        (unsigned long long)r.id,int(p.paired),p.reason,p.n_copies,p.changed.size(),p.new_original_edges.size(),p.changed_metadata_labels.size());
++    if(!p.paired)return; // never print a partial map as a paired observation
++    for(const auto& d:p.changed){
++        std::fprintf(f,"K80_FULL_GRAPH38 delta label=%d consumer=%d slot=%d post_original=%d post_graph_node=%d post_other=%d present=%d host_buffer=%d",
++            d.original.label,d.original.node,d.original.slot,d.post_original,d.post_graph_node,d.post_other,d.has_post,d.host_buffer);
++        if(d.has_post)print_meta(f,d.post_meta);
++        std::fputc('\n',f);
++    }
++    for(const auto& w:p.anchor_weights){
++        std::fprintf(f,"K80_FULL_GRAPH38 anchor_weight label=%d consumer=%d post_original=%d post_graph_node=%d post_other=%d present=%d host_buffer=%d",
++            w.original.label,w.original.node,w.post_original,w.post_graph_node,w.post_other,w.has_post,w.host_buffer);
++        if(w.has_post)print_meta(f,w.post_meta);
++        std::fputc('\n',f);
++    }
++    for(int label:p.changed_metadata_labels)std::fprintf(f,"K80_FULL_GRAPH38 changed_metadata label=%d\n",label);
++    for(const auto& e:p.new_original_edges)std::fprintf(f,"K80_FULL_GRAPH38 new_consumer label=%d node=%d slot=%d\n",e.label,e.node,e.slot);
++    std::fprintf(f,"K80_FULL_GRAPH38 post_end seq=%llu no_values_read=1 authoritative_copy_slot_unknown=1 publish_allowed=0\n",(unsigned long long)r.id);
++}
++} // namespace k80_graph38
